@@ -1,0 +1,130 @@
+{
+ "0": {
+  "n": 29,
+  "dominant_block": "C",
+  "modules": [
+   "spliceosome (5)"
+  ],
+  "top": [
+   "ATP2C1",
+   "U2AF1L5&U2AF1",
+   "ELOB",
+   "TRRAP",
+   "PSMD4",
+   "INTS6"
+  ]
+ },
+ "1": {
+  "n": 80,
+  "dominant_block": "C",
+  "modules": [
+   "cullin-RING/ubiq (3)",
+   "DNA replication (20)",
+   "spliceosome (26)"
+  ],
+  "top": [
+   "DONSON",
+   "MCM10",
+   "TICRR",
+   "LRR1",
+   "ORC1",
+   "POLE"
+  ]
+ },
+ "2": {
+  "n": 37,
+  "dominant_block": "A",
+  "modules": [
+   "ribosome/translat. (4)"
+  ],
+  "top": [
+   "HMGCS1",
+   "NAPA",
+   "CNOT10",
+   "GBF1",
+   "GABPB1",
+   "PRELID3B"
+  ]
+ },
+ "3": {
+  "n": 77,
+  "dominant_block": "A",
+  "modules": [
+   "ribosome/translat. (46)"
+  ],
+  "top": [
+   "EIF3I",
+   "RPS16",
+   "FAU",
+   "NOP58",
+   "RPS17",
+   "BMS1"
+  ]
+ },
+ "4": {
+  "n": 56,
+  "dominant_block": "A",
+  "modules": [
+   "actomyosin/Rho-Rac (5)",
+   "proteasome (30)",
+   "cullin-RING/ubiq (5)"
+  ],
+  "top": [
+   "RBX1",
+   "CAPZB",
+   "CFL1",
+   "CUL3",
+   "PSMB2",
+   "KCTD10"
+  ]
+ },
+ "5": {
+  "n": 34,
+  "dominant_block": "B",
+  "modules": [
+   "ribosome/translat. (3)"
+  ],
+  "top": [
+   "RTL10",
+   "RFC2",
+   "MED21",
+   "RPL36",
+   "NFYA",
+   "RPRD1A"
+  ]
+ },
+ "6": {
+  "n": 41,
+  "dominant_block": "A",
+  "modules": [
+   "actomyosin/Rho-Rac (6)",
+   "membrane traffic (3)"
+  ],
+  "top": [
+   "PPP1CB",
+   "DNM2",
+   "ITGAV",
+   "ARPC4",
+   "UBAP1",
+   "SRP54"
+  ]
+ },
+ "7": {
+  "n": 39,
+  "dominant_block": "C",
+  "modules": [
+   "membrane traffic (3)",
+   "DNA replication (5)",
+   "spliceosome (6)",
+   "tubulin/spindle (3)"
+  ],
+  "top": [
+   "RRM1",
+   "RPA1",
+   "CDC7",
+   "PRPF31",
+   "CHEK1",
+   "ISY1"
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+numpy==2.4.6
+scipy
+pyarrow==25.0.1
+pandas
+# evaluation / figures only
+scikit-learn
+umap-learn

@@ -1,0 +1,5 @@
+block,calls,genes,per_gene,OR_calls,OR_genes,OR_per_gene,implied_FDP
+A_bands,754,199,0.1502,0,0,0.0,0.0
+B_hetero,258,66,0.0514,0,0,0.0,0.0
+C_moderation,1438,266,0.2864,0,0,0.0,0.0
+D_selforg,2890,2048,0.5756,13,10,0.4643,0.8066

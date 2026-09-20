@@ -1,0 +1,407 @@
+{
+ "CORUM_filtered": {
+  "CP_only": 0.14319937620044185,
+  "SPATIAL_only": 0.07092677269465274,
+  "SPATIAL_permuted": 0.004369046173517777,
+  "SPATIAL_A_bands": 0.04948422594184047,
+  "SPATIAL_B_hetero": 0.010657990065336284,
+  "SPATIAL_C_moderation": 0.06652940837889575,
+  "SPATIAL_D_selforg": 0.019930500474305345,
+  "CP+SPATIAL_w0.02": 0.14368014322656955,
+  "CP+SPATIAL_w0.05": 0.1442752442908682,
+  "CP+SPATIAL_w0.10": 0.1444118359054782,
+  "CP+SPATIAL_w0.20": 0.14339163650429348,
+  "CP+SPATIAL_w0.30": 0.14146351541758226,
+  "CP+SPATIAL_w0.50": 0.12961404270820973,
+  "SPATIAL_only__delta": -0.0722726035057891,
+  "SPATIAL_only__ci": [
+   -0.08238439738145559,
+   -0.06275634971799478
+  ],
+  "SPATIAL_permuted__delta": -0.13883033002692408,
+  "SPATIAL_permuted__ci": [
+   -0.15461574211971574,
+   -0.12391295225907512
+  ],
+  "SPATIAL_A_bands__delta": -0.09371515025860136,
+  "SPATIAL_A_bands__ci": [
+   -0.10494535730132075,
+   -0.08283946952539023
+  ],
+  "SPATIAL_B_hetero__delta": -0.13254138613510555,
+  "SPATIAL_B_hetero__ci": [
+   -0.14756032266734206,
+   -0.11831272219191578
+  ],
+  "SPATIAL_C_moderation__delta": -0.0766699678215461,
+  "SPATIAL_C_moderation__ci": [
+   -0.088123237793067,
+   -0.06603132149070329
+  ],
+  "SPATIAL_D_selforg__delta": -0.12326887572613648,
+  "SPATIAL_D_selforg__ci": [
+   -0.13761242082464273,
+   -0.10991787375636417
+  ],
+  "CP+SPATIAL_w0.02__delta": 0.00048076702612770823,
+  "CP+SPATIAL_w0.02__ci": [
+   2.016277009670521e-05,
+   0.0008992859384592795
+  ],
+  "CP+SPATIAL_w0.05__delta": 0.001075868090426367,
+  "CP+SPATIAL_w0.05__ci": [
+   0.00035755926487957224,
+   0.0017698715952487092
+  ],
+  "CP+SPATIAL_w0.10__delta": 0.0012124597050363552,
+  "CP+SPATIAL_w0.10__ci": [
+   -4.570020326589107e-05,
+   0.0024965972820069435
+  ],
+  "CP+SPATIAL_w0.20__delta": 0.00019226030385162187,
+  "CP+SPATIAL_w0.20__ci": [
+   -0.0023678547227812263,
+   0.002719284164270874
+  ],
+  "CP+SPATIAL_w0.30__delta": -0.0017358607828595832,
+  "CP+SPATIAL_w0.30__ci": [
+   -0.005486747861758953,
+   0.0019864323201377355
+  ],
+  "CP+SPATIAL_w0.50__delta": -0.013585333492232118,
+  "CP+SPATIAL_w0.50__ci": [
+   -0.018978475650044523,
+   -0.008325280970289553
+  ],
+  "SPATIAL_only__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_permuted__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_A_bands__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_B_hetero__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_C_moderation__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_D_selforg__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.50__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.05__p_holm": {
+   "p_raw": 0.0038,
+   "p_holm": 0.019,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.02__p_holm": {
+   "p_raw": 0.0424,
+   "p_holm": 0.1696,
+   "reject_at_0.05": false
+  },
+  "CP+SPATIAL_w0.10__p_holm": {
+   "p_raw": 0.0586,
+   "p_holm": 0.1758,
+   "reject_at_0.05": false
+  },
+  "CP+SPATIAL_w0.30__p_holm": {
+   "p_raw": 0.3502,
+   "p_holm": 0.7004,
+   "reject_at_0.05": false
+  },
+  "CP+SPATIAL_w0.20__p_holm": {
+   "p_raw": 0.8696,
+   "p_holm": 0.8696,
+   "reject_at_0.05": false
+  }
+ },
+ "CORUM_all": {
+  "CP_only": 0.10627834350863742,
+  "SPATIAL_only": 0.058569052016775036,
+  "SPATIAL_permuted": 0.007655031412698501,
+  "SPATIAL_A_bands": 0.04736643876886365,
+  "SPATIAL_B_hetero": 0.014133070476298743,
+  "SPATIAL_C_moderation": 0.05237470655948178,
+  "SPATIAL_D_selforg": 0.021001342182841744,
+  "CP+SPATIAL_w0.02": 0.10681001508340743,
+  "CP+SPATIAL_w0.05": 0.10811561265848531,
+  "CP+SPATIAL_w0.10": 0.10964082648978409,
+  "CP+SPATIAL_w0.20": 0.11058434869669144,
+  "CP+SPATIAL_w0.30": 0.10972364795842418,
+  "CP+SPATIAL_w0.50": 0.10053680819829841,
+  "SPATIAL_only__delta": -0.04770929149186238,
+  "SPATIAL_only__ci": [
+   -0.05404486474098858,
+   -0.04161096571883565
+  ],
+  "SPATIAL_permuted__delta": -0.09862331209593891,
+  "SPATIAL_permuted__ci": [
+   -0.10744948848854158,
+   -0.09006786006467368
+  ],
+  "SPATIAL_A_bands__delta": -0.05891190473977376,
+  "SPATIAL_A_bands__ci": [
+   -0.06572143495935909,
+   -0.05231906263347092
+  ],
+  "SPATIAL_B_hetero__delta": -0.09214527303233869,
+  "SPATIAL_B_hetero__ci": [
+   -0.10046798493897961,
+   -0.08400064315657234
+  ],
+  "SPATIAL_C_moderation__delta": -0.05390363694915564,
+  "SPATIAL_C_moderation__ci": [
+   -0.06066663031461051,
+   -0.047377432085711976
+  ],
+  "SPATIAL_D_selforg__delta": -0.08527700132579567,
+  "SPATIAL_D_selforg__ci": [
+   -0.09323121412114363,
+   -0.07760801061146716
+  ],
+  "CP+SPATIAL_w0.02__delta": 0.0005316715747700056,
+  "CP+SPATIAL_w0.02__ci": [
+   0.0002448725927264985,
+   0.0007696544123386994
+  ],
+  "CP+SPATIAL_w0.05__delta": 0.0018372691498478963,
+  "CP+SPATIAL_w0.05__ci": [
+   0.001139966789653057,
+   0.0026842544495485603
+  ],
+  "CP+SPATIAL_w0.10__delta": 0.0033624829811466695,
+  "CP+SPATIAL_w0.10__ci": [
+   0.0020182179779899274,
+   0.0049257357760546395
+  ],
+  "CP+SPATIAL_w0.20__delta": 0.004306005188054038,
+  "CP+SPATIAL_w0.20__ci": [
+   0.0023855962509475525,
+   0.006340453510239981
+  ],
+  "CP+SPATIAL_w0.30__delta": 0.0034453044497867675,
+  "CP+SPATIAL_w0.30__ci": [
+   0.0008436932534628391,
+   0.006163878810995513
+  ],
+  "CP+SPATIAL_w0.50__delta": -0.005741535310338996,
+  "CP+SPATIAL_w0.50__ci": [
+   -0.009340120510949432,
+   -0.0022345775289337923
+  ],
+  "SPATIAL_only__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_permuted__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_A_bands__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_B_hetero__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_C_moderation__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_D_selforg__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.05__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.10__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.20__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.50__p_holm": {
+   "p_raw": 0.001,
+   "p_holm": 0.003,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.02__p_holm": {
+   "p_raw": 0.0016,
+   "p_holm": 0.0032,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.30__p_holm": {
+   "p_raw": 0.0108,
+   "p_holm": 0.0108,
+   "reject_at_0.05": true
+  }
+ },
+ "STRING_950": {
+  "CP_only": 0.08693846593907054,
+  "SPATIAL_only": 0.04894335719480262,
+  "SPATIAL_permuted": 0.004831426026810779,
+  "SPATIAL_A_bands": 0.03901540910257045,
+  "SPATIAL_B_hetero": 0.009378317737844293,
+  "SPATIAL_C_moderation": 0.04462291632401484,
+  "SPATIAL_D_selforg": 0.017005194465768522,
+  "CP+SPATIAL_w0.02": 0.0875428106755003,
+  "CP+SPATIAL_w0.05": 0.08844400211115933,
+  "CP+SPATIAL_w0.10": 0.08984569866701192,
+  "CP+SPATIAL_w0.20": 0.09064985159005183,
+  "CP+SPATIAL_w0.30": 0.08929358764321038,
+  "CP+SPATIAL_w0.50": 0.08189637796036274,
+  "SPATIAL_only__delta": -0.03799510874426791,
+  "SPATIAL_only__ci": [
+   -0.04183647695832328,
+   -0.03433237075967689
+  ],
+  "SPATIAL_permuted__delta": -0.08210703991225975,
+  "SPATIAL_permuted__ci": [
+   -0.08781781705395697,
+   -0.0767002800971239
+  ],
+  "SPATIAL_A_bands__delta": -0.04792305683650007,
+  "SPATIAL_A_bands__ci": [
+   -0.05230172709240593,
+   -0.043771019779082945
+  ],
+  "SPATIAL_B_hetero__delta": -0.07756014820122624,
+  "SPATIAL_B_hetero__ci": [
+   -0.08302784023048007,
+   -0.07234673350204991
+  ],
+  "SPATIAL_C_moderation__delta": -0.04231554961505569,
+  "SPATIAL_C_moderation__ci": [
+   -0.04612985386720138,
+   -0.038607228953048925
+  ],
+  "SPATIAL_D_selforg__delta": -0.06993327147330201,
+  "SPATIAL_D_selforg__ci": [
+   -0.07487607943518408,
+   -0.06522603777504853
+  ],
+  "CP+SPATIAL_w0.02__delta": 0.0006043447364297498,
+  "CP+SPATIAL_w0.02__ci": [
+   0.00033011498405286676,
+   0.0008492800311472724
+  ],
+  "CP+SPATIAL_w0.05__delta": 0.001505536172088794,
+  "CP+SPATIAL_w0.05__ci": [
+   0.001090210222420062,
+   0.0019081864361892775
+  ],
+  "CP+SPATIAL_w0.10__delta": 0.0029072327279414003,
+  "CP+SPATIAL_w0.10__ci": [
+   0.002142746846171538,
+   0.003675049865645064
+  ],
+  "CP+SPATIAL_w0.20__delta": 0.0037113856509813055,
+  "CP+SPATIAL_w0.20__ci": [
+   0.0024509817297099505,
+   0.005057320164331977
+  ],
+  "CP+SPATIAL_w0.30__delta": 0.0023551217041398497,
+  "CP+SPATIAL_w0.30__ci": [
+   0.0006771209585531712,
+   0.004064905253393054
+  ],
+  "CP+SPATIAL_w0.50__delta": -0.005042087978707805,
+  "CP+SPATIAL_w0.50__ci": [
+   -0.007563372748873554,
+   -0.0025823349838629116
+  ],
+  "SPATIAL_only__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_permuted__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_A_bands__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_B_hetero__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_C_moderation__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "SPATIAL_D_selforg__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.02__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.05__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.10__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.20__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.50__p_holm": {
+   "p_raw": 0.0,
+   "p_holm": 0.0,
+   "reject_at_0.05": true
+  },
+  "CP+SPATIAL_w0.30__p_holm": {
+   "p_raw": 0.006,
+   "p_holm": 0.006,
+   "reject_at_0.05": true
+  }
+ }
+}
