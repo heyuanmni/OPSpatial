@@ -10,6 +10,9 @@ Validated on three screens, two cell lines, two imaging panels, with **zero para
 between datasets — radii are specified in microns and converted per dataset; only the phenotype PCA
 is re-fit.
 
+**Replication reference (all parameters, methods, results and limitations):**
+https://claude.ai/artifact/RPZbBdsZ48A9xW71SQMGP1
+
 ---
 
 ## What this answers
