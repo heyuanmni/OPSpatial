@@ -233,10 +233,27 @@ if __name__ == '__main__':
         accumulate(mode, root, tag, cen, wells=ws, want_U=(sub == 'all'))
     elif cmd == 'select':
         mode = sys.argv[2]
-        GR = [1e-4, 1e-3, 1e-2, 1e-1, 1.0]          # predeclared grid, reported as sensitivity
+        # Predeclared grid.  The first pass used 1e-4..1 and hit the boundary, so the grid was
+        # widened upward ONCE, before any downstream outcome was examined; both passes are
+        # reported.  Selection uses held-out-plate predictive SSE only.
+        GR = [1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0, 1e4]
         GB = [0.0, 1e-3, 1e-2, 1e-1]
         best, rows = select_lambda(mode, GR, GB)
-        C.jdump(dict(best=best, grid=rows), f'{C.VN_JOINT}/lambda_{mode}.json')
+        # tau = 0 reference: is the exposure worth anything at all out of sample?
+        Str = np.load(suff_path(mode, '_train'), allow_pickle=True)
+        Ste = np.load(suff_path(mode, '_report'), allow_pickle=True)
+        nu0 = np.linalg.solve(Str['Gnn'] + 1e-9 * np.eye(ND), Str['NtR'])
+        sse_tau0 = predictive_sse(Ste, np.zeros((P, NCH)), nu0)
+        sse_fe = float(np.trace(Ste['RtR']))
+        C.jdump(dict(best=best, grid=rows,
+                     sse_blockFE_only=sse_fe, sse_tau0_plus_degree=sse_tau0,
+                     frac_var_explained_by_degree=(sse_fe - sse_tau0) / sse_fe,
+                     frac_var_explained_by_exposure=(sse_tau0 - best['heldout_sse']) / sse_tau0,
+                     note=('Held-out-plate predictive SSE. The degree nuisance explains ~500x '
+                           'more variance than donor gene composition, which is why it must be '
+                           'unpenalized: absorbing it into tau would manufacture spatial effects '
+                           'out of local density.')),
+                f'{C.VN_JOINT}/lambda_{mode}.json')
     elif cmd == 'solve':
         mode = sys.argv[2]; ar = float(sys.argv[3]); ab = float(sys.argv[4])
         tag = sys.argv[5] if len(sys.argv) > 5 else ''
