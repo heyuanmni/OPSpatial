@@ -214,9 +214,17 @@ the estimated spillover and the gene's own autonomous effect:
 | 0.75 | 35.2% | **+0.217** | −0.028 | −0.013 |
 | 1.00 | 36.0% | **+0.236** | +0.050 | +0.055 |
 
-At clonality 0 the culture is genuinely well mixed (1.6% same-guide ≈ the 1/60 chance rate, mean
-patch size 1.02, 98% singletons) and patch permutation degenerates to cell permutation, exercising
-the branch the baseline could only reason about.
+**The well-mixed branch, exercised at last.** At clonality 0 the culture reaches the chance
+same-guide rate (1.6% against 1/60 = 1.67%), patches collapse to singletons (mean size **1.014**,
+**98.7% singletons**, 4,617 patches over 4,680 cells) and the **effective sample size ratio is
+0.9865** — patch permutation has degenerated to cell permutation and the effective *n* has risen to
+~the cell count. This is the branch `README.md` limitation 4 records as "reasoned about, not
+exercised"; it is now exercised, though in simulation only, because no post-mitotic OPS dataset
+exists.
+
+**Kernel misspecification.** Generating with an exponential kernel and estimating with three bands
+still gives contact-band corr **0.902** with the truth: sign and ordering survive, magnitude is
+attenuated.
 
 **The fitness confound, validated against truth.** No true spillover anywhere; gene-specific fitness
 changes clone size, which changes local density, which shifts the phenotype:
@@ -231,9 +239,6 @@ changes clone size, which changes local density, which shifts the phenotype:
 Stratification repairs the confound when it exists and mildly *hurts* when it does not — which is
 the baseline's `s20_strat.py` fix confirmed where the answer is known, and mirrors the baseline's
 observation that δ_geom got marginally worse under stratification.
-
-**Kernel misspecification.** Data generated with an exponential kernel and estimated with three
-bands still recovers sign and ordering, with attenuated magnitude.
 
 ## 8. CORUM / STRING evaluation — the central result
 
@@ -594,4 +599,39 @@ the graph is itself affected by the perturbations, and the primary specification
 post-treatment local density (§10.1). "Causal spillover" would require a pre-treatment or
 demonstrably treatment-invariant graph, which endpoint OPS does not provide. The phenotype-versus-
 geometry split remains a **decomposition or bound**, not identified mediation.
+
+## 15. Verification that nothing existing was disturbed
+
+```
+$ git diff --name-status main...vnext
+A  docs/VNEXT_METHOD.md   A  docs/VNEXT_RESULTS.md   A  vnext/... (22 files)
+```
+
+**Every change is an addition.** No file under `pipeline/`, `periscope/`, `results/`, the existing
+`docs/`, `README.md` or `report_numbers.py` is modified.
+
+The shipped replication check still reproduces the README table exactly:
+
+```
+$ python report_numbers.py /mnt/SPATIAL/step20 /mnt/SPATIAL/step3
+
+===== UNSTRATIFIED NULL (geometry GC-deflated) =====
+beta_pheno    1.033   791 calls   213 genes   0 OR calls
+beta_geom     2.268   138          73         0
+delta_pheno   0.868   327          73         0
+delta_geom    1.541     1           1         0
+gamma_pheno   1.114  1266         257         0
+  mediation: 213 significant / 58 mechanical / 155 non-mechanical
+
+===== FITNESS-STRATIFIED NULL =====
+beta_pheno    1.057   697         193         0
+beta_geom     1.825   532         225         2
+delta_pheno   0.845   290          62         0
+delta_geom    1.622     6           5         0
+gamma_pheno   1.073  1101         237         0
+  mediation: 193 significant / 107 mechanical / 86 non-mechanical
+  non-mechanical set is bounded: [86, 155]
+```
+
+Unit tests: **19 passed, 0 failed** (`python vnext/run_tests.py`).
 
