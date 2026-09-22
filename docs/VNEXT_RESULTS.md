@@ -1007,7 +1007,7 @@ cell competition** — ribosome/proteostasis "loser" perturbations reshaping nei
 state — an established non-cell-autonomous phenomenon (the *Minute* phenotype) recovered here de novo
 from image-based screens. It is not explained by essentiality *per se*: replication score is flat
 against per-gene clone size (Spearman −0.03), and the effect survives a fitness-matched permutation,
-so it is a spatial interaction rather than a global fitness score.
+so it is a spatial interaction rather than a global fitness score. A preranked GSEA makes this unambiguous (`vn_gsea.py`, GO:BP + Reactome + Hallmark, 1,000 permutations): the DNA-channel neighbour-effect ranking is enriched at **FDR = 0** for the entire translation/ribosome-biogenesis programme — cytoplasmic translation (NES 3.4), peptide-chain elongation, translation initiation/termination, rRNA processing and the GCN2 amino-acid-starvation response. By contrast, GSEA on the cross-screen *replication score* itself yields **no FDR-significant term** (best q ≈ 0.10), consistent with the replication being directional structure rather than a single pathway (**Fig. 4e**).
 
 We tested whether the reproducible genes are classical **intercellular-communication** genes using a
 comprehensive external annotation (OmniPath intercell functional roles, aggregating CellPhoneDB,
@@ -1028,6 +1028,8 @@ signal in the shared morphology space and the **gene categories** that carry it,
 calls. (This native-channel comparison also scores PERISCOPE with the uncorrected block estimator and
 against six imaging channels Funk never measured, both of which dilute a magnitude match; but we do
 not lean on that — the gene-level test is genuinely weak.)
+
+**Restricting to the well-powered screen hit list sharpens the effect, as expected from the 6x difference in cells per guide** (`vn_funkhit_val.py`). Repeating the direction test with a rotation null on the Funk corrected calls rather than genome-wide roughly doubles the per-gene agreement: mean cosine 0.041 (genome-wide, n = 4,832) -> **0.092** (Funk corrected hits, n = 217) -> 0.083 (Funk shared-channel hits, n = 956), concordance 54% -> 58%. The smaller z on the hit set (+3.4 vs +7.2) reflects only the smaller gene count, not a weaker effect. Within Funk hits the DNA-channel decomposition still dominates (cosine 0.10) and a GSEA of the DNA-channel ranking keeps rRNA-processing/translation FDR-significant (q = 0.05), while the replication-score ranking still has no significant pathway. Every genome-wide conclusion holds on the well-powered hit list; the genome-wide numbers were diluted by low-power PERISCOPE per-gene estimates, not contradicted by them.
 
 **What this licenses.** A calibrated neighbour estimator extracts a non-cell-autonomous signal from
 existing image-based pooled screens that (a) is not the clone-density artefact, (b) is not driven by

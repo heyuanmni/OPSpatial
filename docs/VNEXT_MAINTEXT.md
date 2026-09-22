@@ -138,7 +138,7 @@ drive it are ribosomal and translation genes — among the top 3 % of genes by D
 effect, 69 of 152 are ribosomal/translational (odds ratio 10.5, *P* = 2×10⁻³⁵). This is the
 signature of **spatial cell competition**: perturbing a cell's ribosome or proteostasis machinery —
 the classic *Minute* "loser" genotype — reproducibly shifts the cell-cycle and DNA-content state of
-its neighbours. Restricting to genes with a significant shared-channel neighbour effect roughly
+its neighbours. A preranked GSEA of the DNA-channel neighbour effect is enriched at FDR ≈ 0 for the entire translation/ribosome-biogenesis programme (cytoplasmic translation NES 3.4; **Fig. 4e**), whereas GSEA on the cross-screen replication score alone yields no significant term. Restricting to genes with a significant shared-channel neighbour effect roughly
 doubles the per-gene directional agreement (**Fig. 4b**), and none of this is explained by
 essentiality *per se*: replication is flat against per-gene clone size (Spearman −0.03) and survives
 a fitness-matched permutation, so it is a spatial *interaction*, not a global fitness score.
@@ -231,10 +231,9 @@ not as a hit list.** All panels use the 44-feature basis shared by Funk and PERI
 DAPI + 14 phalloidin intensity moments), with the exact degree correction applied on each side.
 **a**, Genome-wide replication of neighbour-effect *direction* (per-gene cosine vs a permutation
 null), for DAPI-only vs DAPI+actin bases, raw vs degree-partialled, HeLa vs A549; dotted line,
-*z* = 1.96. **b**, Mean direction cosine restricted to Funk genes that are significant neighbour-effect
-hits on the shared channels; actin-channel hits replicate best. **c**, Reproducible cosine carried by
+*z* = 1.96. **b**, Mean per-gene direction cosine for the full shared-gene set versus DAPI-channel hits, actin-channel hits and the calibrated Funk corrected hit list; any hit definition replicates about twice as strongly as genome-wide, the genome-wide value being diluted by low-power PERISCOPE per-gene estimates. **c**, Reproducible cosine carried by
 each channel subspace (shape, DNA, actin), showing the ribosome/translation signal loads on
 neighbours' DNA content. **d**, Enrichment of the top-150 replicating genes for proteostasis terms
 (UniProt; orange, *q* < 0.05) versus intercellular-communication roles (OmniPath intercell; grey, all
 n.s.): the reproducible signal is proteostasis/competition, not ligand–receptor or junctional
-communication.
+communication. **e**, Preranked GSEA (GO:BP + Reactome + Hallmark) of the DNA-channel neighbour-effect ranking; the ten leading gene sets are the translation/ribosome-biogenesis programme, all at FDR ≈ 0. GSEA on the replication score alone gives no significant term (not shown).
