@@ -21,6 +21,9 @@ is itself affected by the perturbations. The stronger grade is not claimed.
 | Does A+S⊥ improve it? | **No, anywhere.** 1/9 Funk, 0/9 HeLa, 0/9 A549. The spatial block measures the autonomous axes better; it does not add orthogonal ones. |
 | Is the shipped phenotype a direct effect? | **No.** It is conditioned on post-treatment geometry, which carries 18.1% of phenotype variance. |
 | Does calibration transfer across screens? | **Yes, tightly** — β_pheno λ_OR 1.140 / 1.151 / 1.150 across Funk, PERISCOPE HeLa and A549, zero parameter changes. |
+| Do per-gene spatial effects replicate across screens? | **No.** Spearman +0.008 HeLa↔A549, against **+0.337** for the autonomous readout on the same cells. |
+| Is the effect dose-proportional? | **No.** Gene-specific excess is flat across doses 1–4 — the additive exposure mapping is misspecified. |
+| Is the signal non-cell-autonomous *signalling*? | **No evidence for it.** Zero secreted/ECM/growth-factor genes among 278 calls; proteasome (a negative control) enriches 10×. It looks like fitness-linked crowding. |
 
 ---
 
@@ -659,6 +662,119 @@ exclusion is already blocking the leak path that residualisation would otherwise
 arms' 254–278) and its geometry channels are uninterpretable under the approximation. On this
 dataset the marginal estimator is what I would report.
 
+## 11c. Does the spatial signal actually validate? Three direct tests
+
+CORUM measures whether two genes sit in the same protein complex. There is no reason a spillover
+effect should be organised that way — a secreted ligand, an ECM remodeler and a gap-junction
+component can produce near-identical neighbourhood effects while sharing no complex. So the
+negative CORUM result in §8 is weak evidence either way, and three better-aimed tests were run.
+
+### 11c.1 Cross-dataset replication — **fails at gene level**
+
+Do genes with large spatial effects on Funk show them on PERISCOPE? The phenotype PCs are fitted
+per dataset so individual channels are not comparable, but per-gene effect **magnitude** is, and
+the four **geometry** channels are the same physical quantities in both.
+
+| comparison | magnitude Spearman | vs permutation null |
+|---|---|---|
+| Funk ↔ PERISCOPE HeLa | **+0.027** | z = +2.0 |
+| Funk ↔ PERISCOPE A549 | **+0.016** | z = +1.2 |
+| **PERISCOPE HeLa ↔ A549** *(same dataset, same pipeline, 19,795 genes)* | **+0.008** | — |
+
+Funk-called genes are barely elevated in PERISCOPE (median max\|z\| 3.072 vs 2.997, p = 0.051,
+rank-biserial +0.059). Stratifying by statistical power does **not** help — all ten deciles of the
+HeLa↔A549 comparison sit between −0.029 and +0.042, including the best-powered one.
+
+**The control that settles the interpretation.** Low cross-line agreement could just mean the
+biology is cell-line specific. It does not, because the *autonomous* readout from the **same cells**
+replicates perfectly well:
+
+| readout, HeLa ↔ A549 | magnitude Spearman | direction |
+|---|---|---|
+| **Autonomous (CP profile)** | **+0.337** | z = **+34.2** |
+| **Spatial** | **+0.008** | — |
+
+> **A 40× gap.** Per-gene spatial effect magnitude is essentially not reproducible across
+> independent screens, and cell-line specificity cannot explain it.
+
+**One thing does replicate**: the *direction* of the geometry-channel response, Funk ↔ HeLa, at
+cosine +0.0404 against a null of +0.0018 (z = **+6.8**) — and **+0.199 among Funk-called genes**,
+five times the all-gene value. So how a gene rearranges its neighbours reproduces across datasets
+even though the magnitude ranking does not.
+
+### 11c.2 Dose-response — real, but **not dose-proportional**
+
+If the exposure mapping is right, a recipient touched by two gene-*g* cells should shift about
+twice as far along *g*'s direction as one touched by one. τ_g is fitted on **training plates** and
+the projection measured on **held-out plates**, so the direction is out-of-sample.
+
+A raw dose-response is confounded — higher dose to *g* also means higher total degree, and degree
+drives the residual. The null therefore re-projects the *same* recipient–gene–dose triples onto a
+**permuted gene direction**, holding dose and degree fixed.
+
+| dose | n | proj on τ_g | direction-permuted null | **gene-specific excess** | additive model predicts |
+|---|---|---|---|---|---|
+| 1 | 414,554 | +1.452 | +1.354 | **+0.098** | +0.098 |
+| 2 | 43,721 | +3.284 | +3.148 | **+0.135** | +0.196 |
+| 3 | 3,700 | +5.103 | +4.972 | **+0.132** | +0.294 |
+| 4 | 301 | +6.781 | +6.681 | **+0.100** | +0.392 |
+
+**There is a gene-specific effect at every dose, and it does not scale with dose.** The additive
+exposure mapping `E = Σ_j q_ij K_b` — which the whole model is built on — is not supported by the
+data. A saturating or binary "any exposure" mapping would fit better. (Doses 3–4 are thin; the
+well-powered comparison is 1 vs 2, where the excess rises 0.098 → 0.135 rather than doubling.)
+
+### 11c.3 Mechanistic annotation — points at **fitness, not signalling**
+
+The right prior class for a non-cell-autonomous readout is proteins that *can* act on a neighbour:
+secreted, plasma membrane, ECM, junction, receptor. Contrast is **spatially called (278)** against
+**autonomous-strong but not spatially called (278, size-matched)**, which holds constant the fact
+that the gene does something detectable. UniProt reviewed human, pre-declared categories, Fisher
+exact with Benjamini-Hochberg.
+
+| category | spatial | auto-only | odds ratio | q |
+|---|---|---|---|---|
+| **proteasome** *(negative control)* | 0.102 | 0.011 | **10.13** | **<0.001** |
+| receptor | 0.062 | 0.015 | **4.40** | **0.021** |
+| **ribosome** *(negative control)* | 0.244 | 0.140 | **1.98** | **0.012** |
+| plasma membrane | 0.076 | 0.055 | 1.41 | 0.78 |
+| nucleus *(negative control)* | 0.695 | 0.697 | 0.99 | 1.00 |
+| cell junction | 0.025 | 0.030 | 0.86 | 1.00 |
+| cell adhesion | 0.011 | 0.015 | 0.74 | 1.00 |
+| **secreted** | **0.000** | 0.007 | **0.00** | 0.62 |
+| extracellular matrix | 0.000 | 0.000 | — | 1.00 |
+| growth factor / cytokine | 0.000 | 0.000 | — | 1.00 |
+
+> **The most enriched category is a negative control**, and **zero** of the 278 spatial calls are
+> secreted proteins, ECM components or growth factors. Junction and adhesion proteins are
+> *depleted*. The one mechanistic category that does enrich is receptors (OR 4.40).
+
+The parsimonious reading is fitness. Proteasome and ribosome knockouts are the most
+growth-defective genes in the library, and spatially called genes do carry a growth defect: median
+2,048 clones against 2,224 for other testable genes (p = 1.6 × 10⁻⁶).
+
+**This is not a power artefact, and the direction of the check matters.** Called genes have
+*fewer* contact pairs than uncalled ones (median 3,620 vs 4,382). If calls were noise they would
+concentrate where there is *more* data, not less. The signal is real; it is concentrated in
+growth-defective genes.
+
+### What the three tests together support
+
+* The statistic is **well calibrated** (λ_OR 1.14–1.15 across three screens, zero control calls)
+  and detects something **real** (guide concordance 0.567 vs 0.005; calls where data is scarcer,
+  not richer).
+* What it is detecting looks like **fitness-linked neighbourhood rearrangement — crowding and
+  altered local composition — not secreted signalling.** That is the *crowding* arm of the
+  baseline's own mediation framing, and it is a legitimate biological readout. It is not evidence
+  of cell–cell communication.
+* **Per-gene estimates do not replicate across screens**, while the autonomous readout from the
+  same cells replicates at ρ = 0.34.
+* **The additive exposure model is misspecified** — the effect is present but saturating.
+
+None of this invalidates the calibration deliverable, which is what the baseline actually claims.
+It does mean per-gene spatial hits should not be interpreted as signalling candidates without
+independent evidence, and the co-culture arm remains the decisive experiment.
+
 ## 12. Computational cost
 
 All CPU, 32 cores, 125 GB RAM, no GPU anywhere. Funk = 30.66 M cells, 46 wells, 8 plates,
@@ -811,6 +927,28 @@ the autonomous profile.
 > autonomous biological axes; it does not carry functional information orthogonal to them.** This is
 > the same conclusion `ENCODER.md` §3.3 reached, now established under complex-disjoint folds,
 > training-fold-only tuning and degree-matched negatives.
+
+### Do the spatial features validate?
+
+**Partly, and not where it was hoped.** Three direct tests (§11c):
+
+* **Calibration and detection: yes.** λ_OR 1.14–1.15 on three screens with zero control calls,
+  guide concordance 0.567 vs 0.005, and calls concentrated where there is *less* data rather than
+  more — so the signal is not a power artefact.
+* **Per-gene replication across screens: no.** HeLa↔A549 magnitude Spearman +0.008 against the
+  autonomous readout's +0.337 on the same cells. The geometry-response *direction* does replicate
+  (Funk↔HeLa z = +6.8, cosine 0.199 among called genes), so *how* a gene rearranges neighbours
+  carries across datasets even though the magnitude ranking does not.
+* **Dose-proportionality: no.** The gene-specific excess is flat across doses 1–4 rather than
+  scaling — the additive exposure mapping is misspecified; a saturating one would fit better.
+* **Mechanism: it looks like fitness, not signalling.** Zero of 278 calls are secreted, ECM or
+  growth-factor genes; the most enriched category is the proteasome negative control (OR 10.1);
+  called genes carry a growth defect (p = 1.6 × 10⁻⁶).
+
+The honest summary: the estimator measures something real and well calibrated, but at gene level
+it is reading **fitness-linked neighbourhood rearrangement**, not cell–cell communication. Spatial
+hits should not be called signalling candidates without independent evidence, and the arrayed
+co-culture arm remains the decisive experiment — as the baseline already argued.
 
 ### Which causal grade is supported?
 
