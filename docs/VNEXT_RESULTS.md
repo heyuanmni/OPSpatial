@@ -567,6 +567,63 @@ available:
 $PY vn_eval.py /mnt/PERISCOPE/vnext/perm_HeLa_marginal_block.npz /mnt/PERISCOPE/vnext
 ```
 
+## 11b. The required-comparison grid
+
+Every arm, scored identically: genomic-control λ against the OR cutting controls, genes called at
+Bonferroni, control calls, and the band profile that constitutes the signed specification test.
+Machine-readable in `eval/comparison_grid.json`.
+
+| arm | λ_OR pheno | genes | OR calls | λ_OR geom | NTC \|z\| | genes by band |
+|---|---|---|---|---|---|---|
+| *baseline Step 19 encoder* | *1.043* | *199* | *0* | — | — | — |
+| *baseline Step 20, block null* | *1.033* | *213* | *0* | — | — | — |
+| *baseline Step 20, fitness-stratified* | *1.057* | *193* | *0* | — | — | — |
+| **cross-fitted marginal, hard clone** (primary) | 1.140 | **278** | 0 | 2.590 | 9.37 | 235 / 178 / 43 |
+| cross-fitted marginal, fitness-stratified | 1.136 | 254 | 0 | 2.113 | 7.09 | 226 / 151 / 35 |
+| cross-fitted marginal, adaptive q | 1.140 | 277 | 0 | 2.593 | 9.37 | 234 / 178 / 43 |
+| cross-fitted marginal, known lineage | 1.141 | 273 | 0 | 2.520 | 9.25 | 234 / 177 / 44 |
+| marginal, in-sample residualisation | 1.141 | 276 | 0 | 2.648 | 9.37 | 235 / 175 / 44 |
+| marginal, **no** autonomous residualisation | 1.106 | 256 | 0 | 2.289 | 9.01 | 218 / 159 / 34 |
+| marginal, **geometry-conditioned** phenotype | **1.082** | 218 | 0 | 2.590 | 6.71 | 201 / 107 / 26 |
+| joint, hard clone *(approx)* | 1.176 | 258 | 0 | *5.142* | 10.38 | 229 / 143 / 22 |
+| joint, adaptive q *(approx)* | 1.176 | 258 | 0 | *5.143* | 10.38 | 229 / 143 / 22 |
+| joint, known lineage *(approx)* | 1.147 | 256 | 0 | *5.123* | 10.48 | 230 / 141 / 21 |
+| joint, in-sample residualisation *(approx)* | 1.182 | 256 | 0 | *5.113* | 10.40 | 227 / 143 / 22 |
+| joint, no autonomous residualisation *(approx)* | 1.166 | 246 | 0 | *4.672* | 10.22 | 216 / 130 / 19 |
+| joint, geometry-conditioned phenotype *(approx)* | 1.071 | 181 | 0 | *5.142* | 7.28 | 163 / 63 / 16 |
+
+*Italicised λ_OR geom under joint arms is not interpretable — see §9.* **Zero OR-control calls in
+every single arm**, and band decay is monotone in every single arm.
+
+**What the grid actually shows.**
+
+**1. The clone rule barely matters on Funk.** hard_clone 278 genes, adaptive 277, known_lineage 273,
+λ_OR 1.140 / 1.140 / 1.141. Because the screen is overwhelmingly clonal, all three rules agree —
+which is the point of estimating `q` rather than assuming it.
+
+**2. Autonomous residualisation barely matters either, and cross-fitting matters less.**
+Cross-fitted 278 genes at λ_OR 1.140; in-sample 276 at 1.141 — a wash. Removing it entirely gives
+256 genes at 1.106. At ~1,500 cells per guide there is almost nothing to overfit, and same-guide
+exclusion is already blocking the leak path that residualisation would otherwise have to close.
+
+**3. The geometry-conditioned arm quantifies what the shipped pipeline buys and what it costs.**
+
+| | λ_OR | genes | NTC \|z\| | bands |
+|---|---|---|---|---|
+| `X40_total` (total effect) | 1.140 | **278** | **9.37** | 235 / 178 / 43 |
+| `X40_cond_proj` (conditioned, same axes) | **1.082** | 218 | 6.71 | 201 / 107 / 26 |
+| shipped Step 20 (conditioned, own axes) | **1.033** | 213 | — | — |
+
+> Conditioning on post-treatment geometry **improves λ_OR and costs 60 genes and a third of the
+> positive control**. The shipped pipeline's excellent calibration (1.033) is therefore
+> substantially *purchased* by removing the fitness-linked geometry variance — which is also where
+> part of the real total spillover lives. Both arms are legitimate; they answer different
+> questions, and the grid makes the price explicit.
+
+**4. The joint estimator is uniformly more conservative** (246–258 genes against the marginal
+arms' 254–278) and its geometry channels are uninterpretable under the approximation. On this
+dataset the marginal estimator is what I would report.
+
 ## 12. Computational cost
 
 All CPU, 32 cores, 125 GB RAM, no GPU anywhere. Funk = 30.66 M cells, 46 wells, 8 plates,
@@ -661,10 +718,16 @@ Nothing existing was modified.
 * **Calibration.** vNext's β_pheno λ_OR is 1.140 against the baseline's 1.033. Expected — the total
   outcome retains fitness-linked geometry variance — but not an improvement.
 * **β_geom still does not calibrate on Funk.**
-* **Cross-fitting barely changes anything on Funk** (held-out R² −0.00116 vs −0.00087 in-sample).
+* **Cross-fitting barely changes anything on Funk**: 278 genes at λ_OR 1.140 cross-fitted against
+  276 at 1.141 in-sample — a wash. Held-out R² of the own-gene mean is −0.00116 vs −0.00087.
 * **Dropping autonomous residualisation entirely** gives λ_OR 1.106 and 256 genes, i.e. *slightly
   better* calibration than the cross-fitted arm. On this dataset the same-guide exclusion is doing
   nearly all the work and the autonomous term (1.2% of variance) is close to irrelevant.
+* **The clone rule barely matters either**: hard_clone 278 genes, adaptive 277, known_lineage 273.
+* **The shipped pipeline's calibration advantage is purchased, not free.** The geometry-conditioned
+  arm on identical axes gives λ_OR 1.082 against `X40_total`'s 1.140 — better — but calls 218 genes
+  against 278 and has a positive control of 6.71 against 9.37. The shipped 1.033 sits further along
+  the same trade-off.
 * **The joint model does not scale** to a genome-wide library.
 
 ### Does adaptive weighting help, in clonal and well-mixed regimes?
