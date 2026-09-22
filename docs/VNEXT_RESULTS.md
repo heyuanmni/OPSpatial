@@ -23,7 +23,9 @@ is itself affected by the perturbations. The stronger grade is not claimed.
 | Does calibration transfer across screens? | **Yes, tightly** — β_pheno λ_OR 1.140 / 1.151 / 1.150 across Funk, PERISCOPE HeLa and A549, zero parameter changes. |
 | Do per-gene spatial effects replicate across screens? | **No.** Spearman +0.008 HeLa↔A549, against **+0.337** for the autonomous readout on the same cells. |
 | Is the effect dose-proportional? | **No.** Gene-specific excess is flat across doses 1–4 — the additive exposure mapping is misspecified. |
-| Is the signal non-cell-autonomous *signalling*? | **No evidence for it.** Zero secreted/ECM/growth-factor genes among 278 calls; proteasome (a negative control) enriches 10×. It looks like fitness-linked crowding. |
+| **Is the estimator itself biased toward fitness?** | **Yes, and it is now fixed.** On a pure-noise outcome the block null alone gives corr(\|z\|, clone size) = −0.168; a density-driven outcome manufactures **247 spurious gene calls**, and **33% of the real hit list** sits in that artefact set. Two exact fixes cut the artefact 247 → **7**. |
+| **What effect size could we have detected?** | **0.10 residual SD at 97% power**, 0.05 at 31%. The null result is a *bound*, not an absence of evidence. |
+| Is the signal non-cell-autonomous *signalling*? | **No evidence for it.** Zero secreted/ECM/growth-factor genes among the calls, before or after correction. Proteasome enrichment **survives** correction (OR 7.11), so proteasome loss does appear to have a genuine spatial phenotype — contact/crowding-mediated, not diffusible. |
 
 ---
 
@@ -775,6 +777,154 @@ None of this invalidates the calibration deliverable, which is what the baseline
 It does mean per-gene spatial hits should not be interpreted as signalling candidates without
 independent evidence, and the co-culture arm remains the decisive experiment.
 
+## 11d. A density artefact in the estimator: diagnosis, quantification, and fix
+
+This is the strongest result in the document, and it was found by asking a question about the
+*estimator* rather than about biology: **is the pipeline biased toward calling fitness-affecting
+genes?** That is answerable by deleting the biology — keep the real graph, the real clone
+structure and the real per-gene patch-size distributions, and replace only the recipient outcome
+with something containing no gene-specific spatial signal. Any surviving association with gene
+fitness is then 100% artefact.
+
+### 11d.1 The diagnosis
+
+| synthetic outcome | null | corr(\|z\|, fitness) | corr(\|z\|, clone size) | λ | genes called |
+|---|---|---|---|---|---|
+| **pure noise** | block | −0.103 | **−0.168** | 1.06 | 1 |
+| pure noise | clone-size | −0.007 | **−0.009** | 1.05 | 2 |
+| **density-driven** | block | −0.063 | −0.183 | **2.93** | **247** |
+| density-driven | clone-size | −0.058 | −0.158 | 1.47 | 71 |
+| *(real data, for reference)* | block | *−0.157* | *−0.187* | *1.21* | *278* |
+
+Two things to notice.
+
+**Pure noise already produces the fitness association.** With iid noise as the outcome — no
+biology whatsoever — the block null yields corr(\|z\|, clone size) = **−0.168**, against −0.187 on
+real data. Almost the entire association reported in §11c.3 is reproduced by a pipeline analysing
+noise.
+
+**A density-driven outcome produces 247 spurious gene calls at λ = 2.93** — against 278 calls on
+real data. Those numbers are uncomfortably close.
+
+### 11d.2 Confirmation: a third of the real hit list is in the artefact set
+
+| | |
+|---|---|
+| genes called on the pure-density synthetic | 247 |
+| genes called on real data | 278 |
+| **overlap** | **92** |
+| expected by chance | 13.7 |
+| Fisher odds ratio | **14.6**, p = 1.9 × 10⁻⁵⁶ |
+| fraction of real calls in the artefact set | **33.1%** |
+| ρ(\|z\| real, \|z\| artefact) over all testable genes | **+0.188** |
+
+### 11d.3 The two mechanisms
+
+**Clone-size / null mismatch.** Under block permutation a gene's patches are replaced by a random
+draw from its tiles, so a gene whose clones are systematically small is compared against
+average-size clones. Any dependence of the recipient residual on donor clone size then becomes a
+systematic offset.
+
+**Density coupling.** The marginal estimator — the primary one — carries **no degree control at
+all**, while local density explains ~500× more held-out residual variance than gene composition
+(§6). A gene whose clones sit in sparse regions gets a systematically shifted recipient residual.
+
+### 11d.4 Both fixes are exact, not approximations
+
+* **Clone-size-stratified permutation.** A patch is exchanged only with a patch of the same
+  physical footprint in the same tile, so the contrast becomes *"given a donor clone of this size,
+  here, does its identity matter?"*. Fitness is conditioned out **by construction**. This is
+  deliberately preferred to regressing the gene-level statistic on fitness, which would delete real
+  biology along with the confound — proteasome or ribosome loss can genuinely produce a spatial
+  phenotype, and a fitness regression cannot tell that apart from the artefact.
+* **Degree residualisation.** Band-wise weighted degree is **label-invariant** — a sum of edge
+  weights that does not depend on which gene any donor carries — so partialling it out of the
+  outcome before accumulation leaves the permutation test exact.
+
+### 11d.5 The fix works
+
+Pure-density synthetic, run through the corrected pipeline:
+
+| pipeline | λ | genes called |
+|---|---|---|
+| original (block null, no degree control) | **2.926** | **247** |
+| + degree partialled out of the outcome | 1.155 | **10** |
+| + degree **and** clone-size-stratified null | **1.141** | **7** |
+
+> **A 97% reduction in manufactured calls**, and λ from 2.93 to 1.14.
+
+Corrected estimator on real data: **221 genes**, λ_OR **1.151** (phenotype) and **1.345**
+(geometry), **zero OR-control calls**, band decay 189 / 139 / 31.
+
+### 11d.6 What survives, and what it means
+
+Because the corrected pipeline demonstrably no longer manufactures density artefacts, what it
+still calls is much more likely to be real. The proteasome enrichment **survives correction**:
+
+| | original | corrected |
+|---|---|---|
+| genes called | 278 | 221 |
+| proteasome odds ratio | 10.13 (q<0.001) | **7.11 (q<0.001)** |
+| secreted / ECM / growth factor | 0.000 | 0.000 |
+
+**Proteasome loss appears to produce a genuine spatial phenotype.** The original estimate was
+inflated by the artefact but not created by it — proteostasis collapse plausibly changes secretome,
+stress signalling, cell size and packing, all routes to a neighbour effect. Labelling the
+proteasome a "negative control", as an earlier draft of this document did, was wrong; it is
+*fitness-entangled*, which is a different thing. The genuine negative controls remain the OR
+cutting controls and nontargeting, and both stay clean throughout.
+
+Still zero secreted, ECM or growth-factor genes among the calls. Over 0–32 µm bands with
+block centring, that is the expected signature of **contact- and crowding-mediated** biology rather
+than diffusible signalling.
+
+### 11d.7 PERISCOPE independently confirms the artefact diagnosis
+
+PERISCOPE measures fitness *reliably* — per-gene mean clone size replicates across cell lines at
+Spearman **+0.366** (19,795 genes). But the spatial statistic does **not** track it:
+
+| | HeLa | A549 |
+|---|---|---|
+| corr(β_pheno \|z\|, clone size) | −0.035 | +0.012 |
+| corr(β_geom \|z\|, clone size) | −0.061 | −0.015 |
+| *(Funk, for reference)* | *−0.157* | |
+
+The signs do not even agree between the two PERISCOPE lines. This is exactly what the artefact
+account predicts: PERISCOPE clones are far smaller (mean 1.0–1.4 against Funk's 3.3), so the
+clone-size variance driving the null mismatch is compressed and the artefact is weaker — and where
+the artefact is weaker, the fitness association disappears.
+
+**PERISCOPE therefore does serve as a validation endpoint, just not the hypothesised one.** It does
+not support a fitness-mediated spatial claim; it independently corroborates that the Funk fitness
+association was largely an estimator artefact.
+
+## 11e. Detection limit: what effect size would we have found?
+
+A null result cannot distinguish "there is no spillover" from "this design cannot see it". A
+spike-in can. A known spillover was injected into the **contact band of the real data** — real
+graph, real clones, real residuals — and recovered with the **ordinary pipeline**, same null, same
+threshold:
+
+    R_i  ->  R_i + delta * sum_j q_ij K_0(d_ij) 1[gene(j)=g] * v_g
+
+with `v_g` a random unit direction in the 40-PC space and `delta` in units of the per-cell residual
+SD (measured: 1.8168). 300 spiked genes, 100 permutations per level.
+
+| δ (per-cell residual SD) | 0.00 | 0.01 | 0.02 | **0.05** | **0.10** | 0.20 | 0.50 |
+|---|---|---|---|---|---|---|---|
+| **power** | 7.0%* | 7.0% | 7.7% | **31.3%** | **96.7%** | 100% | 100% |
+| background call rate | 5.44% | 5.44% | 5.44% | 5.44% | 5.42% | 5.40% | 5.30% |
+
+*\* 7.0% at δ=0 is the base rate of real calls among the 300 randomly chosen genes, matching the
+5.44% background.*
+
+This is cheap because `U[patch, band, channel]` is **linear** in the residual, so
+`U(R + ΔR) = U(R) + U(ΔR)`: one accumulation pass over the spike direction gives the whole curve.
+
+> **A contact spillover of 10% of a cell's residual SD would have been detected in 97% of genes,
+> and 5% in 31%.** The null result is therefore a *bound*: effects larger than ~0.1 SD are
+> excluded for the genes tested. Below ~0.02 SD the design is blind.
+
 ## 12. Computational cost
 
 All CPU, 32 cores, 125 GB RAM, no GPU anywhere. Funk = 30.66 M cells, 46 wells, 8 plates,
@@ -949,6 +1099,22 @@ The honest summary: the estimator measures something real and well calibrated, b
 it is reading **fitness-linked neighbourhood rearrangement**, not cell–cell communication. Spatial
 hits should not be called signalling candidates without independent evidence, and the arrayed
 co-culture arm remains the decisive experiment — as the baseline already argued.
+
+### Is the estimator sound?
+
+**Not as originally specified — and this is the most consequential finding here.** Run on outcomes
+containing no gene-specific spatial signal at all, the standard marginal estimator with a
+block-permutation null manufactures a fitness association (corr −0.168 on *pure noise*) and, on a
+density-driven outcome, **247 spurious gene calls** against 278 on real data — with **33% of the
+real calls falling in the artefact set** (Fisher OR 14.6, p = 2 × 10⁻⁵⁶).
+
+Two mechanisms, both with exact fixes: a clone-size/null mismatch (fixed by stratifying the
+permutation on donor clone size) and uncontrolled density coupling (fixed by partialling out
+band-wise degree, which is label-invariant so the test stays exact). Together they reduce the
+manufactured calls from **247 to 7** and λ from 2.93 to 1.14.
+
+**Anything built on the uncorrected estimator — including the shipped Step 19/20 hit lists — should
+be re-derived.** The corrected estimator calls 221 genes at λ_OR 1.151 with zero control calls.
 
 ### Which causal grade is supported?
 
