@@ -119,8 +119,8 @@ def retrieval(Xn, adj, sub):
         if npos == 0 or nneg == 0:
             auc[i] = np.nan
         else:
-            rr = np.empty(len(h)); rr[np.argsort(-s[o][np.isfinite(s[o])], kind='stable')] = \
-                np.arange(len(h))
+            # h is already in descending-similarity order, so flatnonzero(h) gives the 0-based
+            # ranks of the positives directly -- Mann-Whitney AUC from the rank sum.
             rpos = np.flatnonzero(h).sum()
             auc[i] = 1.0 - (rpos - npos * (npos - 1) / 2) / (npos * nneg)
     return dict(ap=ap, p10=p10, auc=auc, q=np.array(q))
