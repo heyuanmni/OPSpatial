@@ -74,8 +74,8 @@ def aggregate(lab, U2, nunit):
 
 def run(mode, estimator, null, nperm, tag='', alpha_r=1e-2, alpha_b=1e-2):
     t0 = time.time()
-    Suf = np.load(J.suff_path(mode, ''), allow_pickle=True)
-    U = np.load(J.upath(mode, ''), mmap_mode='r')
+    Suf = np.load(J.suff_path(mode, tag), allow_pickle=True)
+    U = np.load(J.upath(mode, tag), mmap_mode='r')
     NU = U.shape[0]
     U2 = np.ascontiguousarray(U.reshape(NU, NB * NCH))
     C.log(f'[perm] U {U.shape} -> {U2.shape} in memory [{time.time()-t0:.0f}s]')
@@ -110,7 +110,7 @@ def run(mode, estimator, null, nperm, tag='', alpha_r=1e-2, alpha_b=1e-2):
     # frozen information matrix for the joint score statistic
     cho = None
     if estimator == 'joint':
-        _, _, meta = J.solve(mode, alpha_r, alpha_b, '', S=Suf)
+        _, _, meta = J.solve(mode, alpha_r, alpha_b, tag, S=Suf)
         G, Gdn, Gnn = Suf['G'], Suf['Gdn'], Suf['Gnn']
         A = np.zeros((P + J.ND, P + J.ND))
         A[:P, :P] = G; A[:P, P:] = Gdn; A[P:, :P] = Gdn.T; A[P:, P:] = Gnn
