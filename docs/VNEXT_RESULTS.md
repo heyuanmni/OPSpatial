@@ -898,6 +898,34 @@ the artefact is weaker, the fitness association disappears.
 not support a fitness-mediated spatial claim; it independently corroborates that the Funk fitness
 association was largely an estimator artefact.
 
+### 11d.8 The correction recovers signal rather than erasing it
+
+Two independent checks that the corrected estimator is better, not merely smaller.
+
+**Reagent reproducibility.** Within-gene guide concordance for called genes rises slightly despite
+calling fewer genes: cosine **0.567 → 0.583** (1,647 → 1,300 guide pairs), against a between-gene
+baseline of ≈0.
+
+**Cross-dataset replication of the hit list.** Do Funk-called genes show elevated \|z\| in
+PERISCOPE?
+
+| Funk hit list | dataset | channel | rank-biserial | p |
+|---|---|---|---|---|
+| original | HeLa | β_pheno | +0.059 | 0.051 |
+| original | HeLa | **β_geom** | **+0.142** | 4.0 × 10⁻⁵ |
+| **corrected** | HeLa | β_pheno | +0.052 | 0.099 |
+| **corrected** | HeLa | **β_geom** | **+0.215** | **4.0 × 10⁻⁸** |
+| corrected | A549 | β_geom | +0.045 | 0.14 |
+
+> Removing the artefact **raises** Funk → PERISCOPE-HeLa geometry replication by 50% in effect size
+> and three orders of magnitude in p. A correction that merely deleted signal would have lowered it.
+
+The phenotype channels stay weak in both cell lines and A549 stays null throughout. Taken with
+§11c.1, where the geometry-response *direction* was the only quantity that replicated
+(Funk↔HeLa z = +6.8, HeLa↔A549 z = +5.6), the consistent picture is that **the reproducible spatial
+signal in these screens lives in the geometry channels — how a perturbation rearranges its
+neighbourhood — not in the phenotype channels.**
+
 ## 11e. Detection limit: what effect size would we have found?
 
 A null result cannot distinguish "there is no spillover" from "this design cannot see it". A
