@@ -379,6 +379,44 @@ Both schemes remove it completely. **Cross-fitting buys very little here**, and 
 negative result: Funk has ~1,500 cells per guide, so an in-sample guide mean barely overfits. The
 gain should be larger on a screen with fewer cells per guide.
 
+**2.2b — Real-data leakage battery, and it reframes the problem.** Predicting the recipient's own
+gene from its neighbour-derived representation alone (brute-force cosine 1-NN, 8 wells):
+
+| clone handling | cell-split | patch-split | permuted null | chance | cell/chance | patch/chance |
+|---|---|---|---|---|---|---|
+| none | 0.0103 | 0.0003 | 0.0006 | 0.0002 | **52×** | 1.7× |
+| hard_clone | 0.0098 | 0.0009 | 0.0007 | 0.0002 | **50×** | 4.6× |
+| known_lineage | 0.0099 | 0.0005 | 0.0008 | 0.0002 | **50×** | 2.5× |
+| adaptive | 0.0083 | 0.0006 | 0.0004 | 0.0002 | **42×** | 2.9× |
+
+> **The split, not the clone-handling rule, is what controls the shortcut.** Under a cell-random
+> split the neighbourhood identifies the recipient at 42–52× chance *no matter which exclusion rule
+> is applied*; under a patch split it falls to 1.7–4.6×, at or near the permutation null.
+
+This is a sharper statement than the shipped framing, which locates the fix in masking and
+exclusion (`FRAMEWORK.md`: "mask at the patch level, exclude same-guide neighbours at every hop").
+Same-guide exclusion removes the *direct* leak — a clone-mate's phenotype entering the
+representation — but not the *indirect* one: clone-mates share most of their neighbours, so their
+representations stay near-identical and a nearest-neighbour rule finds them anyway. Only splitting
+at the patch level removes that, and it must be done at evaluation time, not in the encoder.
+
+Patch-split accuracy sits slightly *above* its own permuted null (0.0009 vs 0.0007 for
+`hard_clone`), i.e. a small residual signal survives. That is expected and is not treated as a
+defect: genuine receiver-specific biology may remain, and zero identity information was never the
+target.
+
+**2.2c — How much is discarded, per band.** The 31.1% overall figure hides a strong gradient:
+
+| band | µm | edges | discarded by hard exclusion |
+|---|---|---|---|
+| contact | 0–15.94 | 9,282,898 | **52.2%** |
+| near | 15.94–23.90 | 12,857,062 | 33.9% |
+| far | 23.90–31.87 | 17,925,084 | 18.1% |
+
+**At contact range — the band carrying most of the signal — hard exclusion throws away more than
+half the edges.** That is the cost of the conservative rule, and it is the strongest argument for
+the adaptive weighting even though on Funk the adaptive estimate endorses the discarding.
+
 **2.3 — Fold integrity.** Verified by test, not by inspection: no clone patch spans a fold, and
 `BLOCK` ids never straddle wells. `load_resid` refuses a file lacking fold metadata or an in-sample
 residual not explicitly opted into, so a later stage cannot silently substitute one.
