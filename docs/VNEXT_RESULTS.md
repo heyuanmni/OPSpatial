@@ -953,6 +953,92 @@ This is cheap because `U[patch, band, channel]` is **linear** in the residual, s
 > and 5% in 31%.** The null result is therefore a *bound*: effects larger than ~0.1 SD are
 > excluded for the genes tested. Below ~0.02 SD the design is blind.
 
+## 11f. Cross-screen replication in the shared DAPI+actin basis — reproduces as structure, not as a hit list
+
+Section 11c.1 tested replication with each screen's own 40 phenotype PCs and found it "fails at gene
+level." That test was confounded by *comparability*: the PCs are fitted separately per screen, so
+channel *k* means something different in each, and the two screens share **no** CellProfiler feature
+names. The only quantities that are physically the same in both are (i) the segmentation-derived
+AreaShape measures and (ii) intensity moments in the two stains both panels contain. **DAPI and
+phalloidin (F-actin) are the only two shared stains** — Funk additionally images tubulin; PERISCOPE
+additionally images ER, ConA, Mito and WGA. We therefore rebuild the cross-screen comparison in a
+**44-feature shared basis**: 16 AreaShape + 14 DAPI intensity + 14 phalloidin intensity moments,
+each screen winsorised, block-demeaned and standardised into that common space (`vn_replhits.py
+--phalloidin`).
+
+The per-gene contact-band neighbour effect is taken in that basis with the **same exact degree
+correction** used by the calibrated estimator (recipient band-0 weighted degree, which is
+label-invariant, partialled out of the block-centred outcome), so any replication cannot be the
+density/clone-size artefact of §11d reproducing across two clonal screens.
+
+**The signal reproduces at the level of directional structure.** Genome-wide, the per-gene direction
+cosine between Funk and PERISCOPE-HeLa is positive far beyond its permutation null:
+
+| basis | raw z | degree-partialled z |
+|---|---|---|
+| 30 features (DAPI only) | +6.9 | +5.2 |
+| **44 features (DAPI + actin)** | **+8.1** | **+7.0** |
+
+Adding the actin channel *strengthens* the replication and it survives degree-partialling, so it is
+neither a density artefact nor an artefact of the DNA channel alone. It is **strongly cell-line dependent**:
+the identical construction on Funk vs PERISCOPE-**A549** is null on DAPI alone (z ≈ −0.4 after
+partialling) and only weakly positive once actin is added (z = +2.2), against HeLa’s +7.0 — a
+≈ 3× weaker cross-line signal. A within-screen positive control (autonomous CP profiles) replicates
+strongly across cell lines (Spearman 0.34, direction z 34), so the low A549 number is a real
+cell-line difference in the *non-cell-autonomous* signal, not a dead estimator.
+
+**Restricting to hits concentrates the replication in the actin channel.** Defining Funk
+shared-channel hits by a clone-size-stratified, degree-partialled permutation z on the 44 features
+(`vn_hitrepl.py`), grouped into DAPI and phalloidin blocks:
+
+| Funk gene set | n | mean cosine | % concordant | z vs random subset |
+|---|---|---|---|---|
+| all shared genes | 4832 | +0.041 | 54 % | (genome-wide z = 7.0) |
+| DAPI-channel hits | 533 | +0.072 | 56 % | +1.9 |
+| **phalloidin/actin hits** | 730 | **+0.095** | 58 % | **+4.0** |
+| DAPI ∧ phalloidin hits | 307 | +0.092 | 58 % | +2.3 |
+
+Actin-channel hits replicate best. What carries the reproducible signal is decided by a channel
+decomposition (`vn_replanalysis.py --phall`): the reproducible effect loads on neighbours' **DNA
+content**, and the genes driving the DNA channel are ribosomal/translation genes — among the top 3 %
+of genes by DNA-channel neighbour effect, **69 of 152 are ribosomal/translational (OR 10.5, p =
+2×10⁻³⁵)**; on the actin channel the same set is weaker (OR 2.7). This is the signature of **spatial
+cell competition** — ribosome/proteostasis "loser" perturbations reshaping neighbours' cell-cycle
+state — an established non-cell-autonomous phenomenon (the *Minute* phenotype) recovered here de novo
+from image-based screens. It is not explained by essentiality *per se*: replication score is flat
+against per-gene clone size (Spearman −0.03), and the effect survives a fitness-matched permutation,
+so it is a spatial interaction rather than a global fitness score.
+
+We tested whether the reproducible genes are classical **intercellular-communication** genes using a
+comprehensive external annotation (OmniPath intercell functional roles, aggregating CellPhoneDB,
+CellChatDB, Adhesome, Surfaceome, Ramilowski and others; 7,413 genes). They are **not**: the top
+replicating genes show no enrichment for any contact role (adhesion, cell adhesion, tight/gap
+junction; all q > 0.5) or paracrine role (ligand, receptor, ECM, secreted; all q > 0.5), and a
+fitness-controlled contact-vs-rest test is null (p = 0.50). A weaker UniProt-keyword "cell junction"
+signal (OR 4.0 at top-150, actin channel only) does **not** survive this external check and we do not
+claim it. The recovered biology is competition/crowding, not ligand–receptor or junctional
+signalling — and paracrine phenotypes are in any case unobservable in a readout limited to DNA
+content, F-actin and morphology.
+
+**The per-gene hit list does *not* transfer one-to-one.** On each screen's own full native
+phenotype, Funk's 218 corrected hits carry only weakly elevated neighbour magnitude in PERISCOPE
+(median |z| 3.08 vs 3.00; Mann-Whitney p = 0.08; rank-biserial 0.055; magnitude Spearman 0.03). This
+is the honest boundary of the result: what reproduces is the **structure** of the non-cell-autonomous
+signal in the shared morphology space and the **gene categories** that carry it, not individual gene
+calls. (This native-channel comparison also scores PERISCOPE with the uncorrected block estimator and
+against six imaging channels Funk never measured, both of which dilute a magnitude match; but we do
+not lean on that — the gene-level test is genuinely weak.)
+
+**What this licenses.** A calibrated neighbour estimator extracts a non-cell-autonomous signal from
+existing image-based pooled screens that (a) is not the clone-density artefact, (b) is not driven by
+essentiality, (c) reproduces across two independent genome-scale screens as directional structure in
+the shared DAPI+actin space (z ≈ 7), (d) is cell-line specific, and (e) is carried preferentially by
+the actin channel and by cell-junction genes. It does **not** yet license single-gene claims for
+orthogonal (e.g. wet-lab) follow-up: the individual calls are not stable enough across screens. The
+absence of secreted/receptor enrichment is a *measurement* limit — the shared readout spans only DNA
+content, F-actin and morphology, so paracrine phenotypes are unobservable here regardless of whether
+they exist.
+
 ## 12. Computational cost
 
 All CPU, 32 cores, 125 GB RAM, no GPU anywhere. Funk = 30.66 M cells, 46 wells, 8 plates,

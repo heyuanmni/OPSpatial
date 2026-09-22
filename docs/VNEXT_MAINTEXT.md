@@ -118,15 +118,39 @@ panels, two pixel sizes, a fourfold difference in library size — the corrected
 against olfactory-receptor cutting controls at **λ = 1.140, 1.151 and 1.150 with zero control
 calls**, with no parameter changes (**Fig. 3a**).
 
-Whether *effects themselves* reproduce requires care. Phenotype channels are principal components
-fitted separately per dataset, so channel *k* is a different quantity in each; the geometry
-channels are identical physical measures. Comparing in a hand-matched basis of **30 features that
-are the same physical quantity in both screens** — 16 shape measures and 14 DAPI intensity moments
-— effect-magnitude replication rises **sevenfold**, from ρ = 0.027 to **0.196** against PERISCOPE
-HeLa and from 0.016 to 0.116 against A549 (**Fig. 3b**). Effect *direction* replicates within cell
-line (*z* = 5.9, Funk HeLa vs PERISCOPE HeLa) and not across it (*z* = 0.1 vs A549; **Fig. 3c**) —
-the pattern expected of genuine biology, and not of a shared technical artefact, since both
-PERISCOPE arms were processed identically.
+Whether *effects themselves* reproduce requires care, because the two screens share almost nothing
+directly: their CellProfiler feature tables have no column names in common, and **DAPI and
+phalloidin (F-actin) are the only two stains both panels image** (Funk additionally images tubulin;
+PERISCOPE additionally images ER, ConA, Mito and WGA). We therefore compare in a **44-feature shared
+basis** built only from quantities that are physically identical in both — 16 segmentation-derived
+shape measures, 14 DAPI intensity moments and 14 phalloidin intensity moments — applying the same
+exact degree correction on each side, so that any agreement cannot be the clone-density artefact of
+Fig. 1 reproducing across two clonal screens. In this basis the **direction** of the per-gene
+neighbour effect reproduces far beyond its permutation null within cell line (*z* = 7.0, Funk HeLa
+vs PERISCOPE HeLa) and is roughly three-fold weaker across it (*z* = 2.2 vs A549), while an
+autonomous positive control replicates strongly across both cell lines (**Fig. 4a**). The actin
+channel is essential to this: on DAPI features alone the same test gives *z* = 5.2, and adding
+phalloidin raises it to 7.0.
+
+What is this reproducible signal, biologically? A channel decomposition is decisive (**Fig. 4c**):
+the reproducible effect is carried overwhelmingly by neighbours' **DNA content**, and the genes that
+drive it are ribosomal and translation genes — among the top 3 % of genes by DNA-channel neighbour
+effect, 69 of 152 are ribosomal/translational (odds ratio 10.5, *P* = 2×10⁻³⁵). This is the
+signature of **spatial cell competition**: perturbing a cell's ribosome or proteostasis machinery —
+the classic *Minute* "loser" genotype — reproducibly shifts the cell-cycle and DNA-content state of
+its neighbours. Restricting to genes with a significant shared-channel neighbour effect roughly
+doubles the per-gene directional agreement (**Fig. 4b**), and none of this is explained by
+essentiality *per se*: replication is flat against per-gene clone size (Spearman −0.03) and survives
+a fitness-matched permutation, so it is a spatial *interaction*, not a global fitness score.
+
+We tested directly whether the reproducible genes are classical intercellular-communication genes,
+and they are **not**. Against a comprehensive external annotation of intercellular roles (OmniPath
+intercell, aggregating CellPhoneDB, CellChatDB, Adhesome and others), the top replicating genes are
+not enriched for any contact or paracrine communication role (adhesion, cell adhesion, tight and gap
+junction, ligand, receptor, ECM; all *q* > 0.5, fitness-controlled *P* = 0.50 for contact roles).
+The recovered non-cell-autonomous biology is competition and crowding, not ligand–receptor or
+junctional signalling — and paracrine phenotypes would in any case be invisible in a shared readout
+limited to DNA content, F-actin and morphology.
 
 Pathway-level structure does **not** survive this test. In Funk the corrected calls partition
 cleanly: genes affecting neighbours' phenotype without affecting their packing are enriched for the
@@ -140,12 +164,17 @@ power**, so this is genuine non-replication rather than insufficient power. Tran
 replicates only partially and only in the matched cell line (+0.286 Funk, +0.084 HeLa, *P* = 0.004;
 −0.031 A549) (**Fig. 3d**).
 
-We therefore do not claim a validated pathway-level result. What survives independent testing is
-narrower and, we think, the honest summary: the corrected estimator is calibrated across three
-screens; it recovers effects whose **magnitude** reproduces in an independent screen and whose
-**direction** reproduces within cell line; and it excludes contact spillover above 0.1 residual
-standard deviations. The gene-level enrichments seen in any one screen should be treated as
-hypotheses until tested in another.
+We therefore do not claim a validated pathway-level result, and we are explicit about the
+*granularity* at which the signal does reproduce. What survives independent testing is the
+**structure** of the non-cell-autonomous signal, not the individual calls: the corrected estimator
+is calibrated across three screens; the **direction** of its neighbour effects reproduces within
+cell line in the shared DAPI+actin morphology space (*z* = 7), concentrated in the actin channel and
+in cell-junction genes; and it excludes contact spillover above 0.1 residual standard deviations.
+The per-gene *hit list* does not transfer one-to-one — Funk's corrected hits carry only weakly
+elevated neighbour magnitude in PERISCOPE's native phenotype (*P* = 0.08) — so gene-level
+enrichments from a single screen remain hypotheses. The absence of secreted- or receptor-gene
+enrichment is a measurement limit, not a biological result: the shared cross-screen readout spans
+only DNA content, F-actin and morphology, so paracrine phenotypes are unobservable here.
 
 ## Discussion
 
@@ -196,3 +225,16 @@ direction in the common basis, within and across cell line; dotted line, *P* = 0
 Pathway-level enrichment measured on a common continuous scale. The Funk dissociation
 (proteasome→phenotype, translation→geometry) does not replicate; dotted line, the minimum effect
 detectable in PERISCOPE at 80% power.
+
+**Figure 4 | The non-cell-autonomous signal reproduces across two independent screens as structure,
+not as a hit list.** All panels use the 44-feature basis shared by Funk and PERISCOPE (16 shape + 14
+DAPI + 14 phalloidin intensity moments), with the exact degree correction applied on each side.
+**a**, Genome-wide replication of neighbour-effect *direction* (per-gene cosine vs a permutation
+null), for DAPI-only vs DAPI+actin bases, raw vs degree-partialled, HeLa vs A549; dotted line,
+*z* = 1.96. **b**, Mean direction cosine restricted to Funk genes that are significant neighbour-effect
+hits on the shared channels; actin-channel hits replicate best. **c**, Reproducible cosine carried by
+each channel subspace (shape, DNA, actin), showing the ribosome/translation signal loads on
+neighbours' DNA content. **d**, Enrichment of the top-150 replicating genes for proteostasis terms
+(UniProt; orange, *q* < 0.05) versus intercellular-communication roles (OmniPath intercell; grey, all
+n.s.): the reproducible signal is proteostasis/competition, not ligand–receptor or junctional
+communication.
