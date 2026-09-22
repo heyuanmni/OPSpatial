@@ -1,18 +1,15 @@
-"""vNext -- Figures 1 and 2.
+"""vNext -- Figures 1-3, Nature style, SVG + PDF + PNG.
 
-Fig 1  THE ARTEFACT.  A neighbour-mean estimator with a block-permutation null converts local
-       density and clone-size structure into gene-specific calls.  Shown on synthetic outcomes
-       (where the truth is zero by construction), on the real hit list, and across a parameter
-       sweep establishing that it is a property of clonal screens rather than of one dataset.
+Fig 1  Deriving spatial features from OPS, and the clonal confound that must be overcome.
+Fig 2  The corrected estimator recovers true effects.
+Fig 3  What the existing data support -- and what they do not.
 
-Fig 2  THE CORRECTION RECOVERS TRUTH.  Two exact, permutation-preserving corrections roughly
-       double power and more than halve the false-discovery rate at realistic effect sizes, while
-       the existing fitness-stratified fix does neither; and on real data they raise cross-dataset
-       replication rather than lowering it.
+Nature style: sans-serif, 5-7 pt type, 183 mm double-column width, thin rules, lowercase bold
+panel letters, no panel titles (captions carry the message).
 
 usage:  vn_figures.py [outdir]
 """
-import os, sys, json
+import os, sys, json, re
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -22,176 +19,234 @@ from matplotlib.ticker import PercentFormatter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vn_common as C
 
-# colour-blind-safe, consistent across both figures
-COL = {'naive': '#4C4C4C', 'fitness-stratified': '#E69F00', '+degree': '#56B4E9',
+MM = 1 / 25.4
+W2 = 183 * MM                      # Nature double-column width
+COL = {'naive': '#4D4D4D', 'fitness-stratified': '#E69F00', '+degree': '#56B4E9',
        '+clonesize': '#009E73', 'corrected': '#D55E00'}
-plt.rcParams.update({'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False,
-                     'axes.linewidth': 0.8, 'xtick.major.width': 0.8,
-                     'ytick.major.width': 0.8, 'figure.dpi': 200,
-                     'savefig.bbox': 'tight', 'axes.titlesize': 8.5,
-                     'axes.titleweight': 'bold', 'legend.frameon': False})
+plt.rcParams.update({
+    'font.family': 'sans-serif',
+    'font.sans-serif': ['Arial', 'Helvetica', 'DejaVu Sans'],
+    'font.size': 6, 'axes.labelsize': 6.5, 'xtick.labelsize': 6, 'ytick.labelsize': 6,
+    'legend.fontsize': 5.5, 'axes.linewidth': 0.5,
+    'xtick.major.width': 0.5, 'ytick.major.width': 0.5,
+    'xtick.major.size': 2.2, 'ytick.major.size': 2.2,
+    'xtick.direction': 'out', 'ytick.direction': 'out',
+    'axes.spines.top': False, 'axes.spines.right': False,
+    'lines.linewidth': 1.0, 'legend.frameon': False,
+    'figure.dpi': 300, 'savefig.bbox': 'tight', 'savefig.pad_inches': 0.02,
+    'svg.fonttype': 'none'})
 
 
-def panel_label(ax, s):
-    ax.text(-0.22, 1.10, s, transform=ax.transAxes, fontsize=11, fontweight='bold', va='top')
+def lab(ax, s, x=-0.42, y=1.16):
+    """Panel letter placed clear of the y-axis label."""
+    ax.text(x, y, s, transform=ax.transAxes, fontsize=8, fontweight='bold', va='top', ha='left')
 
 
+def save(fig, outdir, name):
+    for ext in ('svg', 'pdf', 'png'):
+        fig.savefig(f'{outdir}/{name}.{ext}')
+    plt.close(fig)
+    C.log(f'[fig] {outdir}/{name}.svg/.pdf/.png')
+
+
+# ---------------------------------------------------------------- Figure 1
 def fig1(outdir):
+    q = json.load(open(f'{C.VN_Q}/q_diagnostics.json'))
     bias = json.load(open(f'{C.VN}/pipeline_bias_hard_clone.json'))['arms']
     gen = json.load(open(f'{C.VN_SIM}/generality_sweep.json'))['rows']
-    fig, axes = plt.subplots(1, 4, figsize=(13.2, 2.9))
+    fig, ax = plt.subplots(1, 4, figsize=(W2, 1.55))
 
-    # --- A: genes called on outcomes with NO gene-specific signal --------------------------
-    ax = axes[0]; panel_label(ax, 'a')
-    labs = ['noise\nblock', 'noise\nclone-size', 'density\nblock', 'density\nclone-size']
-    vals = [bias['noise']['block']['genes_called'], bias['noise']['clonesize']['genes_called'],
-            bias['density']['block']['genes_called'], bias['density']['clonesize']['genes_called']]
-    bars = ax.bar(range(4), vals, color=['#BBBBBB', '#BBBBBB', COL['naive'], COL['+clonesize']],
-                  width=.65)
-    ax.axhline(278, ls='--', lw=1.1, color=COL['corrected'])
-    ax.text(3.45, 288, 'real data\n278 calls', color=COL['corrected'], ha='right', fontsize=7)
-    for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v + 8, str(v), ha='center', fontsize=7.5)
-    ax.set_xticks(range(4)); ax.set_xticklabels(labs, fontsize=7)
-    ax.set_ylabel('genes called'); ax.set_ylim(0, 330)
-    ax.set_title('Synthetic outcomes with no\ngene-specific spatial signal', fontsize=8)
+    # a  the graph is overwhelmingly clonal, and clonality decays with distance
+    a = ax[0]; lab(a, 'a', x=-0.46)
+    bands = ['0-16', '16-24', '24-32']
+    sg = [100 * x for x in q['same_guide_frac_by_band']]
+    fold = q['fold_clonal_by_band']
+    a.bar(range(3), sg, color='#4D4D4D', width=.6)
+    for i, (s, f) in enumerate(zip(sg, fold)):
+        a.text(i, s + 1.5, f'{f:.0f}$\\times$', ha='center', fontsize=5.5)
+    a.set_xticks(range(3)); a.set_xticklabels(bands)
+    a.set_xlabel('neighbour distance (µm)'); a.set_ylabel('same-guide edges (%)')
+    a.set_ylim(0, 62)
 
-    # --- B: overlap of real calls with the density artefact --------------------------------
-    ax = axes[1]; panel_label(ax, 'b')
-    ax.bar([0, 1], [13.7, 92], color=['#BBBBBB', COL['naive']], width=.55)
-    ax.text(0, 17, 'expected\nby chance', ha='center', fontsize=7)
-    ax.text(1, 96, '33% of the\nreal hit list', ha='center', fontsize=7,
-            color=COL['naive'], fontweight='bold')
-    ax.set_xticks([0, 1]); ax.set_xticklabels(['chance', 'observed'], fontsize=7.5)
-    ax.set_ylabel('real calls also called\non pure density'); ax.set_ylim(0, 118)
-    ax.set_title('Fisher OR 14.6\n$p = 2\\times10^{-56}$', fontsize=8)
+    # b  synthetic outcomes with NO gene-specific signal still produce calls
+    b = ax[1]; lab(b, 'b')
+    v = [bias['noise']['block']['genes_called'], bias['density']['block']['genes_called'],
+         bias['density']['clonesize']['genes_called']]
+    bars = b.bar(range(3), v, color=['#BBBBBB', COL['naive'], COL['+clonesize']], width=.6)
+    b.axhline(278, ls='--', lw=0.8, color=COL['corrected'])
+    b.text(2.45, 287, 'real data', color=COL['corrected'], ha='right', fontsize=5.5)
+    for bb, vv in zip(bars, v):
+        b.text(bb.get_x() + bb.get_width() / 2, vv + 8, str(vv), ha='center', fontsize=5.5)
+    b.set_xticks(range(3))
+    b.set_xticklabels(['noise', 'density', 'density\n+clone-size\nnull'], fontsize=5.5)
+    b.set_ylabel('genes called'); b.set_ylim(0, 320)
 
-    # --- C: generality -- artefact scales with clone-size variation ------------------------
-    ax = axes[2]; panel_label(ax, 'c')
+    # c  the artefact requires clone-size variation and scales with it
+    c = ax[2]; lab(c, 'c', x=-0.40)
     fits = sorted({r['fitness_sd'] for r in gen})
-    for est in ['naive', '+degree', '+clonesize', 'corrected']:
-        y = [np.mean([r[est]['corr_absZ_clonesize'] for r in gen if r['fitness_sd'] == f])
+    for e in ['naive', '+degree', '+clonesize', 'corrected']:
+        y = [np.mean([r[e]['corr_absZ_clonesize'] for r in gen if r['fitness_sd'] == f])
              for f in fits]
-        ax.plot(fits, y, 'o-', ms=3.5, lw=1.4, color=COL[est], label=est)
-    ax.axhline(0, color='k', lw=.6)
-    ax.axhline(-0.187, ls=':', lw=1.1, color=COL['corrected'])
-    ax.text(fits[-1], -0.176, 'real data', ha='right', fontsize=6.5, color=COL['corrected'])
-    ax.set_xlabel('gene-specific fitness spread\n(creates clone-size variation)', fontsize=7.5)
-    ax.set_ylabel(r'corr($|z|$, clone size)')
-    ax.legend(fontsize=6.3, loc='lower left')
-    ax.set_title('No true spillover anywhere:\nevery signal is artefact', fontsize=8)
+        c.plot(fits, y, 'o-', ms=2.4, color=COL[e], label=e)
+    c.axhline(0, color='k', lw=0.4)
+    c.axhline(-0.187, ls=':', lw=0.8, color=COL['corrected'])
+    c.text(fits[-1], -0.175, 'real data', ha='right', fontsize=5, color=COL['corrected'])
+    c.set_xlabel('gene-specific fitness spread')
+    c.set_ylabel(r'corr($|z|$, clone size)')
+    c.legend(loc='lower left', handlelength=1.1, borderpad=0.1, labelspacing=0.2,
+             bbox_to_anchor=(-0.02, -0.03))
 
-    # --- D: the fix ------------------------------------------------------------------------
-    ax = axes[3]; panel_label(ax, 'd')
-    vals = [247, 10, 7]
-    bars = ax.bar(range(3), vals, color=[COL['naive'], COL['+degree'], COL['corrected']],
-                  width=.6)
-    for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v + 7, str(v), ha='center', fontsize=8,
-                fontweight='bold')
-    ax.set_xticks(range(3))
-    ax.set_xticklabels(['naive', '+degree', '+degree\n+clone-size'], fontsize=7)
-    ax.set_ylabel('false calls on a\npure-density outcome'); ax.set_ylim(0, 285)
-    ax.annotate('', xy=(2, 30), xytext=(0, 235),
-                arrowprops=dict(arrowstyle='->', lw=1.3, color='k'))
-    ax.text(1.08, 150, '97%\nreduction', fontsize=7.5, fontweight='bold')
-    ax.set_title('Two exact corrections', fontsize=8)
+    # d  the fix
+    d = ax[3]; lab(d, 'd', x=-0.46)
+    v = [247, 10, 7]
+    bars = d.bar(range(3), v, color=[COL['naive'], COL['+degree'], COL['corrected']], width=.55)
+    for bb, vv in zip(bars, v):
+        d.text(bb.get_x() + bb.get_width() / 2, vv + 7, str(vv), ha='center', fontsize=6,
+               fontweight='bold')
+    d.set_xticks(range(3))
+    d.set_xticklabels(['none', 'degree', 'degree +\nclone-size'], fontsize=5.5)
+    d.set_xlabel('correction applied')
+    d.set_ylabel('false calls,\npure-density outcome'); d.set_ylim(0, 285)
+    d.text(1.3, 150, '97%\nreduction', fontsize=6, fontweight='bold')
 
-    fig.tight_layout(w_pad=2.2)
-    for ext in ('png', 'pdf'):
-        fig.savefig(f'{outdir}/figure1.{ext}')
-    plt.close(fig)
-    C.log(f'[fig] wrote {outdir}/figure1.png/.pdf')
+    fig.tight_layout(w_pad=2.6)
+    save(fig, outdir, 'figure1')
 
 
+# ---------------------------------------------------------------- Figure 2
 def fig2(outdir):
     bm = json.load(open(f'{C.VN_SIM}/benchmark.json'))['rows']
     sp = json.load(open(f'{C.VN}/spike_power_hard_clone.json'))['rows']
     spills = sorted({r['spill'] for r in bm if r['spill'] > 0})
     ests = ['naive', 'fitness-stratified', '+degree', '+clonesize', 'corrected']
-    fig, axes = plt.subplots(1, 4, figsize=(13.6, 3.0))
+    fig, ax = plt.subplots(1, 4, figsize=(W2, 1.55))
 
-    def series(est, key):
-        return [next(r[key] for r in bm if r['spill'] == s and r['estimator'] == est)
-                for s in spills]
+    def S(e, k):
+        return [next(r[k] for r in bm if r['spill'] == s and r['estimator'] == e) for s in spills]
 
-    def logx(ax):
-        ax.set_xscale('log')
-        ax.set_xticks(spills)
-        ax.set_xticklabels([f'{v:g}' for v in spills], fontsize=7)
-        ax.minorticks_off()
+    def logx(a):
+        a.set_xscale('log'); a.set_xticks(spills)
+        a.set_xticklabels([f'{v:g}' for v in spills]); a.minorticks_off()
 
-    # --- A: power ---------------------------------------------------------------------------
-    ax = axes[0]; panel_label(ax, 'a')
+    a = ax[0]; lab(a, 'a')
     for e in ests:
-        ax.plot(spills, series(e, 'power'), 'o-', ms=3.5, lw=1.5, color=COL[e], label=e)
-    logx(ax); ax.yaxis.set_major_formatter(PercentFormatter(1.0))
-    ax.set_xlabel('true spillover magnitude'); ax.set_ylabel('power (true senders recovered)')
-    ax.legend(fontsize=6.2, loc='lower right')
-    lo = series('naive', 'power')[0]; hi = series('corrected', 'power')[0]
-    ax.annotate('', xy=(spills[0], hi), xytext=(spills[0], lo),
-                arrowprops=dict(arrowstyle='<->', lw=1.2, color='k'))
-    ax.text(spills[0] * 1.16, (lo + hi) / 2, f'{hi/lo:.1f}$\\times$', fontsize=9,
-            fontweight='bold', va='center')
-    ax.set_title('Power roughly doubles where\nit matters: small effects', fontsize=8)
+        a.plot(spills, S(e, 'power'), 'o-', ms=2.4, color=COL[e], label=e)
+    logx(a); a.yaxis.set_major_formatter(PercentFormatter(1.0))
+    a.set_xlabel('true spillover magnitude'); a.set_ylabel('power')
+    a.legend(loc='lower right', handlelength=1.1, borderpad=0.1, labelspacing=0.25)
+    lo, hi = S('naive', 'power')[0], S('corrected', 'power')[0]
+    a.annotate('', xy=(spills[0], hi), xytext=(spills[0], lo),
+               arrowprops=dict(arrowstyle='<->', lw=0.7, color='k'))
+    a.text(spills[0] * 1.14, (lo + hi) / 2, f'{hi/lo:.1f}$\\times$', fontsize=6.5,
+           fontweight='bold', va='center')
 
-    # --- B: FDR at the smallest effect, where the artefact dominates -------------------------
-    ax = axes[1]; panel_label(ax, 'b')
+    b = ax[1]; lab(b, 'b')
     v = [next(r['fdr'] for r in bm if r['spill'] == spills[0] and r['estimator'] == e)
          for e in ests]
     sd = [next(r.get('fdr_sd', 0) for r in bm if r['spill'] == spills[0] and r['estimator'] == e)
           for e in ests]
-    ax.bar(range(len(ests)), v, yerr=sd, color=[COL[e] for e in ests], width=.62,
-           error_kw=dict(lw=.8, capsize=2))
-    ax.set_xticks(range(len(ests)))
-    ax.set_xticklabels([e.replace('fitness-stratified', 'fitness-\nstratified')
-                        .replace('+clonesize', '+clone-\nsize') for e in ests],
-                       fontsize=6.4, rotation=0)
-    ax.yaxis.set_major_formatter(PercentFormatter(1.0))
-    ax.set_ylabel('false discovery rate')
-    ax.set_title(f'FDR at the smallest effect\n(spillover = {spills[0]:g})', fontsize=8)
+    b.bar(range(5), v, yerr=sd, color=[COL[e] for e in ests], width=.6,
+          error_kw=dict(lw=0.5, capsize=1.3))
+    b.set_xticks(range(5))
+    b.set_xticklabels(['naive', 'fitness-\nstrat.', '+degree', '+clone-\nsize', 'corrected'],
+                      fontsize=5.2)
+    b.yaxis.set_major_formatter(PercentFormatter(1.0))
+    b.set_ylabel(f'FDR at spillover {spills[0]:g}')
 
-    # --- C: estimation accuracy.  Only DEGREE changes the point estimate --------------------
-    ax = axes[2]; panel_label(ax, 'c')
-    # the permutation null affects calibration, not the estimate, so only two curves exist
-    ax.plot(spills, series('naive', 'rmse'), 'o-', ms=4, lw=1.6, color=COL['naive'],
-            label='no degree control\n(naive, fitness-strat., +clone-size)')
-    ax.plot(spills, series('corrected', 'rmse'), 'o-', ms=4, lw=1.6, color=COL['corrected'],
-            label='degree partialled out\n(+degree, corrected)')
-    logx(ax); ax.set_yscale('log')
-    ax.set_xlabel('true spillover magnitude')
-    ax.set_ylabel('RMSE of the estimated effect')
-    ax.legend(fontsize=6.0, loc='upper left')
-    r0 = series('naive', 'rmse')[0] / series('corrected', 'rmse')[0]
-    ax.text(spills[0] * 1.06, series('corrected', 'rmse')[0] * 1.14,
-            f'{100*(1-1/r0):.0f}% lower\nRMSE', fontsize=7, fontweight='bold',
-            color=COL['corrected'], va='bottom')
-    ax.set_title('The null affects calibration;\nonly degree affects the estimate', fontsize=8)
+    c = ax[2]; lab(c, 'c')
+    c.plot(spills, S('naive', 'rmse'), 'o-', ms=2.4, color=COL['naive'],
+           label='no degree control')
+    c.plot(spills, S('corrected', 'rmse'), 'o-', ms=2.4, color=COL['corrected'],
+           label='degree partialled out')
+    logx(c); c.set_yscale('log')
+    c.set_xlabel('true spillover magnitude'); c.set_ylabel('RMSE of estimate')
+    c.legend(loc='upper left', handlelength=1.1, borderpad=0.1, labelspacing=0.25)
+    r0 = S('naive', 'rmse')[0] / S('corrected', 'rmse')[0]
+    c.text(spills[0] * 1.06, S('corrected', 'rmse')[0] * 1.12,
+           f'{100*(1-1/r0):.0f}% lower', fontsize=5.5, fontweight='bold', color=COL['corrected'])
 
-    # --- D: real data detection limit --------------------------------------------------------
-    ax = axes[3]; panel_label(ax, 'd')
-    d = [r['delta_sd_units'] for r in sp][1:]; p = [r['power'] for r in sp][1:]
-    ax.plot(d, p, 'o-', ms=4.5, lw=1.7, color=COL['corrected'])
-    ax.axhline(0.8, ls=':', lw=.9, color='k')
-    ax.set_xscale('log'); ax.set_xticks(d); ax.set_xticklabels([f'{v:g}' for v in d], fontsize=7)
-    ax.minorticks_off()
-    ax.yaxis.set_major_formatter(PercentFormatter(1.0))
-    ax.set_xlabel('spiked spillover\n(per-cell residual SD)', fontsize=7.5)
-    ax.set_ylabel('power, real data')
-    ax.text(d[0] * 1.05, 0.83, '80%', fontsize=6.5)
-    ax.axvline(0.1, ls='--', lw=1, color='#888888')
-    ax.text(0.105, 0.28, '0.1 SD\n97% power', fontsize=6.8, color='#555555')
-    ax.set_title('Detection limit, real data:\neffects >0.1 SD are excluded', fontsize=8)
+    d = ax[3]; lab(d, 'd')
+    dd = [r['delta_sd_units'] for r in sp][1:]; pw = [r['power'] for r in sp][1:]
+    d.plot(dd, pw, 'o-', ms=2.6, color=COL['corrected'])
+    d.axhline(0.8, ls=':', lw=0.6, color='k')
+    d.set_xscale('log'); d.set_xticks(dd); d.set_xticklabels([f'{v:g}' for v in dd])
+    d.minorticks_off(); d.yaxis.set_major_formatter(PercentFormatter(1.0))
+    d.axvline(0.1, ls='--', lw=0.6, color='#999999')
+    d.set_xlabel('spiked spillover\n(per-cell residual s.d.)')
+    d.set_ylabel('power, real data')
+    d.text(0.105, 0.30, '0.1 s.d.\n97%', fontsize=5.5, color='#555555')
 
     fig.tight_layout(w_pad=2.4)
-    for ext in ('png', 'pdf'):
-        fig.savefig(f'{outdir}/figure2.{ext}')
-    plt.close(fig)
-    C.log(f'[fig] wrote {outdir}/figure2.png/.pdf')
+    save(fig, outdir, 'figure2')
+
+
+# ---------------------------------------------------------------- Figure 3
+def fig3(outdir):
+    shr = json.load(open(f'{C.VN}/shared_basis_replication.json'))['results']
+    fig, ax = plt.subplots(1, 4, figsize=(W2, 1.55))
+
+    # a calibration transfers across three screens
+    a = ax[0]; lab(a, 'a', x=-0.40)
+    ds = ['Funk\nHeLa', 'PERI.\nHeLa', 'PERI.\nA549']
+    lam = [1.140, 1.151, 1.150]
+    a.bar(range(3), lam, color='#4D4D4D', width=.55)
+    a.axhline(1.0, ls='--', lw=0.7, color=COL['corrected'])
+    a.set_xticks(range(3)); a.set_xticklabels(ds, fontsize=5.2)
+    a.set_ylabel(r'$\lambda$, OR cutting controls'); a.set_ylim(0, 1.45)
+    a.text(2.45, 1.02, 'target', ha='right', fontsize=5, color=COL['corrected'])
+    for i, v in enumerate(lam):
+        a.text(i, v + .03, f'{v:.3f}', ha='center', fontsize=5.5)
+
+    # b cross-dataset replication needs a COMMON basis
+    b = ax[1]; lab(b, 'b')
+    x = np.arange(2); w = 0.36
+    perpc = [0.027, 0.016]
+    common = [shr['HeLa']['magnitude_spearman'], shr['A549']['magnitude_spearman']]
+    b.bar(x - w / 2, perpc, w, color='#BBBBBB', label='per-dataset PCs')
+    b.bar(x + w / 2, common, w, color=COL['corrected'], label='common 30-feature basis')
+    b.set_xticks(x); b.set_xticklabels(['vs HeLa', 'vs A549'], fontsize=5.5)
+    b.set_ylabel('effect-magnitude\nreplication (Spearman)')
+    b.set_ylim(0, 0.255)
+    b.legend(handlelength=1.1, borderpad=0.1, labelspacing=0.2, loc='upper center',
+             bbox_to_anchor=(0.5, 1.03))
+    b.text(0 + w / 2, common[0] + .006, '7$\\times$', ha='center', fontsize=6,
+           fontweight='bold')
+
+    # c direction replicates within cell line, not across
+    c = ax[2]; lab(c, 'c')
+    z = [shr['HeLa']['z'], shr['A549']['z']]
+    c.bar(range(2), z, color=[COL['corrected'], '#BBBBBB'], width=.5)
+    c.axhline(1.96, ls=':', lw=0.7, color='k')
+    c.text(1.45, 2.3, 'P = 0.05', ha='right', fontsize=5)
+    c.set_xticks(range(2))
+    c.set_xticklabels(['HeLa\n(same line)', 'A549\n(different)'], fontsize=5.5)
+    c.set_ylabel('effect-direction\nreplication ($z$)')
+
+    # d the pathway-level takeaway does NOT replicate
+    d = ax[3]; lab(d, 'd')
+    x = np.arange(2); w = 0.26
+    funk = [0.158, 0.286]
+    hela = [-0.008, 0.084]
+    a549 = [0.013, -0.031]
+    d.bar(x - w, funk, w, color='#4D4D4D', label='Funk')
+    d.bar(x, hela, w, color=COL['+degree'], label='PERISCOPE HeLa')
+    d.bar(x + w, a549, w, color='#BBBBBB', label='PERISCOPE A549')
+    d.axhline(0, color='k', lw=0.4)
+    d.axhline(0.118, ls=':', lw=0.7, color=COL['corrected'])
+    d.text(1.45, 0.128, 'detectable', ha='right', fontsize=5, color=COL['corrected'])
+    d.set_xticks(x)
+    d.set_xticklabels(['proteasome\n$\\rightarrow$ phenotype', 'translation\n$\\rightarrow$ geometry'],
+                      fontsize=5.2)
+    d.set_ylabel('pathway enrichment\n(rank-biserial)')
+    d.set_ylim(-0.07, 0.40)
+    d.legend(handlelength=1.1, borderpad=0.1, labelspacing=0.2, loc='upper left',
+             bbox_to_anchor=(-0.02, 1.04))
+
+    fig.tight_layout(w_pad=2.6)
+    save(fig, outdir, 'figure3')
 
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else f'{C.VN}/figures'
     os.makedirs(out, exist_ok=True)
-    fig1(out)
-    fig2(out)
+    fig1(out); fig2(out); fig3(out)
