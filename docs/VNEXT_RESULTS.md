@@ -298,6 +298,31 @@ is therefore attributable to ranking high-degree genes more favourably rather th
 genuine complex membership. S⊥ sits at 0.529, barely above chance. This safeguard was absent from
 the shipped evaluation and it materially weakens the co-embedding claim.
 
+## 8b. Guide concordance — a reagent-independent check
+
+Donor effects are estimated at **gene** level for the primary analysis. Where a gene carries
+several guides, those are independent reagents, so agreement between them tests whether a called
+effect is gene biology rather than a guide-specific artefact (off-target activity, differential
+cutting efficiency, or one clone that happens to be large).
+
+Contact-band phenotype vectors, estimated at guide level from the same per-patch sufficient
+statistics, **centred across admitted guides** before comparison — without centring every cosine
+sits near 0.9 because all guides share a large common neighbourhood component, which hides exactly
+the signal in question.
+
+| gene set | guide pairs | within-gene cosine | between-gene baseline |
+|---|---|---|---|
+| all admitted genes | 59,629 | +0.0965 | +0.0017 |
+| **genes called at gene level** | 1,647 | **+0.5666** | +0.0054 |
+
+**For called genes, independent guides agree at cosine 0.57 against a random-pair baseline of
+0.005** — roughly a hundredfold separation. The calls are reproducible across reagents targeting
+the same gene, which is the check that a large clone or a single off-target guide cannot pass.
+
+Across *all* admitted genes the within-gene agreement is much weaker (+0.097), as expected: most
+genes have no real spatial effect, so their guide-level estimates are mostly noise and agree only
+slightly.
+
 ## 9. Is the score approximation trustworthy? Only for phenotype.
 
 The joint estimator's permutation inference freezes the information matrix `A = G + penalties` and
