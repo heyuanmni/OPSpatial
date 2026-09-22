@@ -35,16 +35,34 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vn_common as C
 import vn_joint as J
 import vn_kernels as K
+from vn_fitness import patch_cells
 
 NG = len(C.genes()); P = J.P; NCH = C.NCH; NB = C.NB
 
 
 def strata(null):
-    """Permutation strata: the tile, optionally crossed with the gene's fitness quartile."""
+    """Permutation strata: the tile, optionally crossed with a fitness bin.
+
+    'clonesize' is NATIVE fitness conditioning and is the preferred null.  A patch is exchanged
+    only with a patch of the same PHYSICAL FOOTPRINT in the same tile, so the donor's clone size --
+    and therefore its contribution to local density and crowding -- is held fixed by construction.
+    The contrast becomes "given a donor clone of this size, here, does its IDENTITY matter", which
+    is the question the project actually wants to ask.
+
+    This is better than gene-level fitness regression, which removes any gene-level covariance
+    with fitness including real biology: proteasome or ribosome loss can genuinely produce a
+    spatial phenotype, and regressing on fitness would delete it along with the confound.  It is
+    also finer than stratifying on the gene's total cell count (`stratified`), because the
+    confound acts through the individual clone's footprint, not the gene's library-wide abundance.
+    """
     I = C.idx()
     BLOCK = I['BLOCK'].astype(np.int64); UG = I['UG'].astype(np.int64)
     if null == 'block':
         return BLOCK
+    if null == 'clonesize':
+        pc = patch_cells()
+        b = np.digitize(pc, [2, 3, 5, 9, 17])          # 1 | 2 | 3-4 | 5-8 | 9-16 | 17+
+        return BLOCK * 6 + b
     cells = np.bincount(UG, minlength=NG).astype(float)      # patches per gene as the fitness proxy
     ok = cells > 0
     q = np.zeros(NG, np.int64)
@@ -142,7 +160,8 @@ def run(mode, estimator, null, nperm, tag='', alpha_r=1e-2, alpha_b=1e-2):
     C.log(f'[perm] observed statistic {obs.shape} [{time.time()-t0:.0f}s]')
 
     strat = strata(null)
-    seed = C.SEED_PERM if null == 'block' else C.SEED_PERM_STRAT
+    seed = {'block': C.SEED_PERM, 'stratified': C.SEED_PERM_STRAT,
+            'clonesize': C.SEED_PERM_STRAT + 50}[null]
     draw = permuter(strat, seed)
     acc = np.zeros_like(obs); acc2 = np.zeros_like(obs)
     for i in range(nperm):

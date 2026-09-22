@@ -38,10 +38,15 @@ CATS = {
     'receptor':          [r'\bReceptor\b'],
     'cell_adhesion':     [r'Cell adhesion'],
     'growth_factor':     [r'Growth factor', r'\bCytokine\b'],
-    # negative controls: should NOT be enriched if the signal is non-cell-autonomous
-    'nucleus_CTRL':      [r'\bNucleus\b'],
-    'ribosome_CTRL':     [r'\bRibosom'],
-    'proteasome_CTRL':   [r'\bProteasome\b'],
+    # NOT negative controls.  Proteasome and ribosome loss can genuinely produce a spatial
+    # phenotype -- proteostasis collapse changes secretome, stress signalling, cell size and
+    # packing, all plausible routes to a neighbour effect.  They are listed because they are
+    # strongly FITNESS-ENTANGLED, so enrichment here is ambiguous between real spatial biology
+    # and residual growth confounding, and must be read against a fitness-conditioned null.
+    # The genuine negative controls in this project are the OR cutting controls and nontargeting.
+    'proteasome_fitness_entangled': [r'\bProteasome\b'],
+    'ribosome_fitness_entangled':   [r'\bRibosom'],
+    'nucleus_broad':                [r'\bNucleus\b'],
 }
 
 
@@ -59,10 +64,11 @@ def load_annot(path):
 
 def main():
     up = sys.argv[1] if len(sys.argv) > 1 else '/tmp/uniprot_human.tsv'
+    permf = sys.argv[2] if len(sys.argv) > 2 else 'hard_clone_marginal_block'
     ann = load_annot(up)
     genes = np.array(C.genes())
 
-    z = np.load(f'{C.VN_PERM}/hard_clone_marginal_block.npz', allow_pickle=True)
+    z = np.load(f'{C.VN_PERM}/{permf}.npz', allow_pickle=True)
     Z = np.nan_to_num(z['Z']); nb = z['n_band']
     adm, real = C.admit(nb[:, 0])
     NCH, NB, NPC = C.NCH, C.NB, C.NPC
@@ -118,10 +124,13 @@ def main():
     C.jdump(dict(n_spatial=int(spatial.sum()), n_auto_only=int(auto_only.sum()),
                  categories=rows, source='UniProt reviewed human, subcellular location + keywords',
                  contrast='spatially called vs autonomous-strong-but-not-spatially-called',
-                 note=('CTRL categories are negative controls: a genuinely non-cell-autonomous '
-                       'signal should not be enriched for nucleus/ribosome/proteasome.')),
-            f'{C.VN}/annotation_enrichment.json')
-    C.log(f'[annot] wrote {C.VN}/annotation_enrichment.json')
+                 note=('proteasome/ribosome are NOT negative controls -- their loss can '
+                       'genuinely produce a spatial phenotype. They are flagged as '
+                       'fitness-entangled, so enrichment there is ambiguous until read against a '
+                       'fitness-conditioned null. The real negative controls are the OR cutting '
+                       'controls and nontargeting.')),
+            f'{C.VN}/annotation_enrichment_{permf}.json')
+    C.log(f'[annot] wrote {C.VN}/annotation_enrichment_{permf}.json')
 
 
 if __name__ == '__main__':
