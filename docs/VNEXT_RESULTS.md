@@ -306,3 +306,113 @@ approximate inference, so the number cannot be quoted without the caveat attache
 geometry effects requires full refits, which cost ~30 s per draw per 8 wells and were not run at
 100 draws on the full dataset.
 
+## 10. Three criticism passes
+
+Each finding below is a criticism I raised against this work, the evidence I examined, and what
+changed as a result. Several changed the code; two changed a claim.
+
+### Pass 1 — statistical / identification
+
+**1.1 — vNext conditions on a post-treatment variable, which is the same objection it raises
+against the shipped pipeline. This is the most serious finding here.**
+
+The band-wise weighted degree `deg_ib` enters the joint model as a nuisance. But degree is
+*post-treatment*: how tightly a cell is packed depends on what its neighbours were perturbed with.
+Measured effect of including it:
+
+| channels | corr(τ with, τ without degree nuisance) | ‖τ‖ ratio |
+|---|---|---|
+| phenotype | **0.254** | **0.252** |
+| geometry | 0.036 | 0.045 |
+
+Adjusting for degree removes roughly three quarters of the estimated phenotype exposure effect and
+almost all of the geometry effect.
+
+*Resolution.* Both readings are defensible and neither is free: without the term, "spatial effects"
+are substantially crowding; with it, a gene whose true mechanism is to change local density has its
+causal path blocked. The estimand is therefore stated explicitly as **a donor-composition effect at
+fixed local density**, not a total spatial effect, and the unadjusted specification is reported
+beside it. Note that *inference* is unaffected — `deg_ib` is invariant under donor-label
+permutation, so the randomization test remains exact either way. What changes is the meaning of τ,
+not its calibration.
+
+**1.2 — Does the permutation scheme match the statistic?** Yes, and it is checked rather than
+asserted. The statistic is block-centred within tile and the permutation shuffles whole clone
+patches within the same tile blocks. `test_permuted_statistic_is_null_centred` confirms a
+label-independent statistic gives mean-zero, unit-spread z under this scheme, and the OR controls
+land at λ ≈ 1.14 with zero calls on real data.
+
+**1.3 — Geometry as an outcome versus as a conditioning variable.** `X40_total` removes the
+mediator-conditioning problem from the *outcome*. The geometry channels remain post-treatment, but
+they are outcomes, which is legitimate; they are never conditioned on. The one place geometry is
+conditioned on is 1.1.
+
+**1.4 — The nested band comparison is a restricted, signed test, not a proof.** Reported as such in
+§6. The impossibility result concerns unrestricted alternatives; a monotone band profile is a
+restriction, which is what makes a consistent test available. No claim is made that the exposure
+mapping is correct.
+
+### Pass 2 — leakage / computation
+
+**2.1 — Is the "shortcut-free" result obtained by modelling, or by discarding data?** Partly by
+discarding. Hard same-guide exclusion drops **31.1%** of candidate edges (known-lineage drops
+30.7%). That is a large fraction and it is now stated plainly rather than implied. The adaptive
+weighting in §3 exists precisely to test whether the discarding is justified, and on Funk it
+confirms that it is (q̂ ≈ 0.001–0.002): the discarded edges really are clone-mates. On a well-mixed
+culture the same machinery would retain them, which is demonstrated in simulation.
+
+**2.2 — Does the cross-fitted residual still carry the recipient's own identity?** No. Held-out R²
+of an own-gene mean fitted on training plates:
+
+| residual | held-out R² |
+|---|---|
+| no autonomous removal | **+0.00924** |
+| in-sample guide mean | −0.00087 |
+| **cross-fitted guide mean** | **−0.00116** |
+
+Both schemes remove it completely. **Cross-fitting buys very little here**, and that is an honest
+negative result: Funk has ~1,500 cells per guide, so an in-sample guide mean barely overfits. The
+gain should be larger on a screen with fewer cells per guide.
+
+**2.3 — Fold integrity.** Verified by test, not by inspection: no clone patch spans a fold, and
+`BLOCK` ids never straddle wells. `load_resid` refuses a file lacking fold metadata or an in-sample
+residual not explicitly opted into, so a later stage cannot silently substitute one.
+
+**2.4 — Two real bugs, found and fixed before they produced results.**
+* `vn_perm.run` loaded sufficient statistics with a hardcoded empty tag, so every tagged ablation
+  arm would have silently re-analysed the base arm under a different filename. Caught before any
+  ablation number existed.
+* The numba Gram kernel assumed ascending column order within a CSR row; entries would otherwise
+  land in the lower triangle and be overwritten by `symmetrise`. Caught by a unit test written to
+  use deliberately unsorted columns, and the kernel now routes explicitly.
+
+**2.5 — The score approximation is not valid everywhere**, and the validation in §9 is what
+established that. A guard now attaches an `inference_warning` to geometry blocks under approximate
+inference.
+
+### Pass 3 — evaluation / claim
+
+**3.1 — The headline retrieval gain does not survive degree matching.** A+S beats A on 7/9 priors
+by mAP, but with degree-matched negatives A+S scores 0.7033 against A's 0.7074. Part of the mAP
+gain is preferential ranking of high-degree genes rather than recovery of complex membership. This
+materially weakens the co-embedding claim and is reported in §8 rather than in a footnote.
+
+**3.2 — Is any improvement merely autonomous denoising?** Yes. A+S⊥ beats A on 1/9 priors and S⊥
+alone sits at 0.529 degree-matched AUC, barely above chance. The pre-declared rubric maps this
+directly onto "spatial analysis improves measurement of the autonomous axes rather than adding new
+ones". This is the answer to the project's central question, and it is negative for the stronger
+claim.
+
+**3.3 — Are these mAP numbers comparable to the shipped ones?** No, and they are not presented as
+such. vNext evaluates retrieval *within* complex-disjoint folds (~1,000 genes), so its A baseline
+(0.2261 on CORUM filtered) is mechanically higher than the shipped whole-library CP baseline
+(0.1432). Only within-table comparisons are meaningful.
+
+**3.4 — Could PERISCOPE have been used to select anything?** No. Every choice — representation,
+feature exclusions, κ, bands, clone mode, λ, seeds, evaluation protocol — is hashed in
+`vnext/FROZEN.json` at the commit preceding any PERISCOPE code.
+
+**3.5 — Unresolved.** The 52.0% / 106× versus 27.9% / 54× clonality discrepancy in §3. My
+measurement is verified three ways, but I did not locate the script that produced the shipped
+figure, so the factor-of-2 explanation remains a hypothesis. This does not affect any vNext result.
+
