@@ -20,6 +20,7 @@ is itself affected by the perturbations. The stronger grade is not claimed.
 | Does A+S improve functional prediction? | **Yes, 7/9 priors** — but the gain does **not** survive degree-matched negatives. |
 | Does A+S⊥ improve it? | **No — 1/9.** The spatial block measures the autonomous axes better; it does not add orthogonal ones. |
 | Is the shipped phenotype a direct effect? | **No.** It is conditioned on post-treatment geometry, which carries 18.1% of phenotype variance. |
+| Does calibration transfer across screens? | **Yes, tightly** — β_pheno λ_OR 1.140 / 1.151 / 1.150 across Funk, PERISCOPE HeLa and A549, zero parameter changes. |
 
 ---
 
@@ -509,44 +510,62 @@ The joint estimator as implemented is O(P²) in memory and **does not scale to a
 library** without an iterative or block-sparse solver. The marginal estimator is exact under
 permutation and is what transfers.
 
-### PERISCOPE A549
+### Both cell lines
 
-| | vNext | baseline (for reference) |
-|---|---|---|
-| testable genes | **19,809** | 19,809 |
-| OR controls | **382** | 382 |
-| β_pheno λ_OR | **1.150** | 1.134 (block A) |
-| β_pheno OR calls | **2** | 2 (block A) |
-| **β_geom λ_OR** | **1.219** | — |
-| genes called | 36 | 17 (block A) |
-| genes called by band | 29 / 11 / 12 | — |
+| dataset | testable genes | OR controls | β_pheno λ_OR | **β_geom λ_OR** | genes called | OR calls | genes by band |
+|---|---|---|---|---|---|---|---|
+| Funk HeLa | 5,021 | 28 | **1.140** | **2.590** | 278 | 0 | 235 / 178 / 43 |
+| PERISCOPE HeLa | 20,027 | 382 | **1.151** | **1.131** | 26 | 0 | 18 / 8 / 11 |
+| PERISCOPE A549 | 19,809 | 382 | **1.150** | **1.219** | 36 | 2 | 29 / 11 / 12 |
 
-Two results worth stating separately.
+Testable-gene and OR-control counts match the baseline's exactly (5,021 / 28, 20,027 / 382,
+19,809 / 382), which is the check that the transfer is operating on the same populations.
 
-**The geometry-channel inflation largely disappears on a genome-wide library: λ_OR 2.590 on Funk
-versus 1.219 here.** That is a direct confirmation of the baseline's argument — a library of 5,072
-*fitness-conferring* genes makes the average clone growth-defective while the OR controls grow
-normally, so every proliferation-sensitive channel is genuinely off baseline. Most genome-wide
-genes are non-essential and the gap closes. The baseline predicted this for block D (4.235 → 1.665)
-and vNext reproduces it for β_geom under a different estimator and a different phenotype.
+**Three results, in order of how much they matter.**
 
-**A549 is again the only arm carrying OR-control calls** (2 in β_pheno), matching the baseline's
-observation. Power is far lower than Funk (36 genes vs 278), consistent with ~245 cells per guide
-against ~1,500.
+**1. Phenotype calibration transfers, and transfers tightly.** λ_OR is **1.140 / 1.151 / 1.150**
+across three screens, two cell lines, two imaging panels, two pixel sizes and a fourfold change in
+library size, with **zero parameter changes** — radii are specified in microns and converted per
+dataset, and only the phenotype PCA is re-fit. This is the baseline's strongest claim ("ask 2 is
+the deliverable") and vNext reproduces it under a different outcome representation, a cross-fitted
+autonomous removal, and a block-centred estimator.
+
+**2. The geometry inflation is a property of the library, not the estimator.** λ_OR falls from
+**2.590 on Funk to 1.131 and 1.219 on the two genome-wide screens.** Funk's library is 5,072
+*fitness-conferring* genes, so the average clone is growth-defective while the OR controls grow
+normally, and every proliferation-sensitive channel is genuinely off baseline. Most genome-wide
+genes are non-essential and the gap closes. The baseline predicted exactly this for block D
+(4.235 → 1.771 / 1.665); vNext confirms it for β_geom under a different estimator.
+
+**3. A549 is again the only arm carrying OR-control calls** (2 in β_pheno; HeLa has none), matching
+the baseline's observation. Power is far lower than Funk (26 and 36 genes against 278), consistent
+with ~245 cells per guide against ~1,500.
+
+**Where the transfer is weaker: the band decay.** On Funk the profile falls cleanly
+(235 / 178 / 43). On both PERISCOPE arms the far band sits slightly *above* the near band
+(18 / 8 / 11 and 29 / 11 / 12). The signed specification test is therefore satisfied on Funk and
+only partially on PERISCOPE. With 26–36 called genes those counts are small enough that the
+ordering is not well determined, but it should not be reported as passing.
 
 Two further departures from the Funk arm, both forced by the data layout and both limitations
 rather than choices:
 
 * **Cross-fitting is 2-fold on PERISCOPE, not 8-fold.** Folds are plate halves rather than
-  leave-one-plate-out. Coarser, so the out-of-fold autonomous mean is estimated from half the data
-  rather than seven eighths.
+  leave-one-plate-out, so the out-of-fold autonomous mean is estimated from half the data rather
+  than seven eighths.
 * **Blocks are `site`, the true plate–well–site key.** `Metadata_Foci_site_location` is only the
   site *index* and repeats across ~5.9 wells per plate; grouping on it invents cross-well
   neighbours. The prep layer already resolved this (`PARAMETERS.md` §0) and vNext inherits the fix.
 
-Band decay is 29 / 11 / 12 — monotone from contact to near, with the far band marginally above near.
-On Funk the decay is clean (235 / 178 / 43). The specification test is therefore satisfied on Funk
-and only partially on PERISCOPE A549.
+**No CORUM/STRING evaluation was run on PERISCOPE.** `cp_profile_HeLa.npz` exists but there is no
+A549 CP profile on disk, so only one of the two arms could be evaluated, and evaluating a single
+arm would not support a transfer claim about retrieval. That gap exists in the baseline too
+(`eval_HeLa.json` exists; `eval_A549.json` does not). To run the HeLa arm when a profile is
+available:
+
+```bash
+$PY vn_eval.py /mnt/PERISCOPE/vnext/perm_HeLa_marginal_block.npz /mnt/PERISCOPE/vnext
+```
 
 ## 12. Computational cost
 
@@ -601,7 +620,19 @@ Nothing existing was modified.
 10. **PERISCOPE HeLa CORUM evaluation depends on `cp_profile_HeLa.npz`; there is no A549 CP
     profile on disk**, so the A549 arm has calibration but no retrieval evaluation. That gap exists
     in the baseline too.
-11. **The learned set-encoder challenger was not built.** It was scoped as a stretch goal
+11. **Only a nested band comparison was run, not a genuinely different band partition.** §6
+    compares contact ⊂ contact+near ⊂ all three, which answers whether the outer bands earn their
+    place, and finds the far band does not. It does not test a different *partition* of the same
+    0–31.87 µm range (finer bands, or different cut points). That needs a fresh
+    `vn_exposure` → `vn_joint accumulate` → `vn_perm` pass with new `BANDS_UM`, about 8 minutes:
+
+    ```bash
+    # edit BANDS_UM in vnext/vn_common.py, then
+    $PY vn_exposure.py hard_clone 12
+    $PY vn_joint.py accumulate hard_clone /mnt/SPATIAL/vnext/resid _bands4 tile all
+    $PY vn_perm.py run hard_clone marginal block 100 _bands4
+    ```
+12. **The learned set-encoder challenger was not built.** It was scoped as a stretch goal
     conditional on the linear primary completing, and the primary consumed the budget.
 
 ## 14. Final summary
