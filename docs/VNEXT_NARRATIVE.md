@@ -128,7 +128,14 @@ recovered with the **ordinary** pipeline:
 
 Contact spillover above ~0.1 residual SD is **excluded** for the genes tested.
 
-### 8. What survives, on three screens
+### 8. Effects replicate across screens once measured in a common basis
+
+In a hand-matched 30-feature space shared by both screens *(§9 below)*: magnitude Spearman
+**+0.196** (Funk↔PERISCOPE-HeLa) and **+0.116** (↔A549), roughly **7× the per-dataset-PC estimate**;
+direction cosine z = **+5.9** within cell line, +0.1 across. Effect magnitude is conserved across
+cell lines; effect direction is cell-line specific.
+
+### 8b. What survives, on three screens
 
 Corrected estimator, Funk: **199–221 genes**, λ_OR 1.15, **zero OR cutting-control calls**, band
 decay 189/139/31. Phenotype and geometry calls are largely separable (101 phenotype-only,
@@ -155,27 +162,45 @@ library size.
 **Should not:**
 1. That spatial signatures add functional information beyond autonomous profiles — tested on 9
    priors and 3 screens; A+S⊥ helps on 1/9 Funk, 0/9 HeLa, 0/9 A549.
-2. That per-gene spatial effects replicate across screens — phenotype does not, and the phenotype
-   channels are not even measured on a common basis across datasets.
+2. That the *direction* of a phenotype effect is conserved across cell lines — it is not
+   (HeLa↔A549 z = +0.1). Only effect magnitude transfers across lines; direction transfers only
+   within a line.
 3. Causal spillover. The grade is **design-calibrated spatial response** throughout.
 4. That the geometry signal is signalling: zero secreted, ECM or growth-factor genes among the
    calls, before or after correction.
 
 ---
 
-## The one gap that is worth closing before submission
+## 9. The gap is now closed: effects DO replicate in a common basis
 
-Phenotype effects do not replicate across screens, but the 40 PCs are fitted **separately per
-dataset**, so phenotype channels are not comparable across screens in the first place — while the
-four geometry channels are identical physical quantities, and those *do* replicate. The asymmetry
-is therefore confounded with measurement comparability.
+The phenotype channels appeared not to replicate across screens — but they were never measured in
+a comparable space. The 40 PCs are fitted separately per dataset, so channel *k* means something
+different in each, while the four geometry channels are identical physical quantities.
 
-**Test:** project both datasets onto the ~130 CellProfiler features they share, refit one common
-basis, and re-run the replication. That distinguishes "phenotype effects are not reproducible" from
-"we never measured them in a common space". It is the difference between a clean claim and an
-ambiguous one, and it is roughly an hour of compute.
+The two feature tables share **no feature names at all** (`nucleus_dapi_int` vs
+`Cells_AreaShape_Area`), but **30 features are the same physical quantity** and can be matched by
+hand: 16 AreaShape measures (area, perimeter, eccentricity, solidity, compactness, extent,
+major/minor axis, cell and nucleus) and 14 DAPI intensity moments. Re-running the contact-band
+neighbour effect in that common basis *(`vn_shared.py`)*:
 
----
+| Funk (HeLa) ↔ | direction cosine | z vs gene-label null | magnitude Spearman | *(per-dataset PCs, for comparison)* |
+|---|---|---|---|---|
+| **PERISCOPE HeLa** *(same cell line)* | **+0.0369** | **+5.9** | **+0.196** | *+0.027* |
+| PERISCOPE A549 *(different line)* | +0.0007 | +0.1 | **+0.116** | *+0.016* |
+
+Two conclusions, and the first reverses an earlier one.
+
+**Magnitude replicates across screens, ~7× better than the per-PC analysis suggested** (+0.196 and
++0.116 against +0.027 and +0.016). The earlier "phenotype effects do not replicate" was largely an
+artefact of comparing incommensurable bases, not a property of the biology.
+
+**Direction replicates within cell line but not across it** (HeLa↔HeLa z = +5.9; HeLa↔A549
+z = +0.1). That is the pattern real biology should show: *whether* a gene perturbs its
+neighbourhood is conserved; *what the perturbation looks like* is cell-line specific.
+
+This materially strengthens the claim. The corrected estimator recovers spatial effects that
+reproduce in an independent screen, in a common measurement space, against a permutation null —
+which is the reproducibility evidence the work previously lacked.
 
 ## Immediate consequence for the existing pipeline
 

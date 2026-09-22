@@ -1190,3 +1190,31 @@ gamma_pheno   1.073  1101         237         0
 
 Unit tests: **19 passed, 0 failed** (`python vnext/run_tests.py`).
 
+
+## 16. Cross-dataset replication in a common feature basis
+
+§11c.1 reported that phenotype effects do not replicate across screens while geometry does. That
+comparison was confounded: the 40 PCs are fitted **separately per dataset**, so phenotype channel
+*k* is a different quantity in each, whereas the four geometry channels are identical physical
+measures. The asymmetry could have been measurement comparability rather than biology.
+
+The two feature tables share **no feature names** (`nucleus_dapi_int` vs `Cells_AreaShape_Area`),
+but 30 features are the same physical quantity and were matched by hand (`vn_shared.py`):
+16 AreaShape measures — area, perimeter, eccentricity, solidity, compactness, extent, major and
+minor axis, for cell and nucleus — and 14 DAPI intensity moments. Each dataset is winsorised,
+block-demeaned (tile for Funk, site for PERISCOPE) and standardised in that space, and the
+contact-band neighbour mean is taken per gene.
+
+| Funk (HeLa) ↔ | genes | direction cosine | null | **z** | magnitude Spearman | *(per-dataset PCs)* |
+|---|---|---|---|---|---|---|
+| **PERISCOPE HeLa** *(same line)* | 4,832 | **+0.0369** | +0.0011 ± 0.0060 | **+5.9** | **+0.196** | *+0.027* |
+| PERISCOPE A549 *(different line)* | 4,778 | +0.0007 | +0.0001 ± 0.0052 | +0.1 | **+0.116** | *+0.016* |
+
+**Magnitude replication improves ~7× in both arms.** The earlier conclusion that phenotype effects
+do not reproduce across screens was largely an artefact of incommensurable bases and is withdrawn.
+
+**Direction replicates within cell line and not across it.** Funk is HeLa; PERISCOPE HeLa
+replicates its effect *direction* at z = +5.9, PERISCOPE A549 does not (z = +0.1). This is the
+pattern genuine biology should produce — whether a gene perturbs its neighbourhood is conserved,
+what the perturbation looks like is cell-line dependent — and it is not what a shared technical
+artefact would produce, since both PERISCOPE arms were processed identically.
