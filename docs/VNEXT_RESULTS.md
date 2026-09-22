@@ -17,8 +17,8 @@ is itself affected by the perturbations. The stronger grade is not claimed.
 |---|---|
 | Does the joint model beat the marginal one? | **In simulation, decisively** (RMSE 0.132 vs 0.256). On real data it calls *fewer* genes and its geometry channels calibrate *worse*. |
 | Does adaptive clone weighting help? | **Not on Funk** — it correctly collapses to hard exclusion (q ≈ 0.001). It matters only in the well-mixed regime, shown in simulation. |
-| Does A+S improve functional prediction? | **Yes, 7/9 priors** — but the gain does **not** survive degree-matched negatives. |
-| Does A+S⊥ improve it? | **No — 1/9.** The spatial block measures the autonomous axes better; it does not add orthogonal ones. |
+| Does A+S improve functional prediction? | **On Funk yes (7/9) — on PERISCOPE it significantly HURTS (7/9 HeLa).** The gain also does not survive degree-matched negatives. Dataset-contingent, not an encoder property. |
+| Does A+S⊥ improve it? | **No, anywhere.** 1/9 Funk, 0/9 HeLa, 0/9 A549. The spatial block measures the autonomous axes better; it does not add orthogonal ones. |
 | Is the shipped phenotype a direct effect? | **No.** It is conditioned on post-treatment geometry, which carries 18.1% of phenotype variance. |
 | Does calibration transfer across screens? | **Yes, tightly** — β_pheno λ_OR 1.140 / 1.151 / 1.150 across Funk, PERISCOPE HeLa and A549, zero parameter changes. |
 
@@ -557,15 +557,50 @@ rather than choices:
   site *index* and repeats across ~5.9 wells per plate; grouping on it invents cross-well
   neighbours. The prep layer already resolved this (`PARAMETERS.md` §0) and vNext inherits the fix.
 
-**No CORUM/STRING evaluation was run on PERISCOPE.** `cp_profile_HeLa.npz` exists but there is no
-A549 CP profile on disk, so only one of the two arms could be evaluated, and evaluating a single
-arm would not support a transfer claim about retrieval. That gap exists in the baseline too
-(`eval_HeLa.json` exists; `eval_A549.json` does not). To run the HeLa arm when a profile is
-available:
+### The CORUM/STRING evaluation transfers — and reverses
 
-```bash
-$PY vn_eval.py /mnt/PERISCOPE/vnext/perm_HeLa_marginal_block.npz /mnt/PERISCOPE/vnext
-```
+Run on both cell lines with the identical seven-arm protocol. The A549 autonomous profile did not
+exist on disk, so it was built with the **shipped** `cp_profile()` function from
+`periscope/p19_eval.py`, giving both cell lines an identical recipe; building it any other way
+would confound cell line with profile construction.
+
+Gene universes match the baseline exactly: **20,027** (HeLa) and **19,809** (A549).
+
+| | Funk | PERISCOPE HeLa | PERISCOPE A549 |
+|---|---|---|---|
+| genes | 5,021 | 20,027 | 19,809 |
+| **A** mAP (CORUM all) | **0.1849** | 0.0672 | **0.0167** |
+| **S** mAP | 0.0954 | 0.0091 | 0.0052 |
+| S / A ratio | **0.52** | 0.14 | 0.31 |
+| **A+S significantly BETTER than A** | **7/9** | **0/9** | **0/9** |
+| **A+S significantly WORSE than A** | 0/9 | **7/9** | 1/9 |
+| A+S⊥ better / worse | 1/9 · 0/9 | 0/9 · 7/9 | 0/9 · 1/9 |
+| degree-matched AUC, A → A+S | 0.7074 → 0.7033 | 0.6675 → 0.6655 | 0.5922 → 0.5844 |
+
+**The co-embedding gain does not transfer; it reverses.** On Funk A+S is significantly better on
+7 of 9 priors; on PERISCOPE HeLa it is significantly *worse* on 7 of 9, including the experimental
+channel. This reproduces the baseline's finding (`ENCODER.md` §5.2: "significantly HURTS on 7 of 9")
+under complex-disjoint folds, training-fold-only weight tuning and query-gene bootstrap — so the
+reversal is not an artefact of the shipped evaluation's weaker safeguards.
+
+The tuner selected the **smallest available weight (0.05) in every HeLa fold**, i.e. it was pushing
+toward "use no spatial information at all" and the grid floor stopped it. That is about as clear a
+signal as a hyperparameter search can give.
+
+**Why, measurably.** PERISCOPE's autonomous baseline is 3–11× weaker than Funk's on the same prior
+(0.0672 and 0.0167 against 0.1849) and its spatial block is weaker still (S/A = 0.14 and 0.31
+against Funk's 0.52). Blending a block that carries that little signal adds variance and nothing
+else. A549 is the extreme case: its autonomous baseline is barely above the floor, so *nothing*
+moves significantly in either direction on 8 of 9 priors.
+
+**A+S⊥ never helps anywhere.** 1/9 on Funk, 0/9 on both PERISCOPE arms. Across three screens and
+two cell lines the orthogonalised spatial signature has produced no evidence of functional
+information independent of the autonomous profile.
+
+**The verdict on the dataset-contingency rubric.** The brief specified that a gain on one dataset
+and a loss on another means *dataset-contingent augmentation, not a general encoder improvement*.
+That is exactly what was measured, and it means the Funk A+S result — already weakened by the
+degree-matched control — must not be shipped as a general property of the encoder.
 
 ## 11b. The required-comparison grid
 
@@ -674,9 +709,9 @@ Nothing existing was modified.
    and is affordable (3–5 reweights), but robust-loss results are not in this document.
 9. **No arrayed co-culture arm**, so the mediation question remains bounded rather than answered —
    unchanged from the baseline.
-10. **PERISCOPE HeLa CORUM evaluation depends on `cp_profile_HeLa.npz`; there is no A549 CP
-    profile on disk**, so the A549 arm has calibration but no retrieval evaluation. That gap exists
-    in the baseline too.
+10. **The A549 autonomous profile did not exist and was built here** with the shipped
+    `cp_profile()` function. It is therefore newer than the HeLa one, though constructed by
+    identical code on identical inputs.
 11. **Only a nested band comparison was run, not a genuinely different band partition.** §6
     compares contact ⊂ contact+near ⊂ all three, which answers whether the outer bands earn their
     place, and finds the far band does not. It does not test a different *partition* of the same
@@ -757,13 +792,20 @@ the marginal estimator is what I would report on this dataset.**
 
 ### Does A+S improve functional prediction?
 
-**By mAP, yes — 7 of 9 priors, Holm-corrected. By degree-matched pair AUC, no** (0.7033 vs A's
-0.7074). The gain is real in the retrieval metric and does not survive the harder control, so it
-should not be described as improved functional prediction without that qualification.
+**On Funk, by mAP, yes — 7 of 9 priors. On PERISCOPE HeLa it is significantly WORSE on 7 of 9.**
+And even on Funk it does not survive degree-matched negatives (0.7033 vs A's 0.7074). Two
+independent controls — a harder negative set, and a second dataset — both remove the gain.
+
+Per the brief's own rubric, a gain on one dataset and a loss on another is **dataset-contingent
+augmentation, not a general encoder improvement**. It must not be shipped as a default, which is
+the same conclusion the baseline reached.
 
 ### Does A+S⊥ improve functional prediction?
 
-**No — 1 of 9 priors.** S⊥ alone sits at 0.529 degree-matched AUC, barely above chance.
+**No, on any dataset**: 1 of 9 on Funk, 0 of 9 on PERISCOPE HeLa, 0 of 9 on A549. S⊥ alone sits at
+0.529 degree-matched AUC on Funk, barely above chance. Across three screens and two cell lines the
+orthogonalised spatial signature has produced no evidence of functional information independent of
+the autonomous profile.
 
 > Reading both against the pre-declared rubric: **the spatial signature improves the measurement of
 > autonomous biological axes; it does not carry functional information orthogonal to them.** This is

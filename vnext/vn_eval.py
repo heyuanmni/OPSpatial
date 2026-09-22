@@ -44,9 +44,9 @@ GTS = ['corum_pairs_filtered_inlib', 'corum_pairs_all_human_inlib',
 WGRID = [0.05, 0.10, 0.20, 0.30, 0.50]
 
 
-def complex_folds(genes_idx, nfold, seed=C.SEED_EVALFOLD):
+def complex_folds(genes_idx, nfold, seed=C.SEED_EVALFOLD, names=None):
     """Assign every gene a fold such that each CORUM complex is wholly inside one fold."""
-    names = C.genes()
+    names = C.genes() if names is None else names
     gi = {names[g]: k for k, g in enumerate(genes_idx)}
     comps = []
     with open(GT + 'corum_complexes_filtered.tsv') as fh:
@@ -69,8 +69,8 @@ def complex_folds(genes_idx, nfold, seed=C.SEED_EVALFOLD):
     return fold
 
 
-def adjacency(path, genes_idx):
-    names = C.genes()
+def adjacency(path, genes_idx, names=None):
+    names = C.genes() if names is None else names
     gi = {names[g]: k for k, g in enumerate(genes_idx)}
     n = len(genes_idx)
     adj = [[] for _ in range(n)]
