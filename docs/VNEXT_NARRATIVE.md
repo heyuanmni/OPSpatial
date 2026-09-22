@@ -5,6 +5,27 @@ All measured numbers: [VNEXT_RESULTS.md](VNEXT_RESULTS.md). Code: `vnext/`.*
 
 ---
 
+## Figures
+
+**[Figure 1](figures/figure1.png)** — the artefact. (a) Synthetic outcomes carrying *no*
+gene-specific spatial signal, on the real graph and real clone structure: a density-driven outcome
+yields **247** gene calls against 278 on real data. (b) 92 of those 278 real calls (**33%**) are
+also called on pure density — Fisher OR 14.6, *p* = 2×10⁻⁵⁶. (c) A simulation sweep with no true
+spillover anywhere: the artefact is **absent without clone-size variation** and scales with it,
+reaching the magnitude measured on real data. (d) Two exact corrections cut false calls
+**247 → 7**.
+
+**[Figure 2](figures/figure2.png)** — the correction recovers truth. (a) With a known spillover
+present, power roughly **doubles** at small effect sizes (28.4% → 57.0%). (b) False-discovery rate
+at the smallest effect: partialling out degree gives 1.0% against the shipped fitness-stratified
+null's 5.3%. (c) The permutation null governs calibration; only degree conditioning changes the
+point estimate, lowering RMSE **42%**. (d) Detection limit on real data — spillover above 0.1
+residual SD is excluded at 97% power.
+
+![Figure 1](figures/figure1.png)
+
+![Figure 2](figures/figure2.png)
+
 ## The one-sentence claim
 
 **Neighbour-mean estimators applied to clonal pooled screens convert gene-specific differences in
@@ -34,7 +55,7 @@ argument is specific to a dataset, a cell line, or an imaging panel.
 
 ## Evidence map
 
-### 1. The artefact exists and is large — shown by deleting the biology
+### 1. The artefact exists and is large — shown by deleting the biology *(Fig 1a)*
 
 Real graph, real clone structure, real per-gene patch-size distributions; only the **outcome** is
 replaced by something with no gene-specific spatial signal. Any surviving association is 100%
@@ -49,13 +70,13 @@ artefact. *(§11d.1, `vn_bias.py`)*
 
 Pure noise alone reproduces almost the entire fitness association seen on real data.
 
-### 2. It contaminates the real hit list
+### 2. It contaminates the real hit list *(Fig 1b)*
 
 *(§11d.2, `vn_overlap.py`)* — 92 of 278 real calls (**33.1%**) are also called on the pure-density
 synthetic; expected by chance 13.7; **Fisher OR 14.6, p = 1.9 × 10⁻⁵⁶**; ρ(\|z\|real, \|z\|artefact)
 = +0.19.
 
-### 3. It is general, and dose-responsive in its cause
+### 3. It is general, and dose-responsive in its cause *(Fig 1c)*
 
 Simulation sweep with **no true spillover anywhere**, crossing gene-specific fitness spread against
 outcome–density coupling. *(§11d, `vn_generality.py`)*
@@ -90,7 +111,7 @@ A third, optional correction removes **recipient cell size**, because the geomet
 size-invariant (1st-neighbour distance correlates +0.47 with `cell_area`, percent touching −0.25):
 a perturbation that merely enlarges its neighbours would otherwise register as spatial.
 
-### 5. The corrections work
+### 5. The corrections work *(Fig 1d, Fig 2)*
 
 *(§11d.5, `vn_densecheck.py`)* — pure-density synthetic through each pipeline:
 
@@ -117,7 +138,32 @@ of magnitude in p, and raises reagent reproducibility, while calling fewer genes
 merely deleted signal would do the opposite. The geometry replication also survives conditioning on
 cell size, so it is genuine local packing rather than neighbour enlargement.
 
-### 7. The null result is a bound, not an absence
+### 6b. The correction recovers TRUTH, not merely fewer calls *(Fig 2a-c)*
+
+Removing artefacts is not the same as getting the right answer — a method that calls nothing has
+no false positives. The test that decides it: put a **known** spillover and the confound in the
+same data, and ask which estimator recovers the true senders.
+
+At a spillover magnitude of 0.05 (the realistic regime — donor gene composition explains 0.0049%
+of held-out variance on real data), 8 replicates, 400 genes, half true senders:
+
+| estimator | power | FDR | corr with truth | RMSE |
+|---|---|---|---|---|
+| naive | 28.4% | 3.1% | 0.756 | 0.0416 |
+| **fitness-stratified** *(the shipped fix)* | 30.6% | **5.3%** | 0.756 | 0.0416 |
+| +clone-size | 30.7% | 2.8% | 0.756 | 0.0416 |
+| +degree | 52.4% | **1.0%** | **0.874** | **0.0242** |
+| **corrected** | **57.0%** | 2.6% | **0.874** | **0.0242** |
+
+**Power doubles, RMSE falls 42%, and the shipped fitness-stratified null delivers none of it.**
+At large effects every estimator converges, which is why the artefact has gone unnoticed: it only
+matters in the regime these screens actually occupy.
+
+A structural point falls out of the same table. The permutation null governs **calibration** —
+power and FDR — while only conditioning on degree changes the **point estimate**. Rows sharing a
+degree treatment have identical corr and RMSE. Fixing the null alone cannot fix a biased estimate.
+
+### 7. The null result is a bound, not an absence *(Fig 2d)*
 
 *(§11e, `vn_spike.py`)* — a known spillover spiked into the contact band of the **real** data and
 recovered with the **ordinary** pipeline:
