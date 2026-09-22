@@ -271,6 +271,20 @@ This confirms and sharpens `ENCODER.md` §3.3 ("the encoding contains no functio
 already have"), now with complex-disjoint folds, training-fold-only tuning and query-gene bootstrap
 rather than a single pooled residualisation.
 
+### Robustness to the choice of null
+
+The whole evaluation was repeated on the signature z-scored against the fitness-stratified null
+instead of the block null:
+
+| null | A+S significant | A+S⊥ significant | A+O significant | degree-matched AUC: A / A+S / A+S⊥ |
+|---|---|---|---|---|
+| block | **7/9** | 1/9 | 2/9 | 0.7074 / 0.7033 / 0.7065 |
+| fitness-stratified | **5/9** | 2/9 | 2/9 | 0.7074 / 0.7024 / 0.7064 |
+
+The counts move but the conclusion does not: A+S is repeatedly significant, A+S⊥ is not, and the
+gap between them is what carries the interpretation. The degree-matched result is fully robust —
+**A+S fails to beat A under both nulls**.
+
 ### The degree-matched safeguard changes the conclusion
 
 Pair-classification AUC with **degree-matched negatives** (CORUM all):
@@ -494,6 +508,16 @@ and vNext reproduces it for β_geom under a different estimator and a different 
 **A549 is again the only arm carrying OR-control calls** (2 in β_pheno), matching the baseline's
 observation. Power is far lower than Funk (36 genes vs 278), consistent with ~245 cells per guide
 against ~1,500.
+
+Two further departures from the Funk arm, both forced by the data layout and both limitations
+rather than choices:
+
+* **Cross-fitting is 2-fold on PERISCOPE, not 8-fold.** Folds are plate halves rather than
+  leave-one-plate-out. Coarser, so the out-of-fold autonomous mean is estimated from half the data
+  rather than seven eighths.
+* **Blocks are `site`, the true plate–well–site key.** `Metadata_Foci_site_location` is only the
+  site *index* and repeats across ~5.9 wells per plate; grouping on it invents cross-well
+  neighbours. The prep layer already resolved this (`PARAMETERS.md` §0) and vNext inherits the fix.
 
 Band decay is 29 / 11 / 12 — monotone from contact to near, with the far band marginally above near.
 On Funk the decay is clean (235 / 178 / 43). The specification test is therefore satisfied on Funk
