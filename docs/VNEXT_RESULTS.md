@@ -1,0 +1,308 @@
+# OPSpatial vNext — measured results
+
+*Method: [VNEXT_METHOD.md](VNEXT_METHOD.md). Baseline: [README](../README.md),
+[FRAMEWORK.md](FRAMEWORK.md), [ENCODER.md](ENCODER.md). Every number here is measured on this
+machine; nothing is carried over from the baseline write-ups except where explicitly quoted for
+comparison. Frozen configuration: `vnext/FROZEN.json`.*
+
+**Causal grade for every real-data table below: _design-calibrated spatial response_.** Assignment
+is randomized by transduction and seeding, but coordinates are measured at endpoint and the graph
+is itself affected by the perturbations. The stronger grade is not claimed.
+
+---
+
+## 0. Headline
+
+| question | answer |
+|---|---|
+| Does the joint model beat the marginal one? | **In simulation, decisively** (RMSE 0.132 vs 0.256). On real data it calls *fewer* genes and its geometry channels calibrate *worse*. |
+| Does adaptive clone weighting help? | **Not on Funk** — it correctly collapses to hard exclusion (q ≈ 0.001). It matters only in the well-mixed regime, shown in simulation. |
+| Does A+S improve functional prediction? | **Yes, 7/9 priors** — but the gain does **not** survive degree-matched negatives. |
+| Does A+S⊥ improve it? | **No — 1/9.** The spatial block measures the autonomous axes better; it does not add orthogonal ones. |
+| Is the shipped phenotype a direct effect? | **No.** It is conditioned on post-treatment geometry, which carries 18.1% of phenotype variance. |
+
+---
+
+## 1. The phenotype: total versus geometry-conditioned
+
+Rebuilt from `/mnt/SPATIAL/bytile`, 46 wells, 8 plates, **30,657,157 kept cells**.
+
+* 148 raw features → 10 coordinate-derived neighbourhood columns excluded → 1 exactly-constant
+  feature dropped (`nucleus_euler_number`, which the project's own `feature_census.csv` already
+  marks dead) → **137 cell-intrinsic features**.
+* 40 PCs explain **97.97%** of their variance, fitted on the 4 training plates (15,813,407 cells)
+  and frozen.
+
+**Geometry conditioning removes 18.1% of total phenotype variance.** This is the single most
+consequential measurement in this document: it means the shipped representation is not a small
+adjustment away from the total outcome.
+
+| | |
+|---|---|
+| per-PC correlation, total vs conditioned (PC1–PC8) | 0.949, **0.684**, 0.965, 0.930, 0.898, 0.933, 0.957, 0.982 |
+| subspace overlap with shipped `X40` — `X40_total` | 0.794 |
+| subspace overlap with shipped `X40` — `X40_cond_proj` | **0.835** |
+
+PC2 is the geometry-loaded axis. The conditioned arm sits closer to the shipped representation
+than the total arm does, which is the consistency check one wants.
+
+**Consequence for the shipped claims.** `FRAMEWORK.md` states that "β on the phenotype has always
+been τ_direct — the mechanical path was already conditioned out". Under potential outcomes that is
+not a direct effect; it is a contrast conditioned on a post-treatment mediator. The shipped Step 19
+/ Step 20 β should be read as a **conditional / non-mechanical spatial response**, not as an
+identified direct effect. No result in the shipped pipeline changes; its interpretation does.
+
+## 2. Cross-fitted autonomous residualisation
+
+| quantity | value |
+|---|---|
+| variance carried by the autonomous term | **1.203%** |
+| baseline's independently measured α variance | 1.15% |
+| held-out R² of the own-gene mean on the **cross-fitted** residual | **−0.00116** |
+
+An independently rebuilt phenotype and an independently estimated cross-fitted mean land on
+essentially the same autonomous variance share as the baseline — a strong mutual check. The
+negative held-out R² says the autonomous signal is genuinely removed rather than refitted in
+sample: an own-gene mean fitted on training plates has **no** predictive power for held-out-plate
+residuals.
+
+## 3. Clonality, and a discrepancy with the shipped numbers
+
+201,089,258 candidate edges; **30.9% are within-patch**.
+
+| band | µm | same-guide | cell-null | **fold (clonal)** | between-patch fold | q̂ |
+|---|---|---|---|---|---|---|
+| 0 contact | 0–15.94 | **52.04%** | 0.490% | **106.3×** | — *(degenerate)* | — |
+| 1 near | 15.94–23.90 | 34.05% | 0.481% | **70.8×** | 929× | 0.0011 |
+| 2 far | 23.90–31.87 | 18.39% | 0.470% | **39.1×** | 467× | 0.0021 |
+
+Two things this measures that the shipped pipeline did not:
+
+* **Clonality decays with distance** (106× → 71× → 39×), which is itself evidence the patches are
+  real physical clones rather than an artefact of the linking rule.
+* **Band 0 is structurally degenerate for the between-patch question.** The patch link radius is
+  15.9375 µm and band 0 ends at 15.94 µm, so a same-guide *contact* edge is within-patch by
+  construction and the between-patch population is empty. `hard_clone` and `adaptive` therefore
+  agree exactly at contact range. This is flagged in the diagnostic output rather than reported as
+  a ratio.
+
+> ### Discrepancy with the shipped clonality headline
+>
+> The README and both docs report **27.9% same-guide contact edges at 54× enrichment** for Funk. I
+> measure **52.04% at 106.3×**, pooled over all 46 wells.
+>
+> The measurement was checked three ways: the 24-nearest-neighbour candidate list and an
+> independent full-radius `cKDTree.query_pairs(15.94 µm)` agree to four digits (53.63% on well A1),
+> and the 24-neighbour cap never binds (0.000% of cells, mean 6.8 valid candidates). Deduplicating
+> to one cell per (ego, alter patch) gives 47.9%, not 27.9%.
+>
+> Both ratios are close to 2 (52.04/27.9 = 1.86; 106.3/54 = 1.97), which is what a same-guide count
+> taken over *unordered* pairs against a *directed* edge denominator would produce. That is a
+> plausible explanation, **not a verified one** — I did not locate the script that produced the
+> shipped figure. It does not affect any vNext result, which measures its own clonality, but the
+> shipped clonality headline should be re-derived before it is quoted again.
+
+## 4. Calibration against the OR cutting controls
+
+5,021 testable genes, 28 OR controls, Bonferroni |z| > 5.3777, 100 permutation draws.
+
+| arm | λ_real | **λ_OR** | NTC \|z\| | calls | genes | **OR calls** |
+|---|---|---|---|---|---|---|
+| marginal, block null | 1.245 | **1.140** | 9.37 | 1028 | 278 | **0** |
+| marginal, fitness-stratified | 1.236 | **1.136** | 7.09 | 935 | 254 | **0** |
+| marginal, adaptive q | 1.245 | **1.140** | 9.37 | 1027 | 277 | **0** |
+| joint *(approximate inference)* | 1.248 | **1.176** | 10.38 | 814 | 258 | **0** |
+
+β_geom, the same four arms: λ_OR **2.590 / 2.113 / 2.593 / 5.142**.
+
+* Every phenotype arm calibrates with **zero cutting-control calls**, and `nontargeting` fires as
+  the positive control it should be.
+* **Effect decays across bands**, which is the signed specification test: 521 → 338 → 76 calls
+  under the stratified null (559 → 385 → 84 under the block null).
+* **β_geom still does not calibrate**, exactly as in the baseline (2.268 → 1.825 there). The
+  fitness-stratified null improves it (2.590 → 2.113) without fixing it.
+* **The joint estimator makes β_geom dramatically worse** (5.142). See §8.
+
+λ_OR on the phenotype channels is slightly worse than the baseline's 1.033 / 1.057. That is
+expected rather than alarming: `X40_total` retains the fitness-linked geometry variance that the
+shipped representation conditions away, and that variance is exactly what the OR controls differ on.
+
+## 5. vNext versus the shipped Step 20
+
+Identical testable sets (5,021 genes), identical controls.
+
+| | baseline Step 20 | vNext marginal |
+|---|---|---|
+| λ_OR (β_pheno, block) | 1.033 | 1.140 |
+| λ_OR (β_pheno, stratified) | 1.057 | 1.136 |
+| genes called | 213 | **278** |
+| overlap | — | 176 (Jaccard **0.559**) |
+| Spearman of per-gene max\|z\| | — | **0.550** |
+
+**Top shared calls are the baseline's own headline genes**: RBX1, DNM2, RRM1, KCTD10, CAPZB, CUL3,
+CFL1, ITGAV. Strongest vNext-only calls: ARPC4, RPS18, POLR2K, CNOT1, ORC1, RPS27A, MPHOSPH10, MED6.
+
+A Spearman of 0.55 is the honest summary: vNext is measuring something related but materially
+different, as it should be — a different outcome representation, a cross-fitted rather than
+in-sample autonomous removal, and block-centred rather than raw neighbour means.
+
+## 6. What the exposure actually explains
+
+Held-out-plate predictive SSE, from sufficient statistics only. λ selected on held-out plates:
+**ridge 3.0, range 0.1** (the first predeclared grid hit its boundary and was widened once, before
+any downstream outcome was examined; both passes are in `lambda_hard_clone.json`).
+
+| model | held-out SSE | explains |
+|---|---|---|
+| block fixed effects only | 2.01496460e9 | — |
+| + band-wise weighted degree | 1.96479988e9 | **2.49%** |
+| + donor gene composition | 1.96470288e9 | **0.0049%** |
+
+**Local density explains roughly 500× more held-out variance than donor gene identity.** This is
+the strongest argument for keeping the degree term unpenalized: absorbing it into τ would
+manufacture spatial effects out of sheer crowding. It also sets the scale for everything else in
+this document — the spatial signal is real, out-of-sample, and very small.
+
+### Nested exposure hierarchy
+
+| model | held-out SSE | Δ vs own-treatment-only |
+|---|---|---|
+| 1 own treatment only | 1.96479988e9 | — |
+| 2 contact | 1.96472259e9 | −7.73e4 |
+| **3 contact + near** | **1.96465047e9** | **−1.49e5** |
+| 4 all three bands | 1.96470288e9 | −9.70e4 |
+
+**Contact + near is optimal; adding the far band hurts held-out prediction.** That is consistent
+with the call counts (521 / 338 / 76) and with the signed direction the specification test
+requires. It does not prove the exposure mapping is correct, and is not presented as doing so.
+
+## 7. Synthetic benchmark (known ground truth)
+
+`vnext/vn_sim.py --bench`. Fixed seeds; machine-readable output in `sim_bench.json`.
+
+**Recovery.** corr(estimated, true β) = **0.909 / 0.899 / 0.753** across the three bands, falling as
+the true kernel decays (1.0 / 0.35 / 0.10); contact-band sign agreement **0.892**.
+
+**Joint beats marginal under co-exposure** — the direct evidence for the joint estimator:
+
+| estimator | RMSE | corr with truth |
+|---|---|---|
+| marginal | 0.256 | 0.909 |
+| **joint** | **0.132** | **0.977** |
+
+**Shortcut leakage, demonstrated.** Predicting the recipient's own gene from its neighbourhood
+alone:
+
+| split | accuracy |
+|---|---|
+| **cell-random** | **0.518** |
+| patch-random | 0.013 |
+| patch-label permuted null | 0.014 |
+| chance | 0.017 |
+
+A cell-random split lets the neighbourhood identify the recipient 30× above chance. The entire
+effect is an artefact of the split.
+
+**Clone handling works.** Among genes whose *true* spillover is exactly zero, correlation between
+the estimated spillover and the gene's own autonomous effect:
+
+| clonality | same-guide@contact | no clone handling | hard_clone | known_lineage |
+|---|---|---|---|---|
+| 0.00 | 1.6% | +0.103 | +0.023 | +0.103 |
+| 0.25 | 30.8% | **+0.287** | −0.202 | −0.189 |
+| 0.50 | 35.2% | **+0.310** | +0.006 | +0.016 |
+| 0.75 | 35.2% | **+0.217** | −0.028 | −0.013 |
+| 1.00 | 36.0% | **+0.236** | +0.050 | +0.055 |
+
+At clonality 0 the culture is genuinely well mixed (1.6% same-guide ≈ the 1/60 chance rate, mean
+patch size 1.02, 98% singletons) and patch permutation degenerates to cell permutation, exercising
+the branch the baseline could only reason about.
+
+**The fitness confound, validated against truth.** No true spillover anywhere; gene-specific fitness
+changes clone size, which changes local density, which shifts the phenotype:
+
+| fitness effect | null | λ |
+|---|---|---|
+| present | block | **1.344** |
+| present | **fitness-stratified** | **1.102** |
+| absent | block | 1.141 |
+| absent | fitness-stratified | 1.187 |
+
+Stratification repairs the confound when it exists and mildly *hurts* when it does not — which is
+the baseline's `s20_strat.py` fix confirmed where the answer is known, and mirrors the baseline's
+observation that δ_geom got marginally worse under stratification.
+
+**Kernel misspecification.** Data generated with an exponential kernel and estimated with three
+bands still recovers sign and ordering, with attenuated magnitude.
+
+## 8. CORUM / STRING evaluation — the central result
+
+5,021 genes, **complex-disjoint** 5-fold, S⊥ fitted on training genes only, co-embedding weight
+tuned inside training folds only, bootstrap at the query-gene level.
+
+mAP by arm (within-fold retrieval, so not comparable to the baseline's whole-library mAP):
+
+| prior | A | S | A+S | S⊥ | A+S⊥ | A+O | A+S+O |
+|---|---|---|---|---|---|---|---|
+| CORUM filtered | 0.2261 | 0.1093 | **0.2313** | 0.0327 | 0.2284 | 0.2276 | 0.2293 |
+| CORUM all | 0.1849 | 0.0954 | **0.1897** | 0.0287 | 0.1861 | 0.1859 | 0.1870 |
+| STRING ≥700 | 0.1014 | 0.0575 | 0.1027 | 0.0202 | 0.1013 | 0.1012 | 0.1015 |
+| STRING ≥900 | 0.1396 | 0.0698 | **0.1422** | 0.0203 | 0.1400 | 0.1394 | 0.1402 |
+| STRING ≥950 | 0.1647 | 0.0789 | **0.1684** | 0.0205 | 0.1658 | 0.1648 | 0.1664 |
+| STRING experimental | 0.1726 | 0.0852 | **0.1758** | 0.0235 | 0.1736 | 0.1725 | 0.1741 |
+| STRING database | 0.1638 | 0.0688 | **0.1683** | 0.0216 | 0.1648 | 0.1638 | 0.1662 |
+| STRING coexpression | 0.1848 | 0.1362 | 0.1868 | 0.0312 | 0.1849 | 0.1853 | 0.1847 |
+| STRING textmining | 0.1253 | 0.0515 | 0.1269 | 0.0163 | 0.1260 | 0.1251 | 0.1263 |
+
+**Significant positive gains over A (Holm-corrected): A+S on 7/9. A+S⊥ on 1/9. A+O on 2/9.**
+
+Reading this against the pre-declared rubric — *A+S > A but A+S⊥ ≈ A means spatial analysis improves
+measurement of the autonomous axes rather than adding new ones* — the answer is unambiguous:
+
+> **The spatial signature improves the measurement of autonomous biological axes. It does not carry
+> functional information orthogonal to them.**
+
+This confirms and sharpens `ENCODER.md` §3.3 ("the encoding contains no functional axes CP does not
+already have"), now with complex-disjoint folds, training-fold-only tuning and query-gene bootstrap
+rather than a single pooled residualisation.
+
+### The degree-matched safeguard changes the conclusion
+
+Pair-classification AUC with **degree-matched negatives** (CORUM all):
+
+| arm | A | S | A+S | S⊥ | A+S⊥ |
+|---|---|---|---|---|---|
+| degree-matched AUC | **0.7074** | 0.6385 | 0.7033 | 0.5289 | 0.7065 |
+
+**A+S does not beat A once negatives are degree-matched** (0.7033 vs 0.7074). Part of the mAP gain
+is therefore attributable to ranking high-degree genes more favourably rather than to recovering
+genuine complex membership. S⊥ sits at 0.529, barely above chance. This safeguard was absent from
+the shipped evaluation and it materially weakens the co-embedding claim.
+
+## 9. Is the score approximation trustworthy? Only for phenotype.
+
+The joint estimator's permutation inference freezes the information matrix `A = G + penalties` and
+recomputes only the score. `vn_validate.py` tests that against **genuine full refits** — recomputing
+`G(π)` and re-solving under permuted labels — on 8 wells (5,807,309 cells, 27,607,052 edges),
+20 draws.
+
+| | phenotype channels | geometry channels |
+|---|---|---|
+| null-SD ratio, approximate ÷ full | **1.003** | 1.416 |
+| z correlation, approximate vs full | **0.983** | **0.463** |
+| λ under full refits | 1.183 | 1.293 |
+| λ under the approximation | 1.201 | **2.012** |
+
+Gram drift under permutation is **11.4%** (mean relative Frobenius), i.e. *not* negligible — but
+the phenotype channels absorb it almost perfectly.
+
+> **The approximation is validated for phenotype channels and is NOT valid for geometry channels.**
+> The joint arm's β_geom λ_OR of 5.142 in §4 is therefore substantially an artefact of the
+> approximation rather than a property of the joint estimator: full refits put the same quantity at
+> 1.29.
+
+`vn_stats.py` now emits an explicit `inference_warning` on any geometry block computed under
+approximate inference, so the number cannot be quoted without the caveat attached. Reporting joint
+geometry effects requires full refits, which cost ~30 s per draw per 8 wells and were not run at
+100 draws on the full dataset.
+

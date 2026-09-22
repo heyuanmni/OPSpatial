@@ -65,6 +65,18 @@ def analyse(path, outdir=None):
             per_gene=float(per), OR_per_gene=float(orper),
             implied_FDP=float(orper / per) if per > 0 else 0.0))
 
+    # Guard forced by vn_validate.py: against genuine full refits the frozen-information
+    # approximation reproduces the PHENOTYPE null almost exactly (null-SD ratio 1.003, z
+    # correlation 0.983) but NOT the geometry null (ratio 1.416, z correlation 0.463, and it
+    # drives lambda from 1.29 to 2.01).  Joint geometry channels are therefore not to be read as
+    # calibrated, and say so in the output rather than relying on a footnote.
+    unreliable = ['beta_geom'] if approx else []
+    for r in rows:
+        if r['block'] in unreliable:
+            r['inference_warning'] = ('approximate inference is NOT validated for geometry '
+                                      'channels (z corr 0.46 vs full refits); do not read this '
+                                      'lambda as calibrated')
+
     meta = dict(path=os.path.basename(path), estimator=est, null=null, clone_mode=mode,
                 nperm=nperm, approximate_inference=approx,
                 n_testable_genes=int(real.sum()), n_OR_controls=int(orm.sum()),
@@ -87,9 +99,10 @@ def show(meta):
     print(f"  {'block':<20} {'k':>5} {'lam_real':>9} {'lam_OR':>8} {'NTC|z|':>8} "
           f"{'calls':>7} {'genes':>6} {'ORcall':>7} {'FDP':>7}")
     for r in meta['blocks']:
+        warn = '  <-- approx inference NOT validated here' if 'inference_warning' in r else ''
         print(f"  {r['block']:<20} {r['k']:>5} {r['lambda_real']:>9.3f} {r['lambda_OR']:>8.3f} "
               f"{r['ntc_max_absZ']:>8.2f} {r['calls']:>7} {r['genes']:>6} {r['OR_calls']:>7} "
-              f"{r['implied_FDP']:>7.3f}")
+              f"{r['implied_FDP']:>7.3f}{warn}")
 
 
 if __name__ == '__main__':

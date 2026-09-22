@@ -219,6 +219,11 @@ def apply_q(mode, gid_ego, gid_alt, pat_ego, pat_alt, band, donor_psize, qtab=No
     """q_ij for a set of directed edges.  Self-edges must already be absent (asserted by caller)."""
     same_g = gid_ego == gid_alt
     same_p = pat_ego == pat_alt
+    if mode == 'none':
+        # NO clone handling at all -- every edge counts, same-guide neighbours included.  This is
+        # the ablation that shows what the whole design is protecting against; it is never a
+        # primary arm.
+        return np.ones(len(band), np.float64)
     if mode == 'hard_clone':
         return (~same_g).astype(np.float64)
     if mode == 'known_lineage':
