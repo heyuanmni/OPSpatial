@@ -86,7 +86,6 @@ def neighbour_identity(wells, root, modes=('none', 'hard_clone', 'known_lineage'
     Splits: cell-random (WRONG -- clone-mates straddle the split), patch-random, and plate.
     Compared with a patch-label permutation null.
     """
-    from scipy.spatial import cKDTree
     rng = np.random.default_rng(seed)
     I = C.idx()
     qtab = Q.load_q()[0]
@@ -119,14 +118,23 @@ def neighbour_identity(wells, root, modes=('none', 'hard_clone', 'known_lineage'
         pl = np.concatenate(PLATE)
         X = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)
 
-        def acc1nn(tr_mask):
+        def acc1nn(tr_mask, ntr=120000, nte=12000):
+            # Brute-force cosine 1-NN via BLAS.  A kd-tree is the wrong structure at 44
+            # dimensions: it degenerates to a full scan with per-node overhead and the query
+            # never finishes.  X is L2-normalised, so nearest neighbour == largest dot product.
             tr = np.flatnonzero(tr_mask); te = np.flatnonzero(~tr_mask)
-            if len(te) > nsub:
-                te = rng.choice(te, nsub, replace=False)
-            if len(tr) > 400000:
-                tr = rng.choice(tr, 400000, replace=False)
-            t = cKDTree(X[tr]); _, nn = t.query(X[te], k=1)
-            return float((g[tr[nn]] == g[te]).mean())
+            if len(tr) == 0 or len(te) == 0:
+                return float('nan')
+            if len(te) > nte:
+                te = rng.choice(te, nte, replace=False)
+            if len(tr) > ntr:
+                tr = rng.choice(tr, ntr, replace=False)
+            A = np.ascontiguousarray(X[tr]); B = np.ascontiguousarray(X[te])
+            hit = 0
+            for i in range(0, len(B), 2000):
+                nn = np.argmax(B[i:i + 2000] @ A.T, axis=1)
+                hit += int((g[tr[nn]] == g[te[i:i + 2000]]).sum())
+            return float(hit / len(te))
 
         cell_tr = rng.random(len(X)) < 0.7
         up = np.unique(p); pm = rng.random(len(up)) < 0.7

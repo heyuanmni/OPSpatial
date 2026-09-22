@@ -416,3 +416,182 @@ feature exclusions, κ, bands, clone mode, λ, seeds, evaluation protocol — is
 measurement is verified three ways, but I did not locate the script that produced the shipped
 figure, so the factor-of-2 explanation remains a hypothesis. This does not affect any vNext result.
 
+## 11. Cross-dataset transfer — PERISCOPE
+
+The frozen Funk recipe (`vnext/FROZEN.json`, hashed at the commit preceding any PERISCOPE code),
+applied unchanged apart from the pixel size, which is calibrated per dataset.
+
+**One deliberate departure, reported rather than hidden: the joint model is not run on PERISCOPE.**
+The library is genome-wide, so P = 3 × 20,400 ≈ 61,000 columns and the dense Gram alone is ~30 GB.
+The joint estimator as implemented is O(P²) in memory and **does not scale to a genome-wide
+library** without an iterative or block-sparse solver. The marginal estimator is exact under
+permutation and is what transfers.
+
+### PERISCOPE A549
+
+| | vNext | baseline (for reference) |
+|---|---|---|
+| testable genes | **19,809** | 19,809 |
+| OR controls | **382** | 382 |
+| β_pheno λ_OR | **1.150** | 1.134 (block A) |
+| β_pheno OR calls | **2** | 2 (block A) |
+| **β_geom λ_OR** | **1.219** | — |
+| genes called | 36 | 17 (block A) |
+| genes called by band | 29 / 11 / 12 | — |
+
+Two results worth stating separately.
+
+**The geometry-channel inflation largely disappears on a genome-wide library: λ_OR 2.590 on Funk
+versus 1.219 here.** That is a direct confirmation of the baseline's argument — a library of 5,072
+*fitness-conferring* genes makes the average clone growth-defective while the OR controls grow
+normally, so every proliferation-sensitive channel is genuinely off baseline. Most genome-wide
+genes are non-essential and the gap closes. The baseline predicted this for block D (4.235 → 1.665)
+and vNext reproduces it for β_geom under a different estimator and a different phenotype.
+
+**A549 is again the only arm carrying OR-control calls** (2 in β_pheno), matching the baseline's
+observation. Power is far lower than Funk (36 genes vs 278), consistent with ~245 cells per guide
+against ~1,500.
+
+Band decay is 29 / 11 / 12 — monotone from contact to near, with the far band marginally above near.
+On Funk the decay is clean (235 / 178 / 43). The specification test is therefore satisfied on Funk
+and only partially on PERISCOPE A549.
+
+## 12. Computational cost
+
+All CPU, 32 cores, 125 GB RAM, no GPU anywhere. Funk = 30.66 M cells, 46 wells, 8 plates,
+11,465,169 clone patches, 201 M candidate edges.
+
+| stage | wall time | peak memory | output |
+|---|---|---|---|
+| `vn_pheno` limits + basis + apply | 7 s + 18 s + 72 s | ~10 GB | 11 GB |
+| `vn_resid` (per arm) | 7 s | ~4 GB | 5.2 GB |
+| `vn_q` (20 null draws) | 15 s | ~3 GB | 40 KB |
+| `vn_exposure` (per clone mode) | 5 s | ~4 GB | 1.6 GB |
+| `vn_joint accumulate` | 163 s | ~10 GB | 1.8 GB + 6.1 GB |
+| `vn_joint solve` (15,150 × 15,150) | **3.2 s** | 2 GB | — |
+| `vn_perm` marginal, 100 draws | 219 s | ~8 GB | 27 MB |
+| `vn_perm` joint, 100 draws | 260 s | ~10 GB | 27 MB |
+| `vn_validate` 20 full refits, 8 wells | 899 s | ~6 GB | 2 KB |
+| `vn_eval` 7 arms × 9 priors × 5 folds | 127 s | ~4 GB | 60 KB |
+| `vn_sim --bench` | 19 s | ~2 GB | 12 KB |
+| PERISCOPE A549 end-to-end | 698 s | ~12 GB | 45 MB |
+
+The single most useful engineering fact: **a permutation draw is 0.5 s**, because everything is
+accumulated as per-patch sufficient statistics and a draw is a re-aggregation rather than a second
+pass over 10⁸ edges. That is the baseline's design, extended to the block-centred score. The joint
+solve is also cheap — a 15,150 × 15,150 Cholesky is 2.6 s and the 44-channel back-substitution
+0.59 s — so the Gram accumulation, not the linear algebra, is the bottleneck.
+
+Total vNext artefacts on disk: ~75 GB, all under `/mnt/SPATIAL/vnext` and `/mnt/PERISCOPE/vnext`.
+Nothing existing was modified.
+
+## 13. Limitations
+
+1. **The estimand conditions on local density.** See §10.1. τ is a donor-composition effect at
+   fixed band-wise weighted degree, not a total spatial effect. Degree is post-treatment.
+2. **β_geom still does not calibrate on Funk** (λ_OR 2.590 block, 2.113 stratified). It does
+   calibrate on PERISCOPE A549 (1.219), which supports the fitness-confound explanation but does
+   not fix Funk.
+3. **Joint inference is approximate and validated only for phenotype channels.** Geometry channels
+   under the approximation are not interpretable (§9).
+4. **The joint model does not scale to a genome-wide library.** O(P²) memory; ~30 GB of Gram at
+   20,400 genes. An iterative or block-sparse solver is required, and was not built.
+5. **The spatial signal is very small.** Donor gene composition explains 0.0049% of held-out
+   residual variance, against 2.49% for local density alone.
+6. **Cross-fitting buys little on Funk** (§10.2.2) because there are ~1,500 cells per guide. Its
+   value should be larger where guides are thin; that prediction is untested.
+7. **The shipped clonality headline could not be reproduced** (§3), and the discrepancy is
+   unresolved.
+8. **The Huber loss is implemented but the reported runs use squared loss.** The IRLS path exists
+   and is affordable (3–5 reweights), but robust-loss results are not in this document.
+9. **No arrayed co-culture arm**, so the mediation question remains bounded rather than answered —
+   unchanged from the baseline.
+10. **PERISCOPE HeLa CORUM evaluation depends on `cp_profile_HeLa.npz`; there is no A549 CP
+    profile on disk**, so the A549 arm has calibration but no retrieval evaluation. That gap exists
+    in the baseline too.
+11. **The learned set-encoder challenger was not built.** It was scoped as a stretch goal
+    conditional on the linear primary completing, and the primary consumed the budget.
+
+## 14. Final summary
+
+### What improved over current OPSpatial
+
+* **The estimand is now interpretable.** `X40_total` gives a total-effect outcome that does not
+  condition the phenotype on post-treatment geometry. That conditioning turned out to carry **18.1%
+  of phenotype variance**, so the shipped β is a materially different quantity from a direct effect,
+  and `FRAMEWORK.md`'s "β has always been τ_direct" should be withdrawn as an identification claim.
+* **Autonomous removal is honest.** Cross-fitted on held-out plates, with fold metadata enforced at
+  the IO boundary so no downstream stage can silently use an in-sample residual. Verified: held-out
+  R² of the own-gene mean on the residual is −0.00116.
+* **Clonality is now estimated rather than assumed**, with two properly separated nulls, a
+  distance-resolved enrichment profile (106× → 71× → 39×), and an explicit flag for the band where
+  the question is structurally degenerate.
+* **Model selection is clean**: λ chosen by held-out-plate predictive SSE from sufficient statistics
+  alone, never touching CORUM, STRING, OR controls or test plates.
+* **The evaluation is much harder to fool**: complex-disjoint folds, training-fold-only tuning,
+  query-gene bootstrap, degree-matched negatives — and the last of these overturned the headline.
+* **The synthetic benchmark validates the baseline's own fitness-stratification fix** against known
+  ground truth (λ 1.344 → 1.102 when the confound is present, 1.141 → 1.187 when it is not).
+
+### What did not improve
+
+* **Calibration.** vNext's β_pheno λ_OR is 1.140 against the baseline's 1.033. Expected — the total
+  outcome retains fitness-linked geometry variance — but not an improvement.
+* **β_geom still does not calibrate on Funk.**
+* **Cross-fitting barely changes anything on Funk** (held-out R² −0.00116 vs −0.00087 in-sample).
+* **Dropping autonomous residualisation entirely** gives λ_OR 1.106 and 256 genes, i.e. *slightly
+  better* calibration than the cross-fitted arm. On this dataset the same-guide exclusion is doing
+  nearly all the work and the autonomous term (1.2% of variance) is close to irrelevant.
+* **The joint model does not scale** to a genome-wide library.
+
+### Does adaptive weighting help, in clonal and well-mixed regimes?
+
+**Clonal (Funk): no, and it is right not to.** q̂ ≈ 0.0011 / 0.0021 in bands 1–2, and band 0's
+between-patch population is empty by construction. Adaptive and hard exclusion give λ_OR 1.140
+versus 1.140 and 277 versus 278 genes — indistinguishable. The value delivered is that the
+conservatism is now *measured* rather than assumed.
+
+**Well mixed: yes, and only there.** In simulation at clonality 0 the culture reaches the chance
+same-guide rate (1.6%), patches become singletons (mean size 1.02, 98% singleton) and patch
+permutation degenerates to cell permutation. That branch, which the baseline could only reason
+about, is now exercised — though still only in simulation, because no post-mitotic OPS dataset
+exists.
+
+### Does joint modelling change effects materially?
+
+**In simulation, decisively yes**: RMSE 0.132 against the marginal estimator's 0.256, correlation
+with truth 0.977 against 0.909, under genuine multi-donor co-exposure.
+
+**On real Funk data, it is more conservative and not clearly better**: 258 genes against 278,
+β_pheno λ_OR 1.176 against 1.140, and its geometry channels are uninterpretable under the
+approximation that makes it affordable (§9). Given that local density explains ~500× more held-out
+variance than gene composition, the real data has far less co-exposure signal to deconfound than
+the simulation was configured to have. **The joint model is the better estimator in principle and
+the marginal estimator is what I would report on this dataset.**
+
+### Does A+S improve functional prediction?
+
+**By mAP, yes — 7 of 9 priors, Holm-corrected. By degree-matched pair AUC, no** (0.7033 vs A's
+0.7074). The gain is real in the retrieval metric and does not survive the harder control, so it
+should not be described as improved functional prediction without that qualification.
+
+### Does A+S⊥ improve functional prediction?
+
+**No — 1 of 9 priors.** S⊥ alone sits at 0.529 degree-matched AUC, barely above chance.
+
+> Reading both against the pre-declared rubric: **the spatial signature improves the measurement of
+> autonomous biological axes; it does not carry functional information orthogonal to them.** This is
+> the same conclusion `ENCODER.md` §3.3 reached, now established under complex-disjoint folds,
+> training-fold-only tuning and degree-matched negatives.
+
+### Which causal grade is supported?
+
+**Design-calibrated spatial response**, for every real-data result here.
+
+Randomization of the neighbour's genotype is genuine — transduction and seeding assign it — which
+is stronger than most network-interference settings. But the coordinates are measured at endpoint,
+the graph is itself affected by the perturbations, and the primary specification conditions on
+post-treatment local density (§10.1). "Causal spillover" would require a pre-treatment or
+demonstrably treatment-invariant graph, which endpoint OPS does not provide. The phenotype-versus-
+geometry split remains a **decomposition or bound**, not identified mediation.
+
