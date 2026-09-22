@@ -37,9 +37,34 @@ from vn_fitness import patch_cells
 NG = len(C.genes()); NB = C.NB; NCH = C.NCH; NPC = C.NPC
 
 
+SIZE_FEATS = ['cell_area', 'cell_convex_area', 'nucleus_area', 'nucleus_convex_area']
+
+
+def size_covariates(well, cellidx, n):
+    """Recipient cell-size features.  LABEL-INVARIANT (a property of the recipient alone), so
+    partialling them out leaves the permutation test exact.
+
+    Why this is needed: the geometry channels are NOT size-invariant.  1st-neighbour distance is
+    centroid-to-centroid, so bigger cells sit further apart without moving, and percent touching
+    falls as cells enlarge.  Measured here: 1st-nn distance correlates +0.47 with cell_area,
+    percent touching -0.25, capped degree -0.28.  A perturbation that merely enlarges its
+    neighbours therefore registers in beta_geom with NO change in spatial arrangement -- and,
+    because X40_total retains cell_area, in beta_pheno too.  Without this correction the
+    phenotype/geometry split is not a mechanism split, which undercuts the mediation framing in
+    both this work and the shipped FRAMEWORK.md.
+    """
+    import pyarrow.parquet as pq
+    t = pq.ParquetFile(f'{C.BYTILE}/{well}.parquet').read(columns=SIZE_FEATS)
+    M = np.column_stack([t.column(f).to_numpy().astype(np.float64) for f in SIZE_FEATS])
+    M = M[cellidx][:n]
+    lo = np.nanquantile(M, 1e-3, axis=0); hi = np.nanquantile(M, 1 - 1e-3, axis=0)
+    return np.clip(np.nan_to_num(M), lo, hi)
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'hard_clone'
     nperm = int(sys.argv[2]) if len(sys.argv) > 2 else 100
+    sizeinv = '--size-invariant' in sys.argv
     t0 = time.time()
     I = C.idx(); UG = I['UG'].astype(np.int64); BLOCK = I['BLOCK'].astype(np.int64)
     NU = len(UG)
@@ -60,8 +85,12 @@ def main():
             return M - (np.stack([np.bincount(tl, weights=M[:, c], minlength=len(ut))
                                   for c in range(M.shape[1])], 1) / cnt[:, None])[tl]
         Rc = ctr(R); Dc = ctr(deg)
+        if sizeinv:
+            Sz = ctr(size_covariates(w, np.load(f'{C.B14}/{w}.npz')['cellidx'].astype(np.int64),
+                                     ncell))
+            Dc = np.column_stack([Dc, Sz])
         G = Dc.T @ Dc
-        G[np.diag_indices_from(G)] += 1e-9 * max(np.trace(G) / NB, 1e-12)
+        G[np.diag_indices_from(G)] += 1e-9 * max(np.trace(G) / G.shape[0], 1e-12)
         Rc = Rc - Dc @ np.linalg.solve(G, Dc.T @ Rc)        # exact: degree is label-invariant
 
         ego, alt, band, b = Q.edges(w)
@@ -75,7 +104,8 @@ def main():
         C.log(f'   {w} [{time.time()-t0:.0f}s]')
 
     U2 = np.ascontiguousarray(U.reshape(NU, NB * NCH).astype(np.float64)); del U
-    np.save(f'{C.VN_JOINT}/U_corrected_{mode}.npy', U2.reshape(NU, NB, NCH).astype(np.float32))
+    np.save(f'{C.VN_JOINT}/U_corrected{"_sizeinv" if sizeinv else ""}_{mode}.npy',
+            U2.reshape(NU, NB, NCH).astype(np.float32))
     W = np.load(f'{C.VN_JOINT}/pcnt_{mode}.npy')
     pc = patch_cells()
     strat = BLOCK * 6 + np.digitize(pc, [2, 3, 5, 9, 17])   # clone-size stratified
@@ -99,12 +129,14 @@ def main():
         if (i + 1) % 25 == 0:
             C.log(f'   perm {i+1}/{nperm} [{time.time()-t0:.0f}s]')
     mu = acc / nperm; sd = np.sqrt(np.maximum(acc2 / nperm - mu * mu, 1e-300))
-    out = f'{C.VN_PERM}/{mode}_marginal_corrected.npz'
+    out = (f'{C.VN_PERM}/{mode}_marginal_corrected_sizeinv.npz' if sizeinv
+           else f'{C.VN_PERM}/{mode}_marginal_corrected.npz')
     np.savez(out, E=obs, Z=(obs - mu) / sd, mu=mu, sd=sd, n_band=nb_, nperm=np.int64(nperm),
              estimator=np.str_('marginal'), null=np.str_('clonesize+degree'),
              mode=np.str_(mode), approximate=np.bool_(False),
              corrections=np.array(['clone-size-stratified permutation',
-                                   'degree partialled out of the outcome']))
+                                   'degree partialled out of the outcome']
+                                  + (['recipient cell size partialled out'] if sizeinv else [])))
     C.log(f'[corrected] wrote {out} [{time.time()-t0:.0f}s]')
 
 
