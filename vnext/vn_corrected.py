@@ -65,6 +65,14 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'hard_clone'
     nperm = int(sys.argv[2]) if len(sys.argv) > 2 else 100
     sizeinv = '--size-invariant' in sys.argv
+    # --cond : run the SAME two exact corrections on the geometry-CONDITIONED outcome
+    # (X40_cond_proj, the shipped pipeline's outcome representation projected through the vNext
+    # loadings).  This is the "best of both" arm: the baseline's calibration-favourable outcome
+    # with vNext's degree partialling and clone-size-stratified null.  The estimand is conditioned
+    # on a post-treatment mediator, so it is a SENSITIVITY arm, never the primary.
+    cond = '--cond' in sys.argv
+    resid_root = (f'{C.VN}/resid_xfit_cond' if cond else C.VN_RESID)
+    tag = ('_sizeinv' if sizeinv else '') + ('_cond' if cond else '')
     t0 = time.time()
     I = C.idx(); UG = I['UG'].astype(np.int64); BLOCK = I['BLOCK'].astype(np.int64)
     NU = len(UG)
@@ -75,7 +83,7 @@ def main():
         z = np.load(f'{C.VN_EXP}_{mode}/{w}.npz')
         ncell = int(z['ncell']); gtile = z['tile'].astype(np.int64)
         deg = z['deg'].astype(np.float64)
-        rz = C.load_resid(w, require_crossfit=False, root=C.VN_RESID)
+        rz = C.load_resid(w, require_crossfit=False, root=resid_root)
         R = rz['R'].astype(np.float64)[:ncell]
 
         # ---- block-centre outcome AND degree, then partial degree out of the outcome ---------
@@ -104,7 +112,7 @@ def main():
         C.log(f'   {w} [{time.time()-t0:.0f}s]')
 
     U2 = np.ascontiguousarray(U.reshape(NU, NB * NCH).astype(np.float64)); del U
-    np.save(f'{C.VN_JOINT}/U_corrected{"_sizeinv" if sizeinv else ""}_{mode}.npy',
+    np.save(f'{C.VN_JOINT}/U_corrected{tag}_{mode}.npy',
             U2.reshape(NU, NB, NCH).astype(np.float32))
     W = np.load(f'{C.VN_JOINT}/pcnt_{mode}.npy')
     pc = patch_cells()
@@ -129,14 +137,14 @@ def main():
         if (i + 1) % 25 == 0:
             C.log(f'   perm {i+1}/{nperm} [{time.time()-t0:.0f}s]')
     mu = acc / nperm; sd = np.sqrt(np.maximum(acc2 / nperm - mu * mu, 1e-300))
-    out = (f'{C.VN_PERM}/{mode}_marginal_corrected_sizeinv.npz' if sizeinv
-           else f'{C.VN_PERM}/{mode}_marginal_corrected.npz')
+    out = f'{C.VN_PERM}/{mode}_marginal_corrected{tag}.npz'
     np.savez(out, E=obs, Z=(obs - mu) / sd, mu=mu, sd=sd, n_band=nb_, nperm=np.int64(nperm),
              estimator=np.str_('marginal'), null=np.str_('clonesize+degree'),
              mode=np.str_(mode), approximate=np.bool_(False),
              corrections=np.array(['clone-size-stratified permutation',
                                    'degree partialled out of the outcome']
-                                  + (['recipient cell size partialled out'] if sizeinv else [])))
+                                  + (['recipient cell size partialled out'] if sizeinv else [])
+                                  + (['geometry-conditioned outcome (X40_cond_proj)'] if cond else [])))
     C.log(f'[corrected] wrote {out} [{time.time()-t0:.0f}s]')
 
 

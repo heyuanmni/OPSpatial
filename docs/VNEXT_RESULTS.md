@@ -21,8 +21,9 @@ is itself affected by the perturbations. The stronger grade is not claimed.
 | Does A+S⊥ improve it? | **No, anywhere.** 1/9 Funk, 0/9 HeLa, 0/9 A549. The spatial block measures the autonomous axes better; it does not add orthogonal ones. |
 | Is the shipped phenotype a direct effect? | **No.** It is conditioned on post-treatment geometry, which carries 18.1% of phenotype variance. |
 | Does calibration transfer across screens? | **Yes, tightly** — β_pheno λ_OR 1.140 / 1.151 / 1.150 across Funk, PERISCOPE HeLa and A549, zero parameter changes. |
-| Do per-gene spatial effects replicate across screens? | **No.** Spearman +0.008 HeLa↔A549, against **+0.337** for the autonomous readout on the same cells. |
-| Is the effect dose-proportional? | **No.** Gene-specific excess is flat across doses 1–4 — the additive exposure mapping is misspecified. |
+| Do per-gene spatial effects replicate across screens? | **As directional structure, yes; as a hit list, no.** In each screen's own PCs it looked null (Spearman +0.008 HeLa↔A549, §11c.1), but that was an incommensurable-basis artefact (§16). In the 44-feature shared DAPI+actin basis, degree-partialled, the per-gene direction replicates Funk↔PERISCOPE-HeLa at **z = +7.0** and only weakly in A549 (z = +2.2) — cell-line specific (§11f). The per-gene hit list does **not** transfer one-to-one (native-channel MWU p = 0.08). |
+| Is the effect dose-proportional? | **No, but it is monotonic.** Gene-specific excess rises sub-proportionally (0.098 → 0.135 from dose 1 to 2; §11c.2), so the additive exposure mapping is misspecified in scale. With local density controlled, the competition response rises monotonically with loser dose with no saturation droop and no synergy or gene-diversity interaction (§17.10). |
+| **What is the reproducible biology?** | **Spatial cell competition.** Ribosome/proteostasis "loser" perturbations shift neighbours' DNA content (translation GSEA FDR ≈ 0; §11f); no intercellular-communication role is enriched (OmniPath, all q > 0.5). The signal is ~2-dimensional (PC1 competition polarity, PC2 neighbour size), short-range (halves within ~one cell diameter), sender-specific but receiver-general, and complex-coherent (strong subunits ≥ 0.88 in every testable complex) (§17). |
 | **Is the estimator itself biased toward fitness?** | **Yes, and it is now fixed.** On a pure-noise outcome the block null alone gives corr(\|z\|, clone size) = −0.168; a density-driven outcome manufactures **247 spurious gene calls**, and **33% of the real hit list** sits in that artefact set. Two exact fixes cut the artefact 247 → **7**. |
 | **What effect size could we have detected?** | **0.10 residual SD at 97% power**, 0.05 at 31%. The null result is a *bound*, not an absence of evidence. |
 | Is the signal non-cell-autonomous *signalling*? | **No evidence for it.** Zero secreted/ECM/growth-factor genes among the calls, before or after correction. Proteasome enrichment **survives** correction (OR 7.11), so proteasome loss does appear to have a genuine spatial phenotype — contact/crowding-mediated, not diffusible. |
@@ -1035,7 +1036,8 @@ not lean on that — the gene-level test is genuinely weak.)
 existing image-based pooled screens that (a) is not the clone-density artefact, (b) is not driven by
 essentiality, (c) reproduces across two independent genome-scale screens as directional structure in
 the shared DAPI+actin space (z ≈ 7), (d) is cell-line specific, and (e) is carried preferentially by
-the actin channel and by cell-junction genes. It does **not** yet license single-gene claims for
+the actin channel (the UniProt cell-junction signal does not survive the OmniPath check above and is
+not claimed). It does **not** yet license single-gene claims for
 orthogonal (e.g. wet-lab) follow-up: the individual calls are not stable enough across screens. The
 absence of secreted/receptor enrichment is a *measurement* limit — the shared readout spans only DNA
 content, F-actin and morphology, so paracrine phenotypes are unobservable here regardless of whether
@@ -1306,3 +1308,328 @@ replicates its effect *direction* at z = +5.9, PERISCOPE A549 does not (z = +0.1
 pattern genuine biology should produce — whether a gene perturbs its neighbourhood is conserved,
 what the perturbation looks like is cell-line dependent — and it is not what a shared technical
 artefact would produce, since both PERISCOPE arms were processed identically.
+
+## 17. Structure of the non-cell-autonomous phenotype (new hit-set analyses)
+
+Beyond "which genes are hits," we asked what the *shape* of the neighbour effect is, using the
+null-calibrated per-gene spatial signature `funk_shared_z.npz` (5,049 genes × 44 shared
+DAPI/phalloidin/shape features; same-guide-masked, degree-partialled, clone-size-stratified null)
+against the autonomous CP profile (`step16/cp_profiles.npz['median_Z']`). Code:
+`vn_hitset_structure` (analysis script; artefact `/mnt/SPATIAL/vnext/hitset_structure.npz`).
+
+**17.1 Sender strength is only partially explained by autonomous strength.** Spearman between a
+gene's spatial sender magnitude (RMS z over 44 features) and its autonomous magnitude is **ρ = +0.345**
+(p = 3.4e-141). The rankings are correlated but not redundant — roughly two-thirds of the sender-rank
+variance is not the autonomous rank. A cross-fit ridge from autonomous morphology (473 features) to
+the spatial signature explains **only 32.7%** of the spatial-signature variance: most of the neighbour
+effect is not a linear readout of the sender's own shape.
+
+**17.2 The neighbour effect is actin-dominated.** Among the top-400 senders, phalloidin (actin)
+features carry **51.5%** of the signature energy (14/44 features), versus 28.5% DNA and 20.0% shape —
+a per-feature energy **2.24×** the DNA/shape average. The dominant non-cell-autonomous consequence of
+perturbation is remodelling of neighbours' cytoskeleton, not their DNA or morphology.
+
+**17.3 It is driven by proteostasis + actin-nucleation machinery** (CORUM complex enrichment among
+top-300 senders, hypergeometric):
+
+| Complex | hits/total | expected | p |
+|---|---|---|---|
+| 40S ribosomal subunit | 21/31 | 1.8 | 2.3e-19 |
+| PA700 (19S proteasome) | 16/19 | 1.1 | 1.4e-17 |
+| 20S proteasome | 11/14 | 0.8 | 8.5e-12 |
+| **Arp2/3 complex** | 4/5 | 0.3 | 5.8e-05 |
+| CUL4B-DDB1 / COP9 signalosome | 3/4, 3/7 | 0.2, 0.4 | 8e-4, 6e-3 |
+
+Arp2/3 (the actin nucleator) is the mechanistic bridge: the machinery whose loss most changes
+neighbour actin includes the actin-nucleation complex itself, alongside the ribosome and proteasome
+(proteostasis/fitness). This is complex-coherent — the Arp2/3 core (ACTR2, ACTR3, ARPC2, ARPC4)
+shares a neighbour signature at cosine ~0.97 (§17.11).
+
+**17.4 The effect is bidirectional.** Proteostasis/E3 perturbations raise neighbour-actin mean and
+variability (z ≈ +9); actin regulators raise it most (z ≈ +12); Rho/growth-factor signalling
+*lowers* it (z ≈ −3). Two opposite-sign modules, consistent with mechanical winner/loser remodelling.
+
+**17.5 Honest bound on non-autonomy.** Orthogonalising the neighbour-actin effect against the
+sender's *own* morphology (cross-fit) leaves **12–17%** of the largest effects (proteasome
+z 7.3→2.5; Arp2/3 7.8→3.2), still ~2× genome background but far below the raw value. Two readings,
+both stated: (i) the raw z≈7 is *already* a valid non-autonomous statistic — it is null-calibrated,
+same-guide-masked and clone-controlled, so neighbours are non-clonal different-guide cells; (ii)
+orthogonalising against autonomous actin is a stricter lens that is arguably too strict, because a
+cell that mechanically remodels its neighbours' actin is expected to co-change its own, so the shared
+component need not be leakage. The orthogonal residual is therefore a conservative **lower bound**,
+not the effect. **Grade: design-calibrated spatial response** — a real, actin-dominated,
+proteostasis-driven competition signature, modest but above background under the strictest control
+and large and complex-coherent under the clone-calibrated estimator built for this question.
+
+### 17.6 Is the actin structure a segmentation-leakage artefact? (boundary-vs-interior test)
+
+Because phalloidin marks cortical F-actin at the cell boundary, the actin channel is the one most
+exposed to segmentation bleed between touching cells — and the actin>DNA>shape energy ranking (§17.2)
+is also the leakage-susceptibility ranking. Neither the permutation null (leakage tracks real gene
+identity) nor the autonomous-orthogonalisation (§17.5; boundary bleed ≈ spill×sender-own-actin, which
+also looks autonomous-correlated) rules leakage out. Direct test: split phalloidin into whole-cell
+(boundary-inclusive) vs nuclear-footprint (cell interior, spatially protected — adjacent nuclei never
+touch). Pure boundary bleed predicts the interior effect ≈ 0.
+
+| gene set | cell (boundary) RMS z | nucleus (interior) RMS z | interior/boundary |
+|---|---|---|---|
+| all genes | 1.72 | 1.47 | 0.85 |
+| top-300 senders | 4.84 | 3.81 | 0.79 |
+| proteasome | 9.87 | 7.86 | 0.80 |
+| Arp2/3+actin | 9.52 | 6.86 | 0.72 |
+
+The interior carries 75–85% of the effect and cell-vs-nucleus phalloidin couple at ρ=+0.93 across
+genes — inconsistent with *pure boundary* segmentation bleed. Caveats, stated: (i) whole-cell
+under-segmentation (merged masks) would also contaminate the interior, though it should corrupt DAPI
+too and the DNA channel instead shows a distinct proliferation profile; (ii) the definitive control —
+mask erosion / boundary-ring exclusion on raw images — cannot be run from the pre-computed `bytile`
+features and is flagged as the remaining verification. Reassuringly, the cleanest biological result
+(ribosome→neighbour DNA-content/proliferation, §11c/§17.3) lives in the DAPI channel, which is the
+least leakage-prone; the actin-specific structure carries the residual risk. **Status: leakage-
+controlled (boundary form excluded), not erosion-verified.**
+
+### 17.7 Distance-decay: the signal is short-range, not paracrine
+
+**Correction (2026-09-23).** The first version of this section read the band-resolved sufficient
+statistics of `joint/suff_hard_clone.npz`, whose 44 columns are the X40_total outcome (40 PCs + 4
+geometry channels), and labelled them with the 44 *shared-basis* feature names (shape/DAPI/phalloidin).
+The per-channel numbers it reported (shape 0.24, actin 0.54, DNA 0.79 at the near band) were therefore
+PC indices under channel names and are withdrawn. The analysis was redone in the shared basis
+(`vn_fig5_data.py` → `fig5_shared_bands.npz`): the 44 shared features, tile-demeaned and standardised,
+band-wise recipient degree partialled out (exact), cross-guide edges only, and a clone-size-stratified
+whole-patch permutation null (100 draws) for every gene × band × feature. Band 0 reproduces
+`funk_shared_z.npz` at r = 0.991. Effect size per band is the noise-debiased RMS effect,
+√mean[(obs − μ_null)² − σ²_null], normalised to the contact band (**Fig. 5c**).
+
+| | contact 0–16 µm | near 16–24 µm | far 24–32 µm |
+|---|---|---|---|
+| strong senders (mag ≥ 2.5, n = 174): actin | 1.00 | 0.55 | 0.27 |
+| … DNA | 1.00 | 0.64 | 0.27 |
+| … shape | 1.00 | 0.85 | 0.38 |
+| all genes, all 44 features | 1.00 | 0.67 | 0.34 |
+| 40S ribosome / proteasome / Arp2/3 (all features) | 1.00 | 0.55 / 0.60 / 0.74 | 0.26 / 0.29 / 0.35 |
+| strong senders with any \|z\| > 5 | 88 % | 65 % | 17 % |
+
+The effect is **short-range and graded**: it halves within about one cell diameter and is roughly a
+third of the contact value at 24–32 µm, where few strong senders remain detectable. The competition
+modules (ribosome, proteasome) decay slightly *faster* than the genome average, so no module shows the
+extended range a diffusible factor would produce. Shape effects reach furthest (0.85 at the near band),
+consistent with a mechanical/packing component that propagates across the first ring of cells. Note the
+bands are centroid distances, so the "near" band still contains many physically touching cells; the
+data therefore support a **contact/short-range (juxtacrine or mechanical) mechanism, not a paracrine
+one**, but do not by themselves prove strict contact dependence.
+
+### 17.8 The phenotype is ~2-dimensional: a competition axis and a size axis
+
+PCA of the top-300 sender neighbour-signatures (`hit_polarity.npz`) shows the non-cell-autonomous
+phenotype is nearly low-rank: PC1 56% + PC2 31% = 87% of variance, participation-ratio dimensionality
+**2.4 of 44**.
+
+- **PC1 (56%) = competition polarity.** Actin-dominated (68% actin / 22% DNA / 10% shape), loaded on
+  neighbour phalloidin level and texture. Its poles are proteostasis + actin/adhesion machinery
+  (DNM2, ITGAV, CUL3, RBX1, PSMC6, TLN1, CFL1, FBXW7) versus Rho/growth-transcription signalling
+  (RHOA, MED23, KLF5, ELOB). Built blind
+  by PCA, PC1 aligns at **|cos| = 0.957** with an independently-defined fitness-loser response axis
+  (projection onto the mean neighbour response of ribosome/proteasome perturbations). The dominant
+  reproducible thing a perturbation does to its neighbours is induce the competition response. The
+  near-circular enrichment of loser genes on this axis (p=1e-42) is expected; the non-circular claims
+  are the PCA variance (56%), the cos-0.96 alignment, and the two controls below.
+- **Controls on PC1 (corrected 2026-09-23).** An earlier draft stated that nontargeting sat at the
+  neutral pole; it does not. In uncentred coordinates (origin = no neighbour effect) the 28
+  olfactory-receptor **cutting controls** sit at neutral (median polarity −1.4, all-gene median −0.5),
+  while **nontargeting is the single most extreme winner-pole gene** of 5,050 (polarity −24.9, rank
+  5,049; cos −0.89 with the loser axis; magnitude 4.2). This is the expected sign: nontargeting guides
+  do not cut, so in a knockout screen they are the only cells spared the double-strand-break fitness
+  cost — the fittest cells in the dish — and their neighbours respond opposite to neighbours of loser
+  knockouts. It is a stronger, non-circular validation of PC1 as a fitness/competition axis, and it is
+  also why OR controls, not nontargeting, are the correct neutral reference here.
+- **PC2 (31%) = neighbour size/growth.** Balanced across channels (36/33/31%), loaded on cell area,
+  perimeter, major axis and integrated intensity, with translation / ribosome-biogenesis machinery
+  (BUD23, PWP2, FAU, EIF3B/G/I, RPS9, RPL14) at one pole — a mass/growth effect distinct from the
+  winner/loser remodelling of PC1.
+
+Caveat: PC1's actin dominance still carries the §17.6 leakage caveat, but its fitness-axis alignment,
+the OR-neutral / nontargeting-winner controls, and PC2's leakage-resistant DNA/shape content are independent of
+it. **Structure: the reproducible non-cell-autonomous phenotype collapses to two biological axes —
+mechanical competition polarity and neighbour size/growth.**
+
+### 17.9 Receiver axis: susceptibility is nearly uniform (sender-specific, receiver-general)
+
+**Correction (2026-09-23).** The first version projected the X40_total residual in `dl/*.npz` (40 PCs +
+4 geometry) onto `loser_axis`, which lives in the 44-feature shared basis — a projection across two
+unrelated bases. It was redone in the shared basis (`fig5_shared_bands.npz`, 29.37 M cross-guide
+recipient cells): response = recipient's degree-partialled shared-basis phenotype · loser axis;
+loser-surroundedness = band-weighted (1, ½, ¼) mean polarity of its cross-guide neighbours; per
+recipient gene, the within-gene slope of response on surroundedness, both degree-residualised
+(**Fig. 5d**).
+
+- The cell-level competition effect is confirmed: pooled slope **+0.0135** (z ≈ 100). (Partly
+  circular by construction — donor polarity is estimated from the same neighbour data — so the
+  receiver *heterogeneity* test below is the informative one.)
+- Between-gene heterogeneity is modest: I² = **30 %**; slope z-scores against the average gene have
+  s.d. 1.19 (1.0 under pure noise).
+- Testing each recipient gene against the **average** gene, **14 / 5,050** are BH-significant (all
+  |z| ≈ 4; PROCA1, TTLL11, ATXN1, PLAGL2, AAK1, SFPQ, SLC29A1, DDX3X, NDUFV2, YAF2, IK, YAP1, MYLK3,
+  MRPS22). |z| is unrelated to cell count (r = −0.004), nontargeting is ordinary (z = 1.3), and the
+  set shares no pathway. YAP1 — the mechanotransduction effector — being more responsive is
+  biologically suggestive but is a single borderline gene.
+
+**There is no receiver-susceptibility program: 99.7 % of genotypes respond to loser neighbours to the
+same degree.** Combined with §17.7–17.8 this gives the structural headline — **non-cell-autonomous
+competition here is sender-specified but receiver-general**. Which pathway is perturbed strongly
+determines whether a cell disturbs its neighbours; how much a cell responds to a loser neighbour
+barely depends on its own genotype.
+
+### 17.10 Dose: the competition response is monotonic in loser exposure
+
+**Correction (2026-09-23).** The first version used the same cross-basis projection as §17.9. Its
+"inverted-U" (a droop at the extreme-loser deciles, attributed to a degree confound) does not appear
+in the correct basis and is withdrawn along with the numbers. Redone in the shared basis
+(`fig5_shared_bands.npz`; response centred within recipient gene; deciles of loser-surroundedness;
+**Fig. 5d**):
+
+| surroundedness decile | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all recipients | −0.137 | −0.095 | −0.049 | −0.018 | +0.010 | +0.030 | +0.049 | +0.051 | +0.063 | +0.097 |
+| degree ≥ 6 | +0.017 | +0.061 | +0.122 | +0.163 | +0.211 | +0.231 | +0.259 | +0.275 | +0.312 | +0.391 |
+
+The response rises **monotonically across all ten deciles in both strata**, from the winner-surrounded
+end (negative) to the loser-surrounded end, with no saturation plateau and no droop. The curve is not
+linear in surroundedness (steepest in the lower-middle deciles), and the per-gene excess of §11c.2 rises
+sub-proportionally with dose, so the defensible statement is **monotonic without synergy or
+saturation**, not proportional additivity. With §17.9 and §12/§14 (no DL model beats the linear
+estimator), the reproducible non-cell-autonomous signal is a low-dimensional, short-range, monotonic,
+sender-specified, receiver-general competition response — which is why the linear estimator suffices.
+
+### 17.11 Within-complex and within-paralog heterogeneity — a validation and a specificity test
+
+We asked whether members of the same protein complex or paralog family share a neighbour signature.
+Concordance validates that the signal is complex-level biology (not per-gene noise); heterogeneity
+flags moonlighting members or artefacts. Metric: mean pairwise cosine of the 44-dim neighbour
+signature among members, against a **magnitude-matched** null (so coherence is not just "strong genes
+have stable cosines"). Non-circular — uses the raw signature, not the polarity axis.
+
+**Validation — proteostasis complexes are highly coherent.**
+
+| complex / family | n | coherence | z (matched null) |
+|---|---|---|---|
+| 40S ribosome | 31 | +0.82 | +23.5 |
+| 20S proteasome | 14 | +0.83 | +11.7 |
+| PA700 (19S) | 19 | +0.76 | +15.5 |
+| RPL family | 51 | +0.45 | +26.8 |
+| RPS family | 36 | +0.54 | +23.2 |
+| PSMC / PSMA / PSMB | 6/7/7 | +0.95/+0.89/+0.81 | +6.2/+6.3/+6.4 |
+| RNA Pol II core / TRiC | 12/8 | +0.77/+0.64 | +10.4/+5.7 |
+
+Subunits of a physical complex, hit by independent guides, produce near-identical neighbour
+signatures — impossible under per-gene noise. Cross-family: small and large ribosome act identically
+(cos 0.97), 20S and 19S proteasome identically (0.97), but ribosome vs proteasome only partially
+(0.34) — two distinguishable proteostasis sub-programs within the competition axis.
+
+**Specificity — correction (2026-09-23).** An earlier draft claimed the signature "separates catalytic
+cores from their name-alike regulators" (S6 kinases RPS6KA1/A4/KB1 from the 40S ribosome; PSMF1, PSME2/3
+and PSMG2 from the proteasome). A magnitude-matched check does not support that as a positive result.
+Every one of those regulators is sub-floor (mag 0.5–1.6), and random genes in that magnitude range
+already scatter widely around a complex centroid: 34 % have cos < −0.4 to the 40S core and 20–23 % have
+cos < −0.55 (median −0.1, s.d. 0.49). The S6 kinases (−0.42 to −0.57), PSME2/3 and PSMG2 fall inside that
+range; only PSMF1 (PI31, cos −0.86, ≈1.4 % tail) is unusual, and one gene out of several tested is not
+evidence (**Fig. 5f**). The supportable statement is narrower: **the core signature is not inherited
+by name** — regulators and tissue-specific L-paralogs carry no core-like signal — whereas core subunits
+agree at leave-one-out cos ≈ 0.96.
+
+**Arp2/3 is coherent — but only when the complex is defined correctly.** A prefix-based "ARPC" family
+returned incoherence (−0.06), which an earlier draft mis-read as demoting Arp2/3. That was a gene-set
+artefact: the "ARPC" prefix omits **ACTR2/ACTR3** (Arp2/Arp3, the catalytic core), and the redundant
+paralog subunits (ARPC1A/1B, ARPC5/5L) are absent from the screen. Measured on the actual Arp2/3 core
+(ACTR2, ACTR3, ARPC2, ARPC3, ARPC4), coherence is **+0.767** — comparable to the proteasome core
+(+0.895); ACTR2/ACTR3/ARPC2/ARPC4 agree at cos 0.97–0.99, and the sole outlier ARPC3 is simply the
+lowest-signal subunit (mag 1.32), a power effect not biology. So Arp2/3 **is** a coherent,
+complex-validated sender, and §17.3's proteostasis+Arp2/3 convergence stands.
+
+**Scope note on "incoherent" families.** Coherence is a valid validation only for *obligate,
+non-redundant* complexes, where every subunit knockout gives the same loss of function (ribosome,
+proteasome, Arp2/3 core, RNA Pol II, TRiC — all coherent here). Diverse paralog superfamilies that are
+*not* a single functional unit — integrins (distinct αβ heterodimers), tubulin isotypes, histone
+variants, mitochondrial ribosome — are expectedly incoherent, and that carries no claim that the
+signal excludes the cytoskeleton. Analysis reproducible from `funk_shared_z.npz` + CORUM.
+
+**Is any complex genuinely incoherent, or only weakly-signalled?** Ranking CORUM complexes with ≥4
+signal-carrying subunits (mag ≥ 1.5), the lowest-coherence entries are Emerin complex (−0.185), CF
+IIAm mRNA-3′-cleavage complex (−0.057), Toposome (+0.016), multi-aminoacyl-tRNA-synthetase complex
+(+0.264) and C-complex spliceosome (+0.276). But a power check settles what this means: **none of them
+retains ≥3 strong subunits at mag ≥ 2.5** — they are all weak-signal complexes (avg mag ~1.5–2.3, vs
+3–4 for the coherent machines), where the cosine of near-noise signatures drags toward zero regardless
+of biology. So the observed incoherence is confined to the noise floor and is *expected for a purely
+statistical (power) reason*; it does **not** demonstrate functional heterogeneity, and an earlier draft
+over-read a CF IIAm "anti-correlated sub-module" split (cos −0.79) that rests on 3–4 mag≈2 genes per
+half — retracted as within-noise. Several of these complexes are also architecturally loose (emerin is
+a multi-partner hub, the spliceosome is a staged dynamic assembly, tRNA-synthetases moonlight), so
+architecture-driven incoherence is *plausible* — but it is confounded with weak signal and not
+separable here. **The clean, positive statement is the safe one: every complex with enough signal to
+test cohered (ribosome, proteasome, Arp2/3 +0.95, COP9 +0.90, TRiC); incoherence appears only where
+signal is too weak to adjudicate. No strongly-signalled complex breaks coherence — there is no
+anomalous incoherent machine.**
+
+**Do any complex/paralog members go opposite directions?** Scanning pairs where both members are
+strong (mag ≥ 2.5, so a negative cosine is not noise): exactly one biologically-coherent complex pair
+opposes — **PPP1R12A ↔ RHOA (cos −0.77)** in the MRIP–MBS–RhoA complex. PPP1R12A (MYPT1, myosin
+phosphatase, relaxes actomyosin) *raises* neighbour actin (phalloidin-mean +8.4, polarity +23.9);
+RHOA (drives contractility) *lowers* it (−5.7, polarity −15.8). The opposition is on the actin channel
+in both boundary and interior phalloidin (not a leakage artefact), and it is exactly the pairing of an
+effector with its physically-associated antagonist. No *paralog* pair genuinely opposes — the one
+apparent case (EIF2B2 ↔ EIF4G2) is a name-family collision between distinct initiation-factor families,
+with EIF2B2 near-neutral. Obligate machines never oppose (20S proteasome min within-complex cos +0.73,
+Arp2/3 +0.93). Caveat: negative cosines are not rare among strong genes (2D signal, two poles;
+random strong-pair background reaches −0.90 at the 1st percentile), so PPP1R12A/RHOA is compelling as
+*biology* (a known actomyosin antagonism surfacing as opposite non-autonomous signatures), not as a
+statistical outlier.
+
+**Scan for unexpected incoherence (an obligate machine that fails to cohere, or a strong subunit that
+diverges) returns a clean null.** Across all CORUM complexes with ≥3 strong subunits (mag ≥ 2.5), the
+coherence floor is **+0.88** (TRBP complex; the other eight strong complexes are +0.88 to +0.95); the
+single most-divergent strong subunit across all complexes still agrees at cos **+0.84** (RPL32); and
+every true strong paralog family coheres at +0.88–0.95 (PSMA/B/C/D, RPL, RPS, POLR2). The only sub-0.88
+"family", EIF at +0.65, is a name-collision lumping distinct initiation-factor families (eIF2/eIF2B/
+eIF3), i.e. expected. There is no moonlighting strong subunit, no sub-complex split, and no obligate
+machine that fails to cohere — which retroactively confirms the ARPC "incoherence" and CF IIAm
+"sub-modules" as signal-floor artefacts. Interpretive caveat: the universality of this coherence is
+amplified by the ~2-dimensional structure of the signal (§17.8) — strong effects live on PC1/PC2, so
+strong same-complex members have few axes on which to disagree; the lone strong sign-flip that escapes
+onto the opposite side of the shared axis is the PPP1R12A↔RHOA antagonism.
+
+**True paralog pairs: no both-strong divergence; dominant/minor where testable (revised
+2026-09-23).** Testing curated true paralog pairs (not prefix co-members; **Fig. 5h**): the testable
+cases show one strong member and a weak or absent duplicate — RAC1 (4.1) / RAC3 (0.8), CFL1 (7.6) / CFL2
+absent, RHOA (2.9) / RHOC absent — consistent with one isoform carrying the function in HeLa. The
+ribosomal L-paralog pairs are *not* informative: the canonical subunit is itself sub-floor in each case
+(RPL22 1.0 / RPL22L1 0.9, RPL39 1.1 / RPL39L 1.3, RPS27 1.05 / RPS27L 1.4), so an earlier "canonical strong vs
+L-variant weak" reading is withdrawn. (Reciprocal RPL22/RPL22L1 buffering is known biology and would
+predict exactly both-weak, but the data cannot distinguish that from no effect.) The negative paralog
+cosines (ACTB/ACTG1 −0.79, PSME1/PSME2 −0.72, RPS27/RPS27L −0.50, RPL22/RPL22L1 −0.44) are all
+between mag ≈ 1 vectors — sub-floor noise, not antagonism. Where both members approach the floor
+(RPL7/RPL7L1 2.3/1.7 → +0.72; EIF4E/EIF4E2 2.7/1.7 → +0.44) they are concordant. **No paralog
+antagonism survives the signal floor**, in contrast to the both-strong PPP1R12A↔RHOA complex pair.
+
+## 18. External cross-validation of the competition axis — attempted, bounded by data availability
+
+We tried to validate the fitness→neighbour-competition axis in an independent, non-OPS,
+non-perturbational modality. The result is a genuine data-availability boundary, reported honestly:
+
+| Dataset | Modality | Outcome |
+|---|---|---|
+| PERISCOPE (HeLa) | OPS | ✅ replicates direction in shared basis (§16, z=+5.9) |
+| Spatial Perturb-seq | perturbational | no essential-gene perturbations — competition machinery never hit |
+| Dissociated Perturb-seq | perturbational | autonomous-only (no neighbours) |
+| seqfish mouse embryo E8.5 | observational spatial | 351-gene panel — **zero** proliferation/ribosomal markers |
+| Slide-seqV2 mouse hippocampus | observational spatial | ran full within-cell-type competition test → **null** (neighbour-loser → own-proliferation β=+0.004, p=0.53); adult brain has ~no competition and fitness had to be proxied by library size (no ribosomal module). Uninformative, not disconfirming. |
+
+The structural blocker: no readily-accessible public dataset simultaneously has whole-transcriptome
+coverage (ribosomal/fitness genes) + cell-type annotation (to control the confound) + single-cell
+spatial resolution + a competition-active tissue. Targeted spatial panels lack the genes;
+whole-transcriptome spatial sets lack cell types or are the wrong tissue. The robust axis
+(ribosome/fitness → neighbour competition) therefore stands on **two independent OPS screens +
+calibrated internal controls + canonical cell-competition literature**; external observational
+validation is deferred to a whole-transcriptome, cell-typed, proliferative-tissue spatial atlas when
+one becomes available. The spliceosome→tubulin lead is Funk-only and uncross-validatable with current
+public data (tubulin is not a shared channel; no public spatial dataset pairs splicing perturbation
+with a spindle/tubulin readout).
