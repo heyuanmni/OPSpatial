@@ -83,6 +83,7 @@ def pca_hits(obs, draws, idx, npc, real, tag, genes):
     return dict(tag=tag, n_feats=len(idx), npc=npc, var_explained=[float(v) for v in ve],
                 cum_ve=float(ve.sum()), bonferroni_z=zb, lambda_real=lam,
                 n_called=int(called.sum()), n_control_called=int(orcall.sum()),
+                called_genes=[str(g) for g in np.asarray(genes)[called]],
                 top=[(genes[i], float(np.abs(Z[i]).max())) for i in np.argsort(-np.abs(Z).max(1))[:25]
                      if real[i]][:20]), Z, called, V, ve
 
@@ -166,6 +167,11 @@ def main():
           f'{len(gset - union)} global-only, {len(union - gset)} channel-only')
     # channel loadings of the global PCs
     print('  global PC channel composition (share of squared loading):')
+    res['global']['pc_channel'] = [
+        {'pc': f'PC{p+1}',
+         **{c: float((Vg[chan == c, p] ** 2).sum())
+            for c in ['dapi', 'tubulin', 'phalloidin', 'shape']}}
+        for p in range(NPC_GL)]
     for p in range(min(4, NPC_GL)):
         sh = {c: float((Vg[chan == c, p] ** 2).sum()) for c in ['dapi', 'tubulin', 'phalloidin', 'shape']}
         print(f'    PC{p+1} (VE {veg[p]:.2f}): ' + '  '.join(f'{k} {v:.2f}' for k, v in sh.items()))

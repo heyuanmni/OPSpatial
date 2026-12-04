@@ -1,0 +1,62 @@
+### PERISCOPE half fits done Tue Sep 29 02:34:45 UTC 2026
+[1/4] M1d_exclude_mean_r0_f0 R2 +0.021283 (255s)
+[2/4] M1d_exclude_mean_r0_f1 R2 +0.022661 (228s)
+[3/4] M1n_exclude_mean_r0_f0 R2 +0.022710 (149s)
+[4/4] M1n_exclude_mean_r0_f1 R2 +0.024145 (144s)
+### PCA spike arm, POST (corrected shared basis)
+  fold 5 [394s]
+  fold 6 [406s]
+  fold 7 [419s]
+wrote /mnt/SPATIAL/vnext/spike_pca_post.npz
+### PCA spike arm, RAW (corrected shared basis)
+  fold 5 [378s]
+  fold 6 [392s]
+  fold 7 [406s]
+wrote /mnt/SPATIAL/vnext/spike_pca_raw.npz
+### RESCORE all spike arms
+  M1d[post]: 8 folds
+  M1d[raw]: 8 folds
+2500 spike genes | magnitudes [0.25 0.5  1.   2.   4.  ] x reference 0.3482
+
+PCA[post]: 552 calls, empirical FDR (non-spike share) 0.100
+ magnitude      Q1      Q2      Q3      Q4      Q5     all
+----------------------------------------------------------
+      0.25    0.03    0.03    0.02    0.03    0.01    0.02
+      0.50    0.02    0.01    0.02    0.03    0.01    0.02
+      1.00    0.02    0.02    0.03    0.05    0.02    0.03
+      2.00    0.02    0.06    0.06    0.19    0.03    0.07
+      4.00    0.26    1.00    1.00    1.00    1.00    0.85
+   mean cos(estimated, planted): +0.621 | spearman(|est|,|planted|): +0.801
+
+PCA[raw]: 1308 calls, empirical FDR (non-spike share) 0.052
+ magnitude      Q1      Q2      Q3      Q4      Q5     all
+----------------------------------------------------------
+      0.25    0.03    0.03    0.02    0.04    0.01    0.03
+      0.50    0.05    0.13    0.12    0.11    0.06    0.09
+      1.00    0.17    0.53    0.46    0.67    0.41    0.45
+      2.00    0.69    0.93    0.98    1.00    0.96    0.91
+      4.00    1.00    1.00    1.00    1.00    1.00    1.00
+   mean cos(estimated, planted): +0.395 | spearman(|est|,|planted|): +0.865
+
+M1d[post]: 1018 calls, empirical FDR (non-spike share) 0.058
+ magnitude      Q1      Q2      Q3      Q4      Q5     all
+----------------------------------------------------------
+      0.25    0.02    0.03    0.01    0.03    0.01    0.02
+      0.50    0.04    0.01    0.02    0.04    0.00    0.02
+      1.00    0.05    0.08    0.04    0.08    0.02    0.05
+      2.00    0.11    1.00    1.00    1.00    1.00    0.82
+      4.00    1.00    1.00    1.00    1.00    1.00    1.00
+   mean cos(estimated, planted): +0.682 | spearman(|est|,|planted|): +0.871
+
+M1d[raw]: 1648 calls, empirical FDR (non-spike share) 0.037
+ magnitude      Q1      Q2      Q3      Q4      Q5     all
+----------------------------------------------------------
+      0.25    0.04    0.07    0.06    0.07    0.03    0.05
+      0.50    0.11    0.33    0.33    0.39    0.33    0.30
+      1.00    0.54    0.92    0.88    0.98    0.82    0.83
+      2.00    0.97    1.00    1.00    1.00    1.00    0.99
+      4.00    1.00    1.00    1.00    1.00    1.00    1.00
+   mean cos(estimated, planted): +0.415 | spearman(|est|,|planted|): +0.890
+
+wrote /mnt/SPATIAL/vnext/spike_score.json
+### CHAIN2 DONE Tue Sep 29 02:48:56 UTC 2026

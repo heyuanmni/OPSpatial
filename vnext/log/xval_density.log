@@ -1,0 +1,49 @@
+30,657,157 cells [79s]
+/home/unix/hni/OPSpatial/vnext/xval_density.py:29: RuntimeWarning: invalid value encountered in scalar divide
+  out.append(float((x*D[k]).sum()/np.sqrt((x*x).sum()*(D[k]**2).sum())))
+corr between density measures (tile-centred):
+  log1p_n75            +1.00 +0.53 +0.42 -0.71
+  log1p_n150           +0.53 +1.00 +0.54 -0.50
+  graph_degree_mknn4   +0.42 +0.54 +1.00 -0.40
+  nn1_px               -0.71 -0.50 -0.40 +1.00
+
+A. FEATURE-LEVEL within-tile r with density [263s]
+   features with |r|>0.10: n150 73, graph degree 24 of 192; |r|>0.05: 120, 92
+   cell_dapi_min                                              r(n150)=+0.240  r(graph deg)=+0.140
+   cell_gh2ax_min                                             r(n150)=+0.238  r(graph deg)=+0.141
+   cell_phalloidin_min                                        r(n150)=+0.237  r(graph deg)=+0.137
+   nucleus_perimeter                                          r(n150)=-0.236  r(graph deg)=-0.151
+   cell_tubulin_min                                           r(n150)=+0.229  r(graph deg)=+0.142
+   cell_max_feret_diameter                                    r(n150)=-0.213  r(graph deg)=-0.124
+   cell_perimeter                                             r(n150)=-0.210  r(graph deg)=-0.117
+   nucleus_convex_area                                        r(n150)=-0.200  r(graph deg)=-0.123
+   cell_convex_area                                           r(n150)=-0.197  r(graph deg)=-0.106
+   cell_major_axis                                            r(n150)=-0.196  r(graph deg)=-0.114
+   nucleus_form_factor                                        r(n150)=+0.195  r(graph deg)=+0.137
+   nucleus_tubulin_int                                        r(n150)=-0.194  r(graph deg)=-0.134
+   nucleus_area                                               r(n150)=-0.193  r(graph deg)=-0.117
+   cell_area                                                  r(n150)=-0.188  r(graph deg)=-0.100
+   nucleus_min_feret_diameter                                 r(n150)=-0.185  r(graph deg)=-0.114
+   nucleus_dapi_min                                           r(n150)=+0.183  r(graph deg)=+0.113
+   cell_tubulin_int                                           r(n150)=-0.181  r(graph deg)=-0.102
+   cell_dapi_lower_quartile                                   r(n150)=+0.181  r(graph deg)=+0.099
+   nucleus_minor_axis                                         r(n150)=-0.177  r(graph deg)=-0.109
+   nucleus_max_radius                                         r(n150)=-0.170  r(graph deg)=-0.102
+   nucleus_max_feret_diameter                                 r(n150)=-0.168  r(graph deg)=-0.103
+   cell_dapi_center_mass_r                                    r(n150)=-0.167  r(graph deg)=-0.102
+   nucleus_mean_radius                                        r(n150)=-0.166  r(graph deg)=-0.097
+   cell_gh2ax_center_mass_r                                   r(n150)=-0.165  r(graph deg)=-0.099
+   cell_phalloidin_int                                        r(n150)=-0.165  r(graph deg)=-0.094
+  fold 0 [298s]
+  fold 1 [333s]
+  fold 2 [363s]
+  fold 3 [393s]
+  fold 4 [422s]
+  fold 5 [454s]
+  fold 6 [486s]
+  fold 7 [517s]
+
+B. GENE-LEVEL density effect modification (PCA arm, shuffle null, OR-referenced)
+   density measure          lambda_OR  calls OR calls  top genes
+   graph degree (as before)     0.984     33        0  DONSON, SF3B3, NAT8, CHEK1, TICRR, CAPZB, CRKL, EIF2B5
+   log1p n150 (full coords)     1.231     45        0  CHEK1, CAPZB, DONSON, CFL1, DNM2, RPS11, SF3B3, GRPEL1

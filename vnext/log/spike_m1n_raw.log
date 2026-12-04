@@ -1,0 +1,12 @@
+device=cpu | 8 jobs
+loaded 30,657,157 cells | 97,628,626 edges | 192 feats [30s]
+resident on cpu [35s]
+[1/8] M1n_exclude_mean_r0_f0 R2 +0.096517 (116s)
+[2/8] M1n_exclude_mean_r0_f1 R2 +0.095853 (119s)
+[3/8] M1n_exclude_mean_r0_f2 R2 +0.083035 (117s)
+[4/8] M1n_exclude_mean_r0_f3 R2 +0.092135 (119s)
+[5/8] M1n_exclude_mean_r0_f4 R2 +0.091626 (114s)
+[6/8] M1n_exclude_mean_r0_f5 R2 +0.087792 (119s)
+[7/8] M1n_exclude_mean_r0_f6 R2 +0.088375 (116s)
+[8/8] M1n_exclude_mean_r0_f7 R2 +0.084353 (118s)
+=== SWEEP DONE [972s] ===

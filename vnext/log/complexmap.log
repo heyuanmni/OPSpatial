@@ -1,0 +1,6 @@
+Funk clusters: 5,278 genes, 222 clusters (44 rows dropped)
+d_self: 4,291 genes, PHATE alpha=0.25 [8s]
+505 complexes with >=4 members; drawing the 24 tightest
+wrote /home/unix/hni/OPSpatial/docs/figures/complexmap_d_self_a0.25.png [21s]
+
+of 202 complexes tight in our map (p<=0.05), 16 fall in a SINGLE Funk cluster

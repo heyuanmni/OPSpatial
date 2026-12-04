@@ -48,6 +48,7 @@ plt.rcParams.update({
     'axes.labelcolor': C['ink2'], 'text.color': C['ink'],
     'figure.facecolor': 'white', 'axes.facecolor': 'white', 'savefig.facecolor': 'white',
     'legend.frameon': False, 'axes.grid': False, 'pdf.fonttype': 42, 'ps.fonttype': 42,
+    'svg.fonttype': 'none',
 })
 VAL = dict(fontsize=9.5, color=C['ink'], fontweight='medium')
 
@@ -69,7 +70,7 @@ def finish(fig, ax, name, title, xlabel=None, ylabel=None, note=None, legend=Non
         fig.tight_layout(rect=(0, 0.045, 1, 1))
     else:
         fig.tight_layout()
-    for ext, dpi in (('png', 300), ('pdf', 300)):
+    for ext, dpi in (('png', 300), ('pdf', 300), ('svg', 300)):
         fig.savefig(f'{OUT}/{name}.{ext}', dpi=dpi, bbox_inches='tight')
     plt.close(fig)
     print(f'  {name}.png')
@@ -88,8 +89,9 @@ def hbars(ax, labels, vals, colors, fmt='{:.0f}', pad=0.012):
     return y
 
 
-D = json.load(open('/tmp/claude-23908/-home-unix-hni/a063661d-b6df-4530-bfe7-95611f9dbbb2'
-                   '/scratchpad/payload.json'))
+# Payload is rebuilt from durable artefacts by vn_poster_payload.py.  It previously came from a
+# session scratchpad, which meant the poster could not be regenerated once the session ended.
+D = json.load(open('/mnt/SPATIAL/vnext/poster_payload.json'))
 SRC = 'Funk et al. HeLa OPS · 5,050 genes · spatial features only · 200-draw permutation null'
 
 # ------------------------------------------------------------------ A
@@ -226,7 +228,7 @@ f.text(0.008, 0.008, 'CORUM 10-NN purity, 338 complexes, 1,135 labelled genes. C
        'Same genes and parameters; only the input features change.',
        fontsize=8.6, color=C['ink3'], ha='left', va='bottom')
 f.tight_layout(rect=(0, 0.032, 1, 0.965))
-for ext in ('png', 'pdf'):
+for ext in ('png', 'pdf', 'svg'):
     f.savefig(f'{OUT}/G_phate.{ext}', dpi=300, bbox_inches='tight')
 plt.close(f); print('  G_phate.png')
 

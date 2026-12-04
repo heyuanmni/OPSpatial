@@ -1,0 +1,5 @@
+30,657,157 cells | 55,615,216 edges | 20,218 guides [55s]
+basis + projection + tile-centring [131s]
+  half 0 done (15,766,356 cells, 28,342,338 edges) [152s]
+  half 1 done (14,890,801 cells, 27,272,878 edges) [173s]
+wrote /mnt/SPATIAL/vnext/cond_guide_halves.npz [173s]

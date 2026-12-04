@@ -1,0 +1,62 @@
+20,420 scorable genes
+  check vs cond_halfrel.npz (self, half 0): corr over genes = 1.0000
+  check vs cond_halfrel.npz (nbr, half 0): corr over genes = 1.0000
+residual energy: mean e = -0.0011; raw neighbour energy 0.0187 [1s]
+
+============================================================================================
+CALIBRATION on the 382 OR cutting controls
+  null matched on               lambda  genes called  OR called    rho(z, self-magnitude)
+  support only                    1.07             4       0 /382                +0.077
+  support x self-magnitude        1.11             3       0 /382                +0.077
+  (the second row is used below; a clean null has rho(z, self-magnitude) near 0)
+
+============================================================================================
+TOP GENES BY REPRODUCIBLE RESIDUAL  (matched on support x self-magnitude)
+gene             z        e  support
+PYCRL         5.04    5.936       30
+PLPP2         4.72    2.460      156
+CCT6A         4.67    6.212       59
+H2-Q4         4.05    2.047       95
+LOC107985778   3.78    0.665      738
+H2-AA         3.77    2.888      109
+SMPD4         3.68    0.349      817
+KRT4          3.57    0.488     1107
+NKIRAS1       3.52    0.648      903
+B4GALNT4      3.52    0.615      969
+H2-AB1        3.41    2.087      137
+NMT2          3.36    0.717      590
+PRKD3         3.32    0.366      929
+PLEK          3.25    0.625      603
+NKX1-2        3.25    0.642      619
+DAO           3.23    0.473      901
+CDC40         3.20    1.487      342
+CRYGD         3.15    0.327      851
+HSD17B14      3.15    1.074      575
+AXDND1        3.12    0.808      994
+POFUT1        3.11    0.757      902
+RS1           3.10    0.801      679
+ZBTB21        3.10    0.294      837
+IFNGR1        3.09    0.471      895
+
+============================================================================================
+ENRICHMENT of the residual (rank test on z; 670 sets tested -> 457 non-redundant)
+gene set                                                          n   shift         p     BH q
+CC: external encapsulating structure (GO:0030312)               146    0.25  2.16e-03    1.000
+CORUM: EIF3 complex (EIF3A, EIF3B, EIF3G, EIF3I, EIF3J)           5    1.75  3.78e-03    1.000
+CORUM: HRD1 complex                                              13    0.84  5.10e-03    1.000
+CORUM: m(6)A methyltransferase complex                            5    1.92  6.18e-03    1.000
+CORUM: Anti-HDAC2 complex                                        17    0.39  7.53e-03    1.000
+CORUM: SIN3-ING1b complex II                                     16    0.54  8.74e-03    0.837
+CORUM: p400-associated complex                                    6    0.67  1.06e-02    0.887
+BP: mitochondrial gene expression (GO:0140053)                   29    0.29  1.10e-02    0.816
+CORUM: TLE1 corepressor complex (MASH1 promoter-corepressor      10    0.55  1.12e-02    0.748
+CORUM: eIF3 complex (EIF3S6, EIF3S5, EIF3S4, EIF3S3, EIF3S6I     12    1.13  1.48e-02    0.900
+CORUM: CtBP core complex                                          9    0.79  1.58e-02    0.813
+CORUM: CDYL-complex                                               9    0.79  1.72e-02    0.770
+CORUM: BBS1-BBS4-BBS5-PKD1-TTC8 complex                           5    0.62  1.87e-02    0.785
+CORUM: PRC1.6a complex                                           13    0.56  1.89e-02    0.746
+
+0 non-redundant sets with BH q <= 0.05
+
+wrote /mnt/PERISCOPE/vnext/cond_newgenes_pscope.npz/.json [1093s]
+done1

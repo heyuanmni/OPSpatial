@@ -1,0 +1,11 @@
+planted post-prep; mean |added| = 0.01140 [300s]
+  shared 40-PC basis from 1,000,000 plate-balanced cells [316s]
+  fold 0 [332s]
+  fold 1 [346s]
+  fold 2 [358s]
+  fold 3 [370s]
+  fold 4 [381s]
+  fold 5 [394s]
+  fold 6 [406s]
+  fold 7 [419s]
+wrote /mnt/SPATIAL/vnext/spike_pca_post.npz

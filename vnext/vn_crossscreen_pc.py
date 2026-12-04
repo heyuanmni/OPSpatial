@@ -157,6 +157,9 @@ def main():
         print('    top by combined |z|: ' + ', '.join(f'{g}({x:.1f}/{y:.1f})' for g, x, y in top))
         res[cf] = dict(funk_hits=int(cfh.sum()), pscope_hits=int(cph.sum()),
                        both_in_repl=both, expected=float(e2), spearman_repl=float(r2),
+                       spearman_gw=float(spearmanr(np.abs(ZF[sh]).max(1),
+                                                   np.abs(ZP[jP]).max(1)).statistic),
+                       top=[[str(g), float(x), float(y)] for g, x, y in top],
                        funk_ve=float(F[cf]['ve'].sum()), pscope_ve=float(P[cp]['ve'].sum()))
 
     json.dump(res, open(f'{OUT}/crossscreen_pc.json', 'w'), indent=1, default=float)

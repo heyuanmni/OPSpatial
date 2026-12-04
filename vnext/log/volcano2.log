@@ -1,0 +1,14 @@
+30,657,157 cells | 55,615,216 edges [29s]
+density tertiles (within-field centred): low density n=10,217,699 mean log1p_n150 1.50, mid density n=10,219,209 mean log1p_n150 2.01, high density n=10,220,249 mean log1p_n150 2.34
+  low density done [107s]
+  mid density done [119s]
+  high density done [134s]
+
+========================================================================================================
+stratum          genes  |z_self|>3   |z_nbr|>3   r(z_self,z_nbr)   OR ctrl |z_self|>3   OR |z_nbr|>3
+--------------------------------------------------------------------------------------------------------
+low density       5021        3791        1190             0.344          46.4% of 28          21.4%
+mid density       5021        3927        1234             0.374          60.7% of 28          14.3%
+high density      5021        3823        1179             0.386          53.6% of 28          21.4%
+
+wrote /home/unix/hni/OPSpatial/docs/figures/volcano_density.png and /mnt/SPATIAL/vnext/cond_volcano_density.npz [134s]

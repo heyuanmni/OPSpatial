@@ -1,0 +1,27 @@
+
+d_self: 4,291 genes
+  alpha 0.00  CORUM  162/505  kNN 0.148  [15s]
+  alpha 0.10  CORUM  149/505  kNN 0.162  [29s]
+    SGD-MDS may not have converged: stress changed by 1.7% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 0.20  CORUM  113/505  kNN 0.172  [43s]
+    SGD-MDS may not have converged: stress changed by 2.3% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 0.30  CORUM   94/505  kNN 0.176  [56s]
+  alpha 0.50  CORUM   77/505  kNN 0.182  [70s]
+    SGD-MDS may not have converged: stress changed by -4.2% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 1.00  CORUM    0/505  kNN 0.185  [83s]
+
+d_nbr: 1,374 genes
+    SGD-MDS may not have converged: stress changed by -3.0% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 0.00  CORUM   41/132  kNN 0.184  [87s]
+    SGD-MDS may not have converged: stress changed by -2.9% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 0.10  CORUM   41/132  kNN 0.190  [91s]
+    SGD-MDS may not have converged: stress changed by -2.9% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 0.20  CORUM   40/132  kNN 0.197  [95s]
+    SGD-MDS may not have converged: stress changed by -3.0% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 0.30  CORUM   36/132  kNN 0.199  [99s]
+    SGD-MDS may not have converged: stress changed by -3.9% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 0.50  CORUM   25/132  kNN 0.203  [103s]
+    SGD-MDS may not have converged: stress changed by -4.4% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 1.00  CORUM    0/132  kNN 0.206  [107s]
+
+wrote /home/unix/hni/OPSpatial/docs/figures/titration_alpha_M1n.png [108s]

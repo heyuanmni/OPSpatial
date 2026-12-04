@@ -1,0 +1,11 @@
+cache is pre-planted (raw arm) -- not adding again
+  shared 40-PC basis from 1,000,000 plate-balanced cells [291s]
+  fold 0 [308s]
+  fold 1 [324s]
+  fold 2 [337s]
+  fold 3 [350s]
+  fold 4 [362s]
+  fold 5 [378s]
+  fold 6 [392s]
+  fold 7 [406s]
+wrote /mnt/SPATIAL/vnext/spike_pca_raw.npz

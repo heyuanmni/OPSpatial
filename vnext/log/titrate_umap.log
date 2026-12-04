@@ -1,0 +1,48 @@
+
+d_self: 4,291 genes
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 0.00  CORUM  182/505  kNN 0.290  [31s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 0.25  CORUM  169/505  kNN 0.300  [43s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 0.50  CORUM  148/505  kNN 0.296  [54s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 1.00  CORUM  104/505  kNN 0.287  [65s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 1.50  CORUM   86/505  kNN 0.289  [77s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 2.00  CORUM  105/505  kNN 0.296  [88s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 3.00  CORUM  100/505  kNN 0.304  [99s]
+
+d_nbr: 1,374 genes
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 0.00  CORUM   40/132  kNN 0.338  [108s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 0.25  CORUM   39/132  kNN 0.356  [112s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 0.50  CORUM   38/132  kNN 0.353  [116s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 1.00  CORUM   35/132  kNN 0.323  [120s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 1.50  CORUM   26/132  kNN 0.304  [124s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 2.00  CORUM   23/132  kNN 0.291  [129s]
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  alpha 3.00  CORUM   20/132  kNN 0.290  [133s]
+
+wrote /home/unix/hni/OPSpatial/docs/figures/titration_alpha_M1n.png [134s]
