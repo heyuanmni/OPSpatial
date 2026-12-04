@@ -1,0 +1,112 @@
+{
+ "results": {
+  "HeLa": {
+   "n_shared": 4832,
+   "n_funk_called_shared": 272,
+   "magnitude_spearman": 0.0266486771798578,
+   "magnitude_null_mean": -0.00015687131250157247,
+   "magnitude_null_sd": 0.013289157601722704,
+   "magnitude_z": 2.017099149225569,
+   "funk_called_elevated_p": 0.050965222890803095,
+   "funk_called_rank_biserial": 0.05894607843137245,
+   "median_maxz_called": 3.0724683099906818,
+   "median_maxz_not_called": 2.996922942666731,
+   "geometry_cosine_mean": 0.040376005707497,
+   "geometry_cosine_null_mean": 0.0018166207214631719,
+   "geometry_cosine_null_sd": 0.00564617296587499,
+   "geometry_cosine_z": 6.829295740510185,
+   "geometry_cosine_called_mean": 0.19921399795660477
+  },
+  "A549": {
+   "n_shared": 4778,
+   "n_funk_called_shared": 260,
+   "magnitude_spearman": 0.01604474230513147,
+   "magnitude_null_mean": -0.0005759144810378244,
+   "magnitude_null_sd": 0.01351002250901426,
+   "magnitude_z": 1.2302464170640377,
+   "funk_called_elevated_p": 0.17164535924161023,
+   "funk_called_rank_biserial": 0.03489971736983688,
+   "median_maxz_called": 3.039209120900327,
+   "median_maxz_not_called": 2.999045900616432,
+   "geometry_cosine_mean": 0.011913691655826359,
+   "geometry_cosine_null_mean": 0.002026108755168543,
+   "geometry_cosine_null_sd": 0.005203517350693852,
+   "geometry_cosine_z": 1.900172947312144,
+   "geometry_cosine_called_mean": 0.05335238022379241
+  },
+  "HeLa_vs_A549_positive_control": {
+   "n_shared": 19795,
+   "magnitude_spearman": 0.00837207319958854
+  },
+  "power_stratified_HeLa_vs_A549": [
+   {
+    "lo": 50.0,
+    "hi": 97.0,
+    "n": 1942,
+    "spearman": 0.003320359549969083
+   },
+   {
+    "lo": 97.0,
+    "hi": 115.0,
+    "n": 1905,
+    "spearman": -0.004469163709637833
+   },
+   {
+    "lo": 115.0,
+    "hi": 129.0,
+    "n": 1951,
+    "spearman": 0.018318870653843893
+   },
+   {
+    "lo": 129.0,
+    "hi": 142.0,
+    "n": 2022,
+    "spearman": 0.02042981529390123
+   },
+   {
+    "lo": 142.0,
+    "hi": 154.0,
+    "n": 1931,
+    "spearman": -0.028676590130892885
+   },
+   {
+    "lo": 154.0,
+    "hi": 169.0,
+    "n": 2124,
+    "spearman": 0.021126972356599542
+   },
+   {
+    "lo": 169.0,
+    "hi": 184.0,
+    "n": 1937,
+    "spearman": -0.010717773557145522
+   },
+   {
+    "lo": 184.0,
+    "hi": 204.0,
+    "n": 2007,
+    "spearman": -0.0026207087917459993
+   },
+   {
+    "lo": 204.0,
+    "hi": 234.0,
+    "n": 1969,
+    "spearman": 0.04181419341630106
+   },
+   {
+    "lo": 234.0,
+    "hi": 47932.0,
+    "n": 2007,
+    "spearman": 0.01589848989350056
+   }
+  ],
+  "autonomous_benchmark_HeLa_vs_A549": {
+   "n_shared": 20380,
+   "magnitude_spearman": 0.33650338718135503,
+   "direction_cosine_mean": 0.061021353299060756,
+   "direction_cosine_z": 34.325879931234724
+  }
+ },
+ "nperm": 200,
+ "note": "Magnitude compares per-gene max|z| over beta_pheno; the 40 PCs are fitted separately per dataset so individual channels are not comparable. Direction uses the four GEOMETRY channels, which are the same physical quantities in both datasets. The autonomous benchmark is the control that decides whether low spatial replication means cell lines differ or the spatial estimate is noise."
+}

@@ -1,0 +1,20 @@
+{
+ "mode": "hard_clone",
+ "nwell": 8,
+ "ndraw": 20,
+ "ncell": 5807309,
+ "nedge": 27607052,
+ "lam_ridge": 3.0,
+ "lam_range": 0.1,
+ "G_drift_mean": 0.1135395353219582,
+ "G_drift_max": 0.11832544526014525,
+ "null_sd_ratio_pheno": 1.0029166009534025,
+ "null_sd_ratio_geom": 1.4155516863099535,
+ "z_corr_pheno": 0.9828632296873286,
+ "z_corr_geom": 0.4625878329689273,
+ "lambda_full_pheno": 1.1832706454346869,
+ "lambda_appr_pheno": 1.2005124619946868,
+ "lambda_full_geom": 1.2930590224171536,
+ "lambda_appr_geom": 2.012305072452615,
+ "note": "null_sd_ratio < 1 means the approximation UNDERSTATES the null spread and therefore INFLATES z. Compare per channel family: the two behave differently."
+}

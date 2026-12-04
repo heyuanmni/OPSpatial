@@ -1,0 +1,150 @@
+{
+ "replication": [
+  {
+   "term": "mRNA Splicing - Minor Pathway R-HSA-72165",
+   "NES": 1.8501597061576482,
+   "fdr": 0.37981025635577464,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "Positive Regulation Of Plasma Membrane Bounded Cell Projection Assembly (GO:0120034)",
+   "NES": 1.828626958130305,
+   "fdr": 1.0,
+   "lib": "GO_Biological_Process_2023"
+  },
+  {
+   "term": "Response To Glucose (GO:0009749)",
+   "NES": 1.8270077731718843,
+   "fdr": 0.6576969679167554,
+   "lib": "GO_Biological_Process_2023"
+  },
+  {
+   "term": "Platelet Aggregation (GO:0070527)",
+   "NES": 1.8172671068707138,
+   "fdr": 0.4889009646758753,
+   "lib": "GO_Biological_Process_2023"
+  },
+  {
+   "term": "Regulation Of Mitotic Cell Cycle Spindle Assembly Checkpoint (GO:0090266)",
+   "NES": 1.7687257673694394,
+   "fdr": 0.6524508544027259,
+   "lib": "GO_Biological_Process_2023"
+  },
+  {
+   "term": "Formation Of TC-NER Pre-Incision Complex R-HSA-6781823",
+   "NES": 1.7686056701429969,
+   "fdr": 0.545917749423651,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "Positive Regulation Of Lamellipodium Organization (GO:1902745)",
+   "NES": 1.767583187835098,
+   "fdr": 0.527041130293662,
+   "lib": "GO_Biological_Process_2023"
+  },
+  {
+   "term": "Homotypic Cell-Cell Adhesion (GO:0034109)",
+   "NES": 1.7667148388939575,
+   "fdr": 0.445091314979769,
+   "lib": "GO_Biological_Process_2023"
+  },
+  {
+   "term": "Negative Regulation Of Wnt Signaling Pathway (GO:0030178)",
+   "NES": 1.7652955627728615,
+   "fdr": 0.3868712883127946,
+   "lib": "GO_Biological_Process_2023"
+  },
+  {
+   "term": "Lymphocyte Differentiation (GO:0030098)",
+   "NES": 1.7616457186126124,
+   "fdr": 0.3527321060090911,
+   "lib": "GO_Biological_Process_2023"
+  },
+  {
+   "term": "Positive Regulation Of Substrate Adhesion-Dependent Cell Spreading (GO:1900026)",
+   "NES": 1.7538232358744104,
+   "fdr": 0.3416416379662743,
+   "lib": "GO_Biological_Process_2023"
+  },
+  {
+   "term": "IL-2/STAT5 Signaling",
+   "NES": 1.7471892853633606,
+   "fdr": 0.09795668997352523,
+   "lib": "MSigDB_Hallmark_2020"
+  }
+ ],
+ "dna_channel": [
+  {
+   "term": "Cytoplasmic Translation (GO:0002181)",
+   "NES": 3.384293302007301,
+   "fdr": 0.0,
+   "lib": "GO_Biological_Process_2023"
+  },
+  {
+   "term": "Eukaryotic Translation Termination R-HSA-72764",
+   "NES": 3.3567092711604145,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "Peptide Chain Elongation R-HSA-156902",
+   "NES": 3.343886662852485,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "Formation Of A Pool Of Free 40S Subunits R-HSA-72689",
+   "NES": 3.3342613045946825,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "Viral mRNA Translation R-HSA-192823",
+   "NES": 3.3305349998577367,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "GTP Hydrolysis And Joining Of 60S Ribosomal Subunit R-HSA-72706",
+   "NES": 3.328606353798882,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "L13a-mediated Translational Silencing Of Ceruloplasmin Expression R-HSA-156827",
+   "NES": 3.324676905078001,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "Eukaryotic Translation Elongation R-HSA-156842",
+   "NES": 3.3101386368315295,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "Selenocysteine Synthesis R-HSA-2408557",
+   "NES": 3.297282839361566,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "Cap-dependent Translation Initiation R-HSA-72737",
+   "NES": 3.2914821168384543,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "Major Pathway Of rRNA Processing In Nucleolus And Cytosol R-HSA-6791226",
+   "NES": 3.2878335988345224,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  },
+  {
+   "term": "Response Of EIF2AK4 (GCN2) To Amino Acid Deficiency R-HSA-9633012",
+   "NES": 3.2773046443572347,
+   "fdr": 0.0,
+   "lib": "Reactome_2022"
+  }
+ ]
+}

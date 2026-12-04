@@ -1,0 +1,65 @@
+{
+ "mode": "hard_clone",
+ "nspike": 300,
+ "nperm": 100,
+ "residual_sd": 1.8167518141956098,
+ "rows": [
+  {
+   "delta_sd_units": 0.0,
+   "power": 0.07,
+   "false_positive": 0.05443761914848549,
+   "n_spiked": 300,
+   "n_called_spiked": 21,
+   "n_called_total": 278
+  },
+  {
+   "delta_sd_units": 0.01,
+   "power": 0.07,
+   "false_positive": 0.05443761914848549,
+   "n_spiked": 300,
+   "n_called_spiked": 21,
+   "n_called_total": 278
+  },
+  {
+   "delta_sd_units": 0.02,
+   "power": 0.07666666666666666,
+   "false_positive": 0.05443761914848549,
+   "n_spiked": 300,
+   "n_called_spiked": 23,
+   "n_called_total": 280
+  },
+  {
+   "delta_sd_units": 0.05,
+   "power": 0.31333333333333335,
+   "false_positive": 0.05443761914848549,
+   "n_spiked": 300,
+   "n_called_spiked": 94,
+   "n_called_total": 351
+  },
+  {
+   "delta_sd_units": 0.1,
+   "power": 0.9666666666666667,
+   "false_positive": 0.05422579961872485,
+   "n_spiked": 300,
+   "n_called_spiked": 290,
+   "n_called_total": 546
+  },
+  {
+   "delta_sd_units": 0.2,
+   "power": 1.0,
+   "false_positive": 0.0540139800889642,
+   "n_spiked": 300,
+   "n_called_spiked": 300,
+   "n_called_total": 555
+  },
+  {
+   "delta_sd_units": 0.5,
+   "power": 1.0,
+   "false_positive": 0.052954882440160986,
+   "n_spiked": 300,
+   "n_called_spiked": 300,
+   "n_called_total": 550
+  }
+ ],
+ "note": "Spillover spiked into the contact band of the REAL data (real graph, real clones, real residuals), then recovered with the ordinary pipeline. delta is in units of the per-cell residual SD."
+}

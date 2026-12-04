@@ -1,0 +1,59 @@
+{
+ "spec": "knn6",
+ "wells": 46,
+ "skipped": [],
+ "hops": {
+  "1": {
+   "edges_per_gene": 22485.0,
+   "reliability": 0.14709137030096983,
+   "lam1": 4.937768050784397,
+   "n_pos": 29,
+   "or_ratio": 0.8609528586034306,
+   "n_genes": 2571
+  },
+  "2": {
+   "edges_per_gene": 48413.0,
+   "reliability": 0.036560797293164464,
+   "lam1": 0.5370826350417072,
+   "n_pos": 23,
+   "or_ratio": 0.9817811103005372,
+   "n_genes": 2571,
+   "explained_by_lower_hops_r2": 0.5630618444518822,
+   "lam1_after_removing_lower": 0.05765822044288309,
+   "lam1_retained_pct": 10.735446778763503
+  },
+  "3": {
+   "edges_per_gene": 70854.0,
+   "reliability": 0.01965384955513292,
+   "lam1": 0.36122025405502767,
+   "n_pos": 20,
+   "or_ratio": 0.9496751741704955,
+   "n_genes": 2571,
+   "explained_by_lower_hops_r2": 0.6904694163271585,
+   "lam1_after_removing_lower": -0.02529904562827,
+   "lam1_retained_pct": -7.003772724332338
+  },
+  "4": {
+   "edges_per_gene": 90552.0,
+   "reliability": 0.01743911052952041,
+   "lam1": 0.28706962508696554,
+   "n_pos": 20,
+   "or_ratio": 0.9607943007262104,
+   "n_genes": 2571,
+   "explained_by_lower_hops_r2": 0.7199563581100776,
+   "lam1_after_removing_lower": -0.0827103519636342,
+   "lam1_retained_pct": -28.81194829950321
+  },
+  "5": {
+   "edges_per_gene": 108900.0,
+   "reliability": -0.0011580788462381276,
+   "lam1": 0.2508911703570343,
+   "n_pos": 19,
+   "or_ratio": 0.9767458826198742,
+   "n_genes": 2571,
+   "explained_by_lower_hops_r2": 0.7413116370741188,
+   "lam1_after_removing_lower": -0.12749062123097524,
+   "lam1_retained_pct": -50.8151088177188
+  }
+ }
+}

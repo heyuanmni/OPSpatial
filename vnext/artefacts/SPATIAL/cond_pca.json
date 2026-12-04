@@ -1,0 +1,41 @@
+{
+ "d_self": {
+  "lam": 0.4663687676418323,
+  "calls": 91,
+  "or_calls": 0,
+  "top": [
+   "KCTD10",
+   "CFL1",
+   "RBX1",
+   "FBXW7",
+   "CAPZB",
+   "EIF3I"
+  ]
+ },
+ "d_nbr": {
+  "lam": 0.7180313182050587,
+  "calls": 51,
+  "or_calls": 0,
+  "top": [
+   "DNM2",
+   "ITGAV",
+   "KCTD10",
+   "RBX1",
+   "CUL3",
+   "FBXW7"
+  ]
+ },
+ "d_dens": {
+  "lam": 1.0011309198451153,
+  "calls": 28,
+  "or_calls": 0,
+  "top": [
+   "DONSON",
+   "SF3B3",
+   "CHEK1",
+   "NAT8",
+   "TICRR",
+   "CAPZB"
+  ]
+ }
+}

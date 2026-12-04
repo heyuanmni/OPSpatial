@@ -1,0 +1,59 @@
+{
+ "mode": "hard_clone",
+ "nperm": 60,
+ "arms": {
+  "noise": {
+   "block": {
+    "spearman_absZ_vs_fitness": -0.10283175061701587,
+    "spearman_absZ_vs_meanclone": -0.16823185355773398,
+    "lambda_gc": 1.0600928993872785,
+    "call_rate": 1.6596959437031135e-06,
+    "genes_called": 1
+   },
+   "clonesize": {
+    "spearman_absZ_vs_fitness": -0.007153773580862433,
+    "spearman_absZ_vs_meanclone": -0.008533819672607518,
+    "lambda_gc": 1.0513754252557512,
+    "call_rate": 3.319391887406227e-06,
+    "genes_called": 2
+   }
+  },
+  "density": {
+   "block": {
+    "spearman_absZ_vs_fitness": -0.06276994305374675,
+    "spearman_absZ_vs_meanclone": -0.18280152932787905,
+    "lambda_gc": 2.9256027278101815,
+    "call_rate": 0.00790015269202682,
+    "genes_called": 247
+   },
+   "clonesize": {
+    "spearman_absZ_vs_fitness": -0.05777368863238546,
+    "spearman_absZ_vs_meanclone": -0.1580280170583597,
+    "lambda_gc": 1.4743612378744535,
+    "call_rate": 0.0018820952001593308,
+    "genes_called": 71
+   }
+  },
+  "clonesize": {
+   "block": {
+    "spearman_absZ_vs_fitness": -0.05906914845540321,
+    "spearman_absZ_vs_meanclone": -0.1007699037192501,
+    "lambda_gc": 1.1775339590549627,
+    "call_rate": 6.638783774812454e-06,
+    "genes_called": 3
+   },
+   "clonesize": {
+    "spearman_absZ_vs_fitness": -0.007608171761840764,
+    "spearman_absZ_vs_meanclone": -0.020134282974015552,
+    "lambda_gc": 1.1107684907562827,
+    "call_rate": 1.6596959437031135e-06,
+    "genes_called": 1
+   }
+  },
+  "REAL_DATA_reference": {
+   "spearman_absZ_vs_fitness": -0.15666981362265336,
+   "spearman_absZ_vs_meanclone": -0.29824249998356317
+  }
+ },
+ "note": "Synthetic outcomes with NO gene-specific spatial effect, on the REAL graph and clone structure. Any correlation between |z| and gene fitness is therefore pure pipeline artefact."
+}

@@ -1,0 +1,237 @@
+{
+ "recovery": {
+  "corr_by_band": [
+   0.9092296389984927,
+   0.8994264262917456,
+   0.7533922511154058
+  ],
+  "true_decay": [
+   1.0,
+   0.35,
+   0.1
+  ],
+  "sign_agreement_contact": 0.8924731182795699,
+  "n_cells": 34773,
+  "note": "corr(estimated, true beta) must fall across bands as the true kernel decays"
+ },
+ "marginal_vs_joint": {
+  "marginal": {
+   "rmse": 0.25573324093399147,
+   "corr": 0.9092296389984927
+  },
+  "joint": {
+   "rmse": 0.1324221438633849,
+   "corr": 0.9769976260177574
+  }
+ },
+ "no_spillover": {
+  "call_rate": 0.004629629629629629,
+  "gene_call_rate": 0.05,
+  "lambda_gc": 1.343593039239088,
+  "zb": 3.5,
+  "note": "with zero true spillover the permutation null must give a call rate at the nominal level and lambda ~ 1"
+ },
+ "fitness_confound": {
+  "rows": [
+   {
+    "fitness": 0.0,
+    "null": "block",
+    "lambda_gc": 1.1412479663490853,
+    "call_rate": 0.0
+   },
+   {
+    "fitness": 0.0,
+    "null": "stratified",
+    "lambda_gc": 1.1865379875347921,
+    "call_rate": 0.0
+   },
+   {
+    "fitness": 0.5,
+    "null": "block",
+    "lambda_gc": 1.343593039239088,
+    "call_rate": 0.004629629629629629
+   },
+   {
+    "fitness": 0.5,
+    "null": "stratified",
+    "lambda_gc": 1.1017697955208847,
+    "call_rate": 0.002777777777777778
+   }
+  ],
+  "note": "No true spillover anywhere. Gene-specific fitness changes clone size, which changes local density, which shifts the phenotype -- so the BLOCK null is inflated even though nothing is sending. Stratifying the null on gene cell count repairs it. This is the baseline s20_strat.py fix, validated here against known ground truth."
+ },
+ "clonality_sweep": [
+  {
+   "clonality": 0.0,
+   "n_cells": 4680,
+   "sg_contact": 0.016235190873189996,
+   "mean_patch": 1.0160660008684326,
+   "frac_singleton": 0.9839339991315675,
+   "none": {
+    "corr_true": 0.9763680422654734,
+    "leak_corr_own_alpha_nullgenes": 0.10334552540578938,
+    "fpr": 0.0,
+    "power": 0.9705882352941176
+   },
+   "hard_clone": {
+    "corr_true": 0.9765863560127348,
+    "leak_corr_own_alpha_nullgenes": 0.022784855883082482,
+    "fpr": 0.0,
+    "power": 0.9705882352941176
+   },
+   "known_lineage": {
+    "corr_true": 0.9763680422654734,
+    "leak_corr_own_alpha_nullgenes": 0.10334552540578938,
+    "fpr": 0.0,
+    "power": 0.9705882352941176
+   }
+  },
+  {
+   "clonality": 0.25,
+   "n_cells": 11153,
+   "sg_contact": 0.30849787280462526,
+   "mean_patch": 2.3465179886387544,
+   "frac_singleton": 0.3528297917104986,
+   "none": {
+    "corr_true": 0.9469856771604532,
+    "leak_corr_own_alpha_nullgenes": 0.28737999353778937,
+    "fpr": 0.038461538461538464,
+    "power": 0.9117647058823529
+   },
+   "hard_clone": {
+    "corr_true": 0.9491413565810701,
+    "leak_corr_own_alpha_nullgenes": -0.20215359537981323,
+    "fpr": 0.038461538461538464,
+    "power": 0.9117647058823529
+   },
+   "known_lineage": {
+    "corr_true": 0.9481396425504972,
+    "leak_corr_own_alpha_nullgenes": -0.18859924806493103,
+    "fpr": 0.038461538461538464,
+    "power": 0.9117647058823529
+   }
+  },
+  {
+   "clonality": 0.5,
+   "n_cells": 17794,
+   "sg_contact": 0.3523474054991851,
+   "mean_patch": 3.8274897827489784,
+   "frac_singleton": 0.1598193159819316,
+   "none": {
+    "corr_true": 0.9457121704182981,
+    "leak_corr_own_alpha_nullgenes": 0.31033872841041305,
+    "fpr": 0.038461538461538464,
+    "power": 0.9411764705882353
+   },
+   "hard_clone": {
+    "corr_true": 0.9493552394402456,
+    "leak_corr_own_alpha_nullgenes": 0.005716021947917747,
+    "fpr": 0.038461538461538464,
+    "power": 0.9705882352941176
+   },
+   "known_lineage": {
+    "corr_true": 0.9490548388986851,
+    "leak_corr_own_alpha_nullgenes": 0.015642473663013516,
+    "fpr": 0.038461538461538464,
+    "power": 0.9411764705882353
+   }
+  },
+  {
+   "clonality": 0.75,
+   "n_cells": 24631,
+   "sg_contact": 0.3523191679361244,
+   "mean_patch": 5.337161430119177,
+   "frac_singleton": 0.08732394366197183,
+   "none": {
+    "corr_true": 0.9306970444297682,
+    "leak_corr_own_alpha_nullgenes": 0.2172430627992107,
+    "fpr": 0.0,
+    "power": 0.8823529411764706
+   },
+   "hard_clone": {
+    "corr_true": 0.9344337242830995,
+    "leak_corr_own_alpha_nullgenes": -0.028125972453096313,
+    "fpr": 0.0,
+    "power": 0.9117647058823529
+   },
+   "known_lineage": {
+    "corr_true": 0.9340804382581606,
+    "leak_corr_own_alpha_nullgenes": -0.013245260665067203,
+    "fpr": 0.0,
+    "power": 0.8823529411764706
+   }
+  },
+  {
+   "clonality": 1.0,
+   "n_cells": 30739,
+   "sg_contact": 0.35991787108981843,
+   "mean_patch": 6.73067659294942,
+   "frac_singleton": 0.05693015108386249,
+   "none": {
+    "corr_true": 0.9289107055880136,
+    "leak_corr_own_alpha_nullgenes": 0.23643410084494382,
+    "fpr": 0.0,
+    "power": 0.8823529411764706
+   },
+   "hard_clone": {
+    "corr_true": 0.9328527397604958,
+    "leak_corr_own_alpha_nullgenes": 0.05040618989656625,
+    "fpr": 0.0,
+    "power": 0.8823529411764706
+   },
+   "known_lineage": {
+    "corr_true": 0.9318891478982969,
+    "leak_corr_own_alpha_nullgenes": 0.055403790823275324,
+    "fpr": 0.0,
+    "power": 0.8823529411764706
+   }
+  }
+ ],
+ "wellmixed": {
+  "mean_patch": 1.01364522417154,
+  "frac_singleton": 0.9870045484080572,
+  "npatch": 4617,
+  "ncell": 4680,
+  "ess_ratio": 0.9865384615384616,
+  "note": "with no outgrowth every patch is a singleton, patch permutation degrades to cell permutation and ESS rises to ~n"
+ },
+ "leakage_split": {
+  "cell_split_acc": 0.518,
+  "patch_split_acc": 0.013333333333333334,
+  "permuted_null_acc": 0.015,
+  "chance": 0.016666666666666666,
+  "n": 34667,
+  "ngene": 60,
+  "classifier": "1-NN on the neighbour-mean representation (centre excluded)",
+  "note": "1-NN, not nearest-centroid: a centroid cannot memorise an individual clone, so it cannot reveal why the split matters. Under a CELL split a held-out cell keeps clone-mates in the training set with near-identical neighbourhoods; under a PATCH split it does not."
+ },
+ "kernel_misspecified": {
+  "corr_contact": 0.9018127835628142,
+  "true_decay": [
+   1.0,
+   0.26491842426901024,
+   0.13646778948577465
+  ],
+  "note": "data generated with an exponential kernel, estimated with 3 bands: the band estimator should still recover sign and ordering, with attenuated magnitude"
+ },
+ "config": {
+  "bands_um": [
+   [
+    0.0,
+    15.94
+   ],
+   [
+    15.94,
+    23.9
+   ],
+   [
+    23.9,
+    31.87
+   ]
+  ],
+  "nperm": 120,
+  "zb": 3.5,
+  "seed": 21400,
+  "quick": false
+ }
+}

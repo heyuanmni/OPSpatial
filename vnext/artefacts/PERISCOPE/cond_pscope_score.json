@@ -1,0 +1,200 @@
+{
+ "calibration": {
+  "d_self|M1d": {
+   "norm": {
+    "lam": 0.26214314028493285,
+    "calls": 296,
+    "or_calls": 0,
+    "top": [
+     "FAM231BP",
+     "ALG9",
+     "MGAT1",
+     "NME7",
+     "ALG12",
+     "DPM1"
+    ]
+   },
+   "whitened": {
+    "lam": 0.14678489185197874,
+    "calls": 242,
+    "or_calls": 0,
+    "top": [
+     "FAM231BP",
+     "ALG12",
+     "SLC35A1",
+     "DPM2",
+     "COG4",
+     "ALG9"
+    ]
+   }
+  },
+  "d_nbr|M1d": {
+   "norm": {
+    "lam": 0.8420953060224752,
+    "calls": 75,
+    "or_calls": 1,
+    "top": [
+     "NME7",
+     "FAM231BP",
+     "SKA2",
+     "SIK3",
+     "DCSTAMP",
+     "NUF2"
+    ]
+   },
+   "whitened": {
+    "lam": 0.9859106257303096,
+    "calls": 82,
+    "or_calls": 1,
+    "top": [
+     "MGAT1",
+     "ATP6V1B2",
+     "ATP6AP1",
+     "NME7",
+     "FAM231BP",
+     "COG4"
+    ]
+   }
+  },
+  "d_dens|M1d": {
+   "norm": {
+    "lam": 0.6244838347851361,
+    "calls": 162,
+    "or_calls": 0,
+    "top": [
+     "FAM231BP",
+     "ALG9",
+     "MGAT1",
+     "ALG12",
+     "NME7",
+     "SLC35A1"
+    ]
+   },
+   "whitened": {
+    "lam": 0.628050678617127,
+    "calls": 173,
+    "or_calls": 0,
+    "top": [
+     "ALG12",
+     "FAM231BP",
+     "ALG9",
+     "SLC35A1",
+     "NME7",
+     "DPM1"
+    ]
+   }
+  },
+  "d_self|M1n": {
+   "norm": {
+    "lam": 0.27980059668092655,
+    "calls": 285,
+    "or_calls": 0,
+    "top": [
+     "ALG9",
+     "FAM231BP",
+     "ALG12",
+     "MGAT1",
+     "ATP6V1B2",
+     "DCSTAMP"
+    ]
+   },
+   "whitened": {
+    "lam": 0.23955740327022218,
+    "calls": 260,
+    "or_calls": 0,
+    "top": [
+     "FAM231BP",
+     "ALG9",
+     "SLC35A1",
+     "ALG12",
+     "GMPPB",
+     "NME7"
+    ]
+   }
+  },
+  "d_nbr|M1n": {
+   "norm": {
+    "lam": 0.9725462025014461,
+    "calls": 65,
+    "or_calls": 1,
+    "top": [
+     "NME7",
+     "FAM231BP",
+     "SKA2",
+     "DCSTAMP",
+     "ACVR2A",
+     "SIK3"
+    ]
+   },
+   "whitened": {
+    "lam": 1.2095542342418542,
+    "calls": 50,
+    "or_calls": 0,
+    "top": [
+     "NME7",
+     "FAM231BP",
+     "ATP6V1B2",
+     "ATP6AP1",
+     "ACVR2A",
+     "DCSTAMP"
+    ]
+   }
+  },
+  "d_dens|M1n": {
+   "norm": {
+    "lam": 0.6635133353764743,
+    "calls": 171,
+    "or_calls": 0,
+    "top": [
+     "FAM231BP",
+     "ALG9",
+     "ALG12",
+     "NME7",
+     "MGAT1",
+     "ATP6V1B2"
+    ]
+   },
+   "whitened": {
+    "lam": 0.6617060188202177,
+    "calls": 172,
+    "or_calls": 0,
+    "top": [
+     "FAM231BP",
+     "ALG9",
+     "NME7",
+     "ALG12",
+     "MGAT1",
+     "ATP6V1B2"
+    ]
+   }
+  }
+ },
+ "reliability": {
+  "d_self|M1d": {
+   "all": 0.9659065545080127,
+   "strong": 0.9875337966427913
+  },
+  "d_nbr|M1d": {
+   "all": 0.9260208852099625,
+   "strong": 0.9473520099202986
+  },
+  "d_dens|M1d": {
+   "all": 0.0028527449658155425,
+   "strong": 0.02833466931723828
+  },
+  "d_self|M1n": {
+   "all": 0.9711875537085775,
+   "strong": 0.9908737106226488
+  },
+  "d_nbr|M1n": {
+   "all": 0.9309300494715642,
+   "strong": 0.95819473495615
+  },
+  "d_dens|M1n": {
+   "all": -0.001899793681220112,
+   "strong": 0.008321945718781336
+  }
+ },
+ "n_or": 382,
+ "n_scored": 20039
+}

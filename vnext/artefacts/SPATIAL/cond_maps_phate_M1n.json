@@ -1,0 +1,22 @@
+{
+ "d_self|PHATE": {
+  "knn": 0.1660063699215412,
+  "corum": 129,
+  "tested": 505
+ },
+ "d_self|UMAP": {
+  "knn": 0.3010953157772081,
+  "corum": 193,
+  "tested": 505
+ },
+ "d_nbr|PHATE": {
+  "knn": 0.19868995633187772,
+  "corum": 34,
+  "tested": 132
+ },
+ "d_nbr|UMAP": {
+  "knn": 0.3622998544395925,
+  "corum": 43,
+  "tested": 132
+ }
+}

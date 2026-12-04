@@ -1,0 +1,9 @@
+{
+ "mode": "none",
+ "pheno": "total",
+ "nfold": 8,
+ "kappa_gene": 50.0,
+ "kappa_guide": 50.0,
+ "n_cells": 30657157.0,
+ "root": "/mnt/SPATIAL/vnext/resid_none_total"
+}

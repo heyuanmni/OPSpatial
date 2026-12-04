@@ -1,0 +1,53 @@
+{
+ "d_self|fold|OR": {
+  "lam": 131.77744444941104,
+  "calls": 5017,
+  "ctrl_calls": 28
+ },
+ "d_self|top": [
+  "FBXW7",
+  "RPS9",
+  "EIF3I",
+  "COP1",
+  "EIF4A1"
+ ],
+ "d_self|perm|OR": {
+  "lam": 283.4145812988281,
+  "calls": 4753,
+  "ctrl_calls": 27
+ },
+ "d_nbr|fold|OR": {
+  "lam": 27.337247746176242,
+  "calls": 4881,
+  "ctrl_calls": 27
+ },
+ "d_nbr|top": [
+  "RBX1",
+  "ITGAV",
+  "DNM2",
+  "TLN1",
+  "KCTD10"
+ ],
+ "d_nbr|perm|OR": {
+  "lam": 4.423983097076416,
+  "calls": 3578,
+  "ctrl_calls": 11
+ },
+ "d_dens|fold|OR": {
+  "lam": 17.70619125118242,
+  "calls": 4057,
+  "ctrl_calls": 20
+ },
+ "d_dens|top": [
+  "AKIRIN2",
+  "DONSON",
+  "SNU13",
+  "PSMA2",
+  "CDC6"
+ ],
+ "d_dens|perm|OR": {
+  "lam": 1.354089617729187,
+  "calls": 227,
+  "ctrl_calls": 1
+ }
+}

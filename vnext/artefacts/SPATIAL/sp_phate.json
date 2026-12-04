@@ -1,0 +1,27 @@
+{
+ "purity": {
+  "autonomous": {
+   "phate": 0.06766519823788546,
+   "fullspace": 0.09171806167400881
+  },
+  "spatial_white": {
+   "phate": 0.02960352422907489,
+   "fullspace": 0.034537444933920705
+  },
+  "sp_sender": {
+   "phate": 0.08704845814977974,
+   "fullspace": 0.1069603524229075
+  },
+  "sp_received": {
+   "phate": 0.0038766519823788545,
+   "fullspace": 0.005110132158590308
+  },
+  "auto_plus_sender": {
+   "phate": 0.07101321585903084,
+   "fullspace": 0.09823788546255506
+  }
+ },
+ "chance": 0.0028546255506607934,
+ "wmix": 0.2,
+ "sig": "sp_signature_mknn4-gene.npz"
+}

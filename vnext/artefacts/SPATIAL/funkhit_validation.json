@@ -1,0 +1,121 @@
+{
+ "genome_wide": {
+  "n": 4832,
+  "mean_cosine": 0.041157720808836985,
+  "frac_concordant": 0.5411837748344371,
+  "rotation_null_z": 7.175999888258127,
+  "channel_cosine": {
+   "shape": 0.01254013911143705,
+   "dna": 0.0401356246492791,
+   "actin": 0.05167291613315966
+  }
+ },
+ "funk_corrected_hits": {
+  "n": 217,
+  "mean_cosine": 0.09156340970953439,
+  "frac_concordant": 0.576036866359447,
+  "rotation_null_z": 3.392102535780707,
+  "channel_cosine": {
+   "shape": 0.03503890028661081,
+   "dna": 0.09758351020115062,
+   "actin": 0.04576767999397511
+  }
+ },
+ "funk_shared_hits": {
+  "n": 956,
+  "mean_cosine": 0.08284363747381664,
+  "frac_concordant": 0.5763598326359832,
+  "rotation_null_z": 5.9949991332876955,
+  "channel_cosine": {
+   "shape": 0.035509062731084576,
+   "dna": 0.07236071497533014,
+   "actin": 0.08340589964093553
+  }
+ },
+ "gsea_within_funk_hits": {
+  "replication": [
+   {
+    "term": "Signaling By Receptor Tyrosine Kinases R-HSA-9006934",
+    "NES": 1.5756622254157404,
+    "fdr": 1.0
+   },
+   {
+    "term": "Formation Of TC-NER Pre-Incision Complex R-HSA-6781823",
+    "NES": 1.5581264542222366,
+    "fdr": 0.9424569835749547
+   },
+   {
+    "term": "Nucleotide Excision Repair R-HSA-5696398",
+    "NES": 1.542200231140642,
+    "fdr": 0.3542434623283359
+   },
+   {
+    "term": "Gap-filling DNA Repair Synthesis And Ligation In TC-NER R-HSA-6782210",
+    "NES": 1.542200231140642,
+    "fdr": 0.3542434623283359
+   },
+   {
+    "term": "Transcription-Coupled Nucleotide Excision Repair (TC-NER) R-HSA-6781827",
+    "NES": 1.542200231140642,
+    "fdr": 0.3542434623283359
+   },
+   {
+    "term": "Dual Incision In TC-NER R-HSA-6782135",
+    "NES": 1.542200231140642,
+    "fdr": 0.3542434623283359
+   },
+   {
+    "term": "Chromosome Maintenance R-HSA-73886",
+    "NES": 1.4799762498912574,
+    "fdr": 0.4258894728615529
+   },
+   {
+    "term": "Telomere Maintenance R-HSA-157579",
+    "NES": 1.4799762498912574,
+    "fdr": 0.4258894728615529
+   }
+  ],
+  "dna_channel": [
+   {
+    "term": "Major Pathway Of rRNA Processing In Nucleolus And Cytosol R-HSA-6791226",
+    "NES": 1.9504828439239499,
+    "fdr": 0.049906324221458395
+   },
+   {
+    "term": "rRNA Processing In Nucleus And Cytosol R-HSA-8868773",
+    "NES": 1.9504828439239499,
+    "fdr": 0.049906324221458395
+   },
+   {
+    "term": "rRNA Processing R-HSA-72312",
+    "NES": 1.9504828439239499,
+    "fdr": 0.049906324221458395
+   },
+   {
+    "term": "Ribosomal Small Subunit Biogenesis (GO:0042274)",
+    "NES": 1.773611509470336,
+    "fdr": 0.3000086538877591
+   },
+   {
+    "term": "Ribosome Biogenesis (GO:0042254)",
+    "NES": 1.772126081357588,
+    "fdr": 0.15159447881960972
+   },
+   {
+    "term": "Positive Regulation Of Cellular Process (GO:0048522)",
+    "NES": 1.7658720069427236,
+    "fdr": 0.1070702262991649
+   },
+   {
+    "term": "ncRNA Processing (GO:0034470)",
+    "NES": 1.7466098850919334,
+    "fdr": 0.0954091125438103
+   },
+   {
+    "term": "Ribonucleoprotein Complex Biogenesis (GO:0022613)",
+    "NES": 1.7047610808842035,
+    "fdr": 0.10834234779974902
+   }
+  ]
+ }
+}

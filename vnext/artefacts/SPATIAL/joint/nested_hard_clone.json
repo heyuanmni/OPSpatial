@@ -1,0 +1,46 @@
+{
+ "mode": "hard_clone",
+ "alpha_ridge": 3.0,
+ "alpha_range": 0.1,
+ "rows": [
+  {
+   "model": "1_own_treatment_only",
+   "bands": [],
+   "npar": 0,
+   "heldout_sse": 1964799879.2845592,
+   "delta_vs_own": 0.0
+  },
+  {
+   "model": "2_contact",
+   "bands": [
+    0
+   ],
+   "npar": 222200,
+   "heldout_sse": 1964722588.8386924,
+   "delta_vs_own": -77290.4458668232
+  },
+  {
+   "model": "3_contact+near",
+   "bands": [
+    0,
+    1
+   ],
+   "npar": 444400,
+   "heldout_sse": 1964650471.9456787,
+   "delta_vs_own": -149407.33888053894
+  },
+  {
+   "model": "4_all_three_bands",
+   "bands": [
+    0,
+    1,
+    2
+   ],
+   "npar": 666600,
+   "heldout_sse": 1964702876.9631946,
+   "delta_vs_own": -97002.32136464119
+  }
+ ],
+ "best": "3_contact+near",
+ "note": "Held-out-plate predictive SSE. A negative delta means the exposure mapping predicts better than own-treatment-only. This is a restricted, signed specification test, NOT proof that the exposure mapping is correct."
+}

@@ -1,0 +1,38 @@
+{
+ "full_curve": {
+  "lam": 0.8567798337332184,
+  "calls": 69,
+  "or_calls": 0,
+  "top": [
+   "RRM1",
+   "KCTD10",
+   "CFL1",
+   "CAPZB",
+   "RPA1"
+  ]
+ },
+ "linear": {
+  "lam": 3.1721761568000724,
+  "calls": 48,
+  "or_calls": 0,
+  "top": [
+   "RRM1",
+   "RPA1",
+   "RBX1",
+   "ARPC4",
+   "SF3B3"
+  ]
+ },
+ "curvature": {
+  "lam": 2.6996291760233517,
+  "calls": 80,
+  "or_calls": 0,
+  "top": [
+   "FBXW7",
+   "ELOB",
+   "EIF3I",
+   "RRM1",
+   "RPA1"
+  ]
+ }
+}

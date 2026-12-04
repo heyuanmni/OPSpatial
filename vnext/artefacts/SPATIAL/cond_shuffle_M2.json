@@ -1,0 +1,44 @@
+{
+ "d_self": {
+  "lam": 0.9042441737624808,
+  "calls": 74,
+  "or_calls": 0,
+  "ntcps_calls": 0,
+  "top": [
+   "RRM1",
+   "CFL1",
+   "KCTD10",
+   "RPA1",
+   "CAPZB",
+   "RBX1"
+  ]
+ },
+ "d_nbr": {
+  "lam": 7.431953655421719,
+  "calls": 41,
+  "or_calls": 0,
+  "ntcps_calls": 0,
+  "top": [
+   "DNM2",
+   "RBX1",
+   "ITGAV",
+   "CUL3",
+   "KCTD10",
+   "TLN1"
+  ]
+ },
+ "d_dens": {
+  "lam": 3.1780396831269653,
+  "calls": 52,
+  "or_calls": 0,
+  "ntcps_calls": 0,
+  "top": [
+   "RPA1",
+   "RRM1",
+   "RBX1",
+   "SF3B3",
+   "KCTD10",
+   "MCM10"
+  ]
+ }
+}

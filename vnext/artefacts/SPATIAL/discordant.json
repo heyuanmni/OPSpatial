@@ -1,0 +1,417 @@
+{
+ "gate": {
+  "z": 1.639,
+  "a": 0.07745441626328597,
+  "n": 554
+ },
+ "n_negative": 21,
+ "n_significant": 0,
+ "genes": [
+  {
+   "gene": "SMG1",
+   "cosine": -0.4549825999035087,
+   "null_mean": 0.043957119138903246,
+   "null_sd": 0.379647644260767,
+   "z": -1.3142178717160886,
+   "p": 0.105,
+   "autonomous_rms": 0.11166350135879587,
+   "spatial_rms_z": 1.8599331899289206,
+   "annotation": "SMG-1-UPF-ERF1-ERF3 complex (S",
+   "more_opposed_than_null": true
+  },
+  {
+   "gene": "SF3B4",
+   "cosine": -0.5325993163594528,
+   "null_mean": -0.12033231431409064,
+   "null_sd": 0.3657554525611328,
+   "z": -1.1271657036376113,
+   "p": 0.135,
+   "autonomous_rms": 0.1687238097589772,
+   "spatial_rms_z": 2.3085367124589333,
+   "annotation": "spliceosome/snRNP",
+   "more_opposed_than_null": true
+  },
+  {
+   "gene": "PBRM1",
+   "cosine": -0.3018084364539154,
+   "null_mean": -0.12069602744591165,
+   "null_sd": 0.36132965035520925,
+   "z": -0.501238713263523,
+   "p": 0.33,
+   "autonomous_rms": 0.10161225948972386,
+   "spatial_rms_z": 1.9935298067127702,
+   "annotation": "",
+   "more_opposed_than_null": true
+  },
+  {
+   "gene": "ECD",
+   "cosine": -0.15148482453222745,
+   "null_mean": -0.05509453440854479,
+   "null_sd": 0.38052984800381007,
+   "z": -0.2533054650754165,
+   "p": 0.425,
+   "autonomous_rms": 0.186556505783439,
+   "spatial_rms_z": 2.6802752960186726,
+   "annotation": "",
+   "more_opposed_than_null": true
+  },
+  {
+   "gene": "SNRPD1",
+   "cosine": -0.27025340034609624,
+   "null_mean": -0.20581849048987189,
+   "null_sd": 0.2977757732933569,
+   "z": -0.21638734791478698,
+   "p": 0.445,
+   "autonomous_rms": 0.2645956565688032,
+   "spatial_rms_z": 1.645377534466984,
+   "annotation": "spliceosome/snRNP",
+   "more_opposed_than_null": true
+  },
+  {
+   "gene": "WDR82",
+   "cosine": -0.13605692223027196,
+   "null_mean": -0.045615790763946264,
+   "null_sd": 0.47930497051710363,
+   "z": -0.18869224612620283,
+   "p": 0.46,
+   "autonomous_rms": 0.234291475273302,
+   "spatial_rms_z": 1.826051979989151,
+   "annotation": "",
+   "more_opposed_than_null": true
+  },
+  {
+   "gene": "KARS1",
+   "cosine": -0.12160960763666649,
+   "null_mean": -0.06264920475193138,
+   "null_sd": 0.39891954644417943,
+   "z": -0.14780023543665943,
+   "p": 0.495,
+   "autonomous_rms": 0.11903447749296642,
+   "spatial_rms_z": 1.6739296509601949,
+   "annotation": "Multiaminoacyl-tRNA synthetase",
+   "more_opposed_than_null": true
+  },
+  {
+   "gene": "LSM2",
+   "cosine": -0.22396389377135273,
+   "null_mean": -0.17279625050400022,
+   "null_sd": 0.36839005987901907,
+   "z": -0.13889528746827803,
+   "p": 0.46,
+   "autonomous_rms": 0.2149122111466889,
+   "spatial_rms_z": 2.603926473205287,
+   "annotation": "spliceosome/snRNP",
+   "more_opposed_than_null": true
+  },
+  {
+   "gene": "RUVBL1",
+   "cosine": -0.21751203139783087,
+   "null_mean": -0.19752978665194,
+   "null_sd": 0.38922645351929724,
+   "z": -0.051338352173178274,
+   "p": 0.535,
+   "autonomous_rms": 0.2157505199739303,
+   "spatial_rms_z": 1.7128309313468424,
+   "annotation": "INO80 chromatin remodeling com",
+   "more_opposed_than_null": true
+  },
+  {
+   "gene": "LSM4",
+   "cosine": -0.13181656941702802,
+   "null_mean": -0.143060159083337,
+   "null_sd": 0.38204830458370315,
+   "z": 0.029429759356112035,
+   "p": 0.565,
+   "autonomous_rms": 0.18035818311655816,
+   "spatial_rms_z": 2.4408554499198747,
+   "annotation": "spliceosome/snRNP",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "SNU13",
+   "cosine": -0.11479100126661419,
+   "null_mean": -0.14302787369784042,
+   "null_sd": 0.3185140857137437,
+   "z": 0.08865187976836728,
+   "p": 0.56,
+   "autonomous_rms": 0.33551438407382783,
+   "spatial_rms_z": 2.1224219080304607,
+   "annotation": "spliceosome/snRNP",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "TAF6L",
+   "cosine": -0.06525388559253599,
+   "null_mean": -0.148405310634452,
+   "null_sd": 0.3295250409686193,
+   "z": 0.2523371965829891,
+   "p": 0.625,
+   "autonomous_rms": 0.07952782740787034,
+   "spatial_rms_z": 1.8356098225560082,
+   "annotation": "",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "ETF1",
+   "cosine": -0.04629418108455816,
+   "null_mean": -0.16975817049936734,
+   "null_sd": 0.43787197186467924,
+   "z": 0.2819636728266424,
+   "p": 0.64,
+   "autonomous_rms": 0.2801027770040522,
+   "spatial_rms_z": 1.7443081889009255,
+   "annotation": "SMG-1-UPF-ERF1-ERF3 complex (S",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "PSMD6",
+   "cosine": -0.029653349750737957,
+   "null_mean": -0.15612730654590362,
+   "null_sd": 0.3610507745411814,
+   "z": 0.35029410186389187,
+   "p": 0.615,
+   "autonomous_rms": 0.26132536603791773,
+   "spatial_rms_z": 3.4416166431367703,
+   "annotation": "PA700 complex",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "PSMD1",
+   "cosine": -0.048154014438225944,
+   "null_mean": -0.2284261801190453,
+   "null_sd": 0.33699072409392566,
+   "z": 0.5349469667615364,
+   "p": 0.745,
+   "autonomous_rms": 0.19389991625364683,
+   "spatial_rms_z": 3.9960779445586354,
+   "annotation": "PA700 complex",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "PLRG1",
+   "cosine": -0.008211343153535135,
+   "null_mean": -0.19308580376715023,
+   "null_sd": 0.3233231451425905,
+   "z": 0.571794699485812,
+   "p": 0.7,
+   "autonomous_rms": 0.28703023184977805,
+   "spatial_rms_z": 2.8480600476465088,
+   "annotation": "spliceosome/snRNP",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "TICRR",
+   "cosine": -0.010270289875925587,
+   "null_mean": -0.2190023803015281,
+   "null_sd": 0.3372671758199796,
+   "z": 0.6188923956745075,
+   "p": 0.73,
+   "autonomous_rms": 0.5008681229595324,
+   "spatial_rms_z": 2.423094897736092,
+   "annotation": "",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "EFTUD2",
+   "cosine": -0.06373772068323322,
+   "null_mean": -0.2964641157325561,
+   "null_sd": 0.30863302408738424,
+   "z": 0.7540553890416806,
+   "p": 0.78,
+   "autonomous_rms": 0.43324911022610385,
+   "spatial_rms_z": 2.1820055224770303,
+   "annotation": "spliceosome/snRNP",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "SNRPG",
+   "cosine": -0.22173867372749503,
+   "null_mean": -0.4324104936802727,
+   "null_sd": 0.27561305077821596,
+   "z": 0.7643753420163834,
+   "p": 0.775,
+   "autonomous_rms": 0.541683399089255,
+   "spatial_rms_z": 2.9322287797624096,
+   "annotation": "spliceosome/snRNP",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "SNRPD3",
+   "cosine": -0.0043079700758458595,
+   "null_mean": -0.24999145885458307,
+   "null_sd": 0.31085836258994753,
+   "z": 0.7903390043356101,
+   "p": 0.8,
+   "autonomous_rms": 0.46191421089868123,
+   "spatial_rms_z": 2.3405350292058067,
+   "annotation": "spliceosome/snRNP",
+   "more_opposed_than_null": false
+  },
+  {
+   "gene": "SNRPD2",
+   "cosine": -0.015984337816587573,
+   "null_mean": -0.2564476539435671,
+   "null_sd": 0.29377832294844775,
+   "z": 0.8185196025139543,
+   "p": 0.77,
+   "autonomous_rms": 0.37600484065584727,
+   "spatial_rms_z": 2.6683886647924613,
+   "annotation": "spliceosome/snRNP",
+   "more_opposed_than_null": false
+  }
+ ],
+ "complexes": [
+  {
+   "complex": "Emerin complex 25",
+   "n": 4,
+   "cosine": 0.24949486630316883,
+   "null": -0.09593911697747572,
+   "z": 1.9634668674812057,
+   "p": 0.975
+  },
+  {
+   "complex": "Multiaminoacyl-tRNA synthetase",
+   "n": 4,
+   "cosine": 0.5423576894915619,
+   "null": -0.014193220283593053,
+   "z": 3.0592267304938066,
+   "p": 0.995
+  },
+  {
+   "complex": "CUL4B-DDB1-DTL-CSN complex",
+   "n": 4,
+   "cosine": 0.6299553546972056,
+   "null": -0.05107743439476785,
+   "z": 3.2020730048774264,
+   "p": 1.0
+  },
+  {
+   "complex": "CF IIAm complex (Cleavage factor IIAm complex)",
+   "n": 5,
+   "cosine": 0.716831944980884,
+   "null": 0.028782135321405226,
+   "z": 3.309442893504809,
+   "p": 1.0
+  },
+  {
+   "complex": "DSS1 complex",
+   "n": 4,
+   "cosine": 0.8221030414404151,
+   "null": -0.04929753975431995,
+   "z": 3.370277229965917,
+   "p": 1.0
+  },
+  {
+   "complex": "Arp2/3 protein complex",
+   "n": 4,
+   "cosine": 0.944591122254398,
+   "null": 0.055488220166919164,
+   "z": 3.4442897766895544,
+   "p": 1.0
+  },
+  {
+   "complex": "TRiC",
+   "n": 7,
+   "cosine": 0.5363718340608054,
+   "null": 0.0477334061296775,
+   "z": 3.531542964850997,
+   "p": 1.0
+  },
+  {
+   "complex": "LINC core complex",
+   "n": 4,
+   "cosine": 0.8338904022163052,
+   "null": 0.062338067739364435,
+   "z": 3.5695098948679966,
+   "p": 1.0
+  },
+  {
+   "complex": "COP9 signalosome variant 1",
+   "n": 5,
+   "cosine": 0.9062046936763688,
+   "null": 0.05335801224782159,
+   "z": 3.62396033317589,
+   "p": 1.0
+  },
+  {
+   "complex": "Integrator complex",
+   "n": 5,
+   "cosine": 0.8445722496483097,
+   "null": -0.01963429093755774,
+   "z": 3.676120841943832,
+   "p": 1.0
+  },
+  {
+   "complex": "spliceosome/snRNP (name-matched)",
+   "n": 25,
+   "cosine": 0.18620600173204827,
+   "null": -0.11634527497624916,
+   "z": 3.842317685008165,
+   "p": 1.0
+  },
+  {
+   "complex": "TNF-alpha/NF-kappa B signaling complex 6",
+   "n": 6,
+   "cosine": 0.8484602814193759,
+   "null": 0.15638524758642608,
+   "z": 3.892519965277298,
+   "p": 1.0
+  },
+  {
+   "complex": "SNW1 complex",
+   "n": 7,
+   "cosine": 0.6552541744740971,
+   "null": 0.014704051429820626,
+   "z": 4.269632642961909,
+   "p": 1.0
+  },
+  {
+   "complex": "RNA polymerase II core complex",
+   "n": 9,
+   "cosine": 0.8143083319017074,
+   "null": 0.0755258577340784,
+   "z": 4.878639371780731,
+   "p": 1.0
+  },
+  {
+   "complex": "20S proteasome",
+   "n": 13,
+   "cosine": 0.3987404767805226,
+   "null": -0.16993493952373812,
+   "z": 5.50560661928272,
+   "p": 1.0
+  },
+  {
+   "complex": "C complex spliceosome",
+   "n": 24,
+   "cosine": 0.3313218082319424,
+   "null": -0.10729467381204344,
+   "z": 5.659349508969635,
+   "p": 1.0
+  },
+  {
+   "complex": "PA700 complex",
+   "n": 17,
+   "cosine": 0.4876655619621148,
+   "null": -0.09275661872735387,
+   "z": 6.1750259469798126,
+   "p": 1.0
+  },
+  {
+   "complex": "40S ribosomal subunit, cytoplasmic",
+   "n": 28,
+   "cosine": 0.874748260767776,
+   "null": 0.19103874275056668,
+   "z": 6.513668876844071,
+   "p": 1.0
+  },
+  {
+   "complex": "TRBP containing complex (DICER, RPL7A, EIF6, MOV10 and subunits of the 60S ribosomal particle)",
+   "n": 16,
+   "cosine": 0.793407214642192,
+   "null": 0.14575184463746238,
+   "z": 6.862915177860926,
+   "p": 1.0
+  }
+ ]
+}

@@ -1,0 +1,657 @@
+{
+ "nperm": 80,
+ "zb": 3.5,
+ "rows": [
+  {
+   "fitness_sd": 0.0,
+   "density_beta": 0.0,
+   "n_cells": 94237,
+   "patch_size_sd": 2.737233540908938,
+   "naive": {
+    "fpr_gene": 0.0225,
+    "lam": 1.020464317435733,
+    "corr_absZ_clonesize": -0.10180430513170843
+   },
+   "+degree": {
+    "fpr_gene": 0.02,
+    "lam": 1.0203177092126963,
+    "corr_absZ_clonesize": -0.1000057610951828
+   },
+   "+clonesize": {
+    "fpr_gene": 0.02,
+    "lam": 1.0081714681325724,
+    "corr_absZ_clonesize": -0.06798335204118737
+   },
+   "corrected": {
+    "fpr_gene": 0.02,
+    "lam": 1.0119979026574417,
+    "corr_absZ_clonesize": -0.06906984739352764
+   }
+  },
+  {
+   "fitness_sd": 0.0,
+   "density_beta": 0.25,
+   "n_cells": 94416,
+   "patch_size_sd": 2.690100967502095,
+   "naive": {
+    "fpr_gene": 0.005,
+    "lam": 0.9315433187588396,
+    "corr_absZ_clonesize": -0.03957586824388187
+   },
+   "+degree": {
+    "fpr_gene": 0.0125,
+    "lam": 1.0545838741415499,
+    "corr_absZ_clonesize": -0.003668699692797988
+   },
+   "+clonesize": {
+    "fpr_gene": 0.005,
+    "lam": 0.9388013455878542,
+    "corr_absZ_clonesize": 0.010486057240615406
+   },
+   "corrected": {
+    "fpr_gene": 0.0125,
+    "lam": 1.0323579532782516,
+    "corr_absZ_clonesize": 0.09012005354693566
+   }
+  },
+  {
+   "fitness_sd": 0.0,
+   "density_beta": 0.5,
+   "n_cells": 94492,
+   "patch_size_sd": 2.6834146128753584,
+   "naive": {
+    "fpr_gene": 0.01,
+    "lam": 0.9828937984231367,
+    "corr_absZ_clonesize": 0.013191260630253894
+   },
+   "+degree": {
+    "fpr_gene": 0.0125,
+    "lam": 1.0347271799434423,
+    "corr_absZ_clonesize": -0.041824905614068736
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0125,
+    "lam": 0.9717221531499171,
+    "corr_absZ_clonesize": 0.022585302775589105
+   },
+   "corrected": {
+    "fpr_gene": 0.0125,
+    "lam": 1.0151705088422145,
+    "corr_absZ_clonesize": 0.008889552671547564
+   }
+  },
+  {
+   "fitness_sd": 0.0,
+   "density_beta": 1.0,
+   "n_cells": 93772,
+   "patch_size_sd": 2.633720762753087,
+   "naive": {
+    "fpr_gene": 0.0025,
+    "lam": 0.8922066481814289,
+    "corr_absZ_clonesize": -0.03223381883230329
+   },
+   "+degree": {
+    "fpr_gene": 0.0025,
+    "lam": 1.0274196411572076,
+    "corr_absZ_clonesize": 0.009322500758332901
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0025,
+    "lam": 0.9167726767549854,
+    "corr_absZ_clonesize": -0.033165347011299
+   },
+   "corrected": {
+    "fpr_gene": 0.0075,
+    "lam": 1.0248909858594875,
+    "corr_absZ_clonesize": 0.05814157129927708
+   }
+  },
+  {
+   "fitness_sd": 0.0,
+   "density_beta": 2.0,
+   "n_cells": 94143,
+   "patch_size_sd": 2.6721053974036706,
+   "naive": {
+    "fpr_gene": 0.005,
+    "lam": 1.1126159594784184,
+    "corr_absZ_clonesize": -0.034039386365008945
+   },
+   "+degree": {
+    "fpr_gene": 0.015,
+    "lam": 0.976949492411425,
+    "corr_absZ_clonesize": 0.02755772948761274
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0,
+    "lam": 1.1222524260597881,
+    "corr_absZ_clonesize": -0.009210222917660884
+   },
+   "corrected": {
+    "fpr_gene": 0.0125,
+    "lam": 0.9679518849834557,
+    "corr_absZ_clonesize": 0.021109354665751652
+   }
+  },
+  {
+   "fitness_sd": 0.15,
+   "density_beta": 0.0,
+   "n_cells": 94428,
+   "patch_size_sd": 2.8173599452681146,
+   "naive": {
+    "fpr_gene": 0.0175,
+    "lam": 0.944676846725498,
+    "corr_absZ_clonesize": -0.012492523348912408
+   },
+   "+degree": {
+    "fpr_gene": 0.0175,
+    "lam": 0.95460751329972,
+    "corr_absZ_clonesize": -0.01824968546530362
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0175,
+    "lam": 0.9519527346652327,
+    "corr_absZ_clonesize": 0.05822262889463923
+   },
+   "corrected": {
+    "fpr_gene": 0.0175,
+    "lam": 0.9450946069544995,
+    "corr_absZ_clonesize": 0.058866886545209024
+   }
+  },
+  {
+   "fitness_sd": 0.15,
+   "density_beta": 0.25,
+   "n_cells": 94333,
+   "patch_size_sd": 2.819560958036955,
+   "naive": {
+    "fpr_gene": 0.01,
+    "lam": 0.9823877345784524,
+    "corr_absZ_clonesize": -0.14781316478663717
+   },
+   "+degree": {
+    "fpr_gene": 0.02,
+    "lam": 1.0341010371604833,
+    "corr_absZ_clonesize": -0.12334392065593895
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0175,
+    "lam": 0.9688392217640462,
+    "corr_absZ_clonesize": 0.01170811546755292
+   },
+   "corrected": {
+    "fpr_gene": 0.0175,
+    "lam": 1.0386513386688463,
+    "corr_absZ_clonesize": -0.011638270842311083
+   }
+  },
+  {
+   "fitness_sd": 0.15,
+   "density_beta": 0.5,
+   "n_cells": 93457,
+   "patch_size_sd": 2.8479915546608368,
+   "naive": {
+    "fpr_gene": 0.0,
+    "lam": 1.0371301342755899,
+    "corr_absZ_clonesize": 0.010760467495524492
+   },
+   "+degree": {
+    "fpr_gene": 0.02,
+    "lam": 1.005087132402516,
+    "corr_absZ_clonesize": -0.10088862897062353
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0025,
+    "lam": 1.0277172690253835,
+    "corr_absZ_clonesize": 0.0925993461437568
+   },
+   "corrected": {
+    "fpr_gene": 0.0275,
+    "lam": 1.020878944815678,
+    "corr_absZ_clonesize": -0.024841879431955823
+   }
+  },
+  {
+   "fitness_sd": 0.15,
+   "density_beta": 1.0,
+   "n_cells": 94076,
+   "patch_size_sd": 2.8057445835537687,
+   "naive": {
+    "fpr_gene": 0.0075,
+    "lam": 1.1311861412754944,
+    "corr_absZ_clonesize": -0.013148380867568473
+   },
+   "+degree": {
+    "fpr_gene": 0.025,
+    "lam": 1.0504128287075265,
+    "corr_absZ_clonesize": -0.1414277826493689
+   },
+   "+clonesize": {
+    "fpr_gene": 0.005,
+    "lam": 1.0534858428009894,
+    "corr_absZ_clonesize": 0.0009811972659857656
+   },
+   "corrected": {
+    "fpr_gene": 0.0275,
+    "lam": 1.0783352607079908,
+    "corr_absZ_clonesize": -0.03037258355232892
+   }
+  },
+  {
+   "fitness_sd": 0.15,
+   "density_beta": 2.0,
+   "n_cells": 93766,
+   "patch_size_sd": 2.8496334984132177,
+   "naive": {
+    "fpr_gene": 0.005,
+    "lam": 1.0330727186852295,
+    "corr_absZ_clonesize": 0.013893424091879337
+   },
+   "+degree": {
+    "fpr_gene": 0.0175,
+    "lam": 1.071501716444504,
+    "corr_absZ_clonesize": -0.0914193774062168
+   },
+   "+clonesize": {
+    "fpr_gene": 0.005,
+    "lam": 0.9764412845432792,
+    "corr_absZ_clonesize": 0.05562825942849425
+   },
+   "corrected": {
+    "fpr_gene": 0.02,
+    "lam": 1.0673142866827838,
+    "corr_absZ_clonesize": -0.052844699559996745
+   }
+  },
+  {
+   "fitness_sd": 0.3,
+   "density_beta": 0.0,
+   "n_cells": 94615,
+   "patch_size_sd": 3.269219889173318,
+   "naive": {
+    "fpr_gene": 0.0125,
+    "lam": 1.0465443186426917,
+    "corr_absZ_clonesize": -0.15998748614631889
+   },
+   "+degree": {
+    "fpr_gene": 0.015,
+    "lam": 1.0428856127979413,
+    "corr_absZ_clonesize": -0.1645302739082518
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0175,
+    "lam": 1.0810728050583736,
+    "corr_absZ_clonesize": -0.033841406306761905
+   },
+   "corrected": {
+    "fpr_gene": 0.0175,
+    "lam": 1.0772430557096297,
+    "corr_absZ_clonesize": -0.033606935607723716
+   }
+  },
+  {
+   "fitness_sd": 0.3,
+   "density_beta": 0.25,
+   "n_cells": 93506,
+   "patch_size_sd": 3.220015120765621,
+   "naive": {
+    "fpr_gene": 0.0275,
+    "lam": 1.011342765166092,
+    "corr_absZ_clonesize": -0.1647193383449136
+   },
+   "+degree": {
+    "fpr_gene": 0.005,
+    "lam": 0.9130529909510244,
+    "corr_absZ_clonesize": -0.14365522969899383
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0125,
+    "lam": 0.9980544974264328,
+    "corr_absZ_clonesize": -0.015734752844894524
+   },
+   "corrected": {
+    "fpr_gene": 0.0075,
+    "lam": 0.9541060569268195,
+    "corr_absZ_clonesize": 0.02467491923376215
+   }
+  },
+  {
+   "fitness_sd": 0.3,
+   "density_beta": 0.5,
+   "n_cells": 93967,
+   "patch_size_sd": 3.2008170899880874,
+   "naive": {
+    "fpr_gene": 0.0125,
+    "lam": 1.0747435449930594,
+    "corr_absZ_clonesize": -0.14079911799268147
+   },
+   "+degree": {
+    "fpr_gene": 0.0175,
+    "lam": 1.0052219071605475,
+    "corr_absZ_clonesize": -0.12621552049681134
+   },
+   "+clonesize": {
+    "fpr_gene": 0.01,
+    "lam": 0.9732475296448685,
+    "corr_absZ_clonesize": -0.04643769120789702
+   },
+   "corrected": {
+    "fpr_gene": 0.025,
+    "lam": 1.0198025772231305,
+    "corr_absZ_clonesize": 0.02749814900718809
+   }
+  },
+  {
+   "fitness_sd": 0.3,
+   "density_beta": 1.0,
+   "n_cells": 92407,
+   "patch_size_sd": 3.21505172496556,
+   "naive": {
+    "fpr_gene": 0.0075,
+    "lam": 1.0713071107736094,
+    "corr_absZ_clonesize": -0.07470744374427608
+   },
+   "+degree": {
+    "fpr_gene": 0.0125,
+    "lam": 1.003611646983858,
+    "corr_absZ_clonesize": -0.1246121882918349
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0025,
+    "lam": 1.0038649930655372,
+    "corr_absZ_clonesize": 0.039816601027140165
+   },
+   "corrected": {
+    "fpr_gene": 0.0075,
+    "lam": 1.0089419074444375,
+    "corr_absZ_clonesize": 0.025999802560955562
+   }
+  },
+  {
+   "fitness_sd": 0.3,
+   "density_beta": 2.0,
+   "n_cells": 94319,
+   "patch_size_sd": 3.3624125163568785,
+   "naive": {
+    "fpr_gene": 0.0,
+    "lam": 1.0278924345606413,
+    "corr_absZ_clonesize": -0.08818348302539021
+   },
+   "+degree": {
+    "fpr_gene": 0.0125,
+    "lam": 0.972058231038768,
+    "corr_absZ_clonesize": -0.12636630042014102
+   },
+   "+clonesize": {
+    "fpr_gene": 0.005,
+    "lam": 0.890656997451888,
+    "corr_absZ_clonesize": 0.06567110839122818
+   },
+   "corrected": {
+    "fpr_gene": 0.0175,
+    "lam": 1.0051189427423857,
+    "corr_absZ_clonesize": -0.03471928860416037
+   }
+  },
+  {
+   "fitness_sd": 0.5,
+   "density_beta": 0.0,
+   "n_cells": 95377,
+   "patch_size_sd": 3.992811385279162,
+   "naive": {
+    "fpr_gene": 0.0125,
+    "lam": 0.9309951560922095,
+    "corr_absZ_clonesize": -0.2570101477131879
+   },
+   "+degree": {
+    "fpr_gene": 0.01,
+    "lam": 0.9306405662334342,
+    "corr_absZ_clonesize": -0.25822515638910976
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0175,
+    "lam": 1.011443763184319,
+    "corr_absZ_clonesize": -0.03663054281498432
+   },
+   "corrected": {
+    "fpr_gene": 0.0175,
+    "lam": 1.003849805033482,
+    "corr_absZ_clonesize": -0.034731154252162104
+   }
+  },
+  {
+   "fitness_sd": 0.5,
+   "density_beta": 0.25,
+   "n_cells": 97375,
+   "patch_size_sd": 3.8685074523769005,
+   "naive": {
+    "fpr_gene": 0.01,
+    "lam": 1.0602035179674827,
+    "corr_absZ_clonesize": -0.19096075695909134
+   },
+   "+degree": {
+    "fpr_gene": 0.01,
+    "lam": 0.9615700864958139,
+    "corr_absZ_clonesize": -0.15612878318373938
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0025,
+    "lam": 0.9772855175695082,
+    "corr_absZ_clonesize": -0.029203646267524353
+   },
+   "corrected": {
+    "fpr_gene": 0.0125,
+    "lam": 1.0112556605723,
+    "corr_absZ_clonesize": -0.0010081020353405565
+   }
+  },
+  {
+   "fitness_sd": 0.5,
+   "density_beta": 0.5,
+   "n_cells": 96256,
+   "patch_size_sd": 3.867843783265866,
+   "naive": {
+    "fpr_gene": 0.0225,
+    "lam": 1.1740849328912533,
+    "corr_absZ_clonesize": -0.16144302459870402
+   },
+   "+degree": {
+    "fpr_gene": 0.015,
+    "lam": 0.9776829642399241,
+    "corr_absZ_clonesize": -0.23679172157449013
+   },
+   "+clonesize": {
+    "fpr_gene": 0.015,
+    "lam": 0.9998557298498353,
+    "corr_absZ_clonesize": -0.030853597895919377
+   },
+   "corrected": {
+    "fpr_gene": 0.015,
+    "lam": 1.0380837548588315,
+    "corr_absZ_clonesize": -0.027255345862071876
+   }
+  },
+  {
+   "fitness_sd": 0.5,
+   "density_beta": 1.0,
+   "n_cells": 93340,
+   "patch_size_sd": 3.923198429822383,
+   "naive": {
+    "fpr_gene": 0.0075,
+    "lam": 1.197342096160694,
+    "corr_absZ_clonesize": -0.23178378960146592
+   },
+   "+degree": {
+    "fpr_gene": 0.01,
+    "lam": 0.9683015038313193,
+    "corr_absZ_clonesize": -0.07261391795122611
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0025,
+    "lam": 0.9749269107586487,
+    "corr_absZ_clonesize": -0.06684618980676502
+   },
+   "corrected": {
+    "fpr_gene": 0.0075,
+    "lam": 1.026194995422231,
+    "corr_absZ_clonesize": 0.11379520815064358
+   }
+  },
+  {
+   "fitness_sd": 0.5,
+   "density_beta": 2.0,
+   "n_cells": 96856,
+   "patch_size_sd": 3.970531591084177,
+   "naive": {
+    "fpr_gene": 0.0075,
+    "lam": 1.2116803886412142,
+    "corr_absZ_clonesize": -0.17567932688514698
+   },
+   "+degree": {
+    "fpr_gene": 0.0075,
+    "lam": 0.9159510717597275,
+    "corr_absZ_clonesize": -0.19095431453819053
+   },
+   "+clonesize": {
+    "fpr_gene": 0.005,
+    "lam": 1.0352471804288879,
+    "corr_absZ_clonesize": 0.032026923698582545
+   },
+   "corrected": {
+    "fpr_gene": 0.015,
+    "lam": 0.9845286396829206,
+    "corr_absZ_clonesize": -0.05598003785281459
+   }
+  },
+  {
+   "fitness_sd": 0.8,
+   "density_beta": 0.0,
+   "n_cells": 101255,
+   "patch_size_sd": 5.012429491923497,
+   "naive": {
+    "fpr_gene": 0.02,
+    "lam": 0.8694263243966077,
+    "corr_absZ_clonesize": -0.2671658517856519
+   },
+   "+degree": {
+    "fpr_gene": 0.02,
+    "lam": 0.8565663828493968,
+    "corr_absZ_clonesize": -0.2736327769043288
+   },
+   "+clonesize": {
+    "fpr_gene": 0.02,
+    "lam": 0.9982867689583053,
+    "corr_absZ_clonesize": 0.0017258571253946633
+   },
+   "corrected": {
+    "fpr_gene": 0.02,
+    "lam": 1.0016372230287374,
+    "corr_absZ_clonesize": -0.002781584057279573
+   }
+  },
+  {
+   "fitness_sd": 0.8,
+   "density_beta": 0.25,
+   "n_cells": 101613,
+   "patch_size_sd": 4.994482389483689,
+   "naive": {
+    "fpr_gene": 0.015,
+    "lam": 1.1229560473656484,
+    "corr_absZ_clonesize": -0.3471619815465977
+   },
+   "+degree": {
+    "fpr_gene": 0.005,
+    "lam": 0.8534592807541044,
+    "corr_absZ_clonesize": -0.32093082057135597
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0025,
+    "lam": 0.9370019639012981,
+    "corr_absZ_clonesize": -0.03813815448118547
+   },
+   "corrected": {
+    "fpr_gene": 0.0025,
+    "lam": 0.9394135433835097,
+    "corr_absZ_clonesize": -0.060745945153914634
+   }
+  },
+  {
+   "fitness_sd": 0.8,
+   "density_beta": 0.5,
+   "n_cells": 103025,
+   "patch_size_sd": 5.127821258587814,
+   "naive": {
+    "fpr_gene": 0.015,
+    "lam": 1.1953723279875592,
+    "corr_absZ_clonesize": -0.2955188392467054
+   },
+   "+degree": {
+    "fpr_gene": 0.0075,
+    "lam": 0.9145997403948057,
+    "corr_absZ_clonesize": -0.28273452741092797
+   },
+   "+clonesize": {
+    "fpr_gene": 0.005,
+    "lam": 1.0306204059477129,
+    "corr_absZ_clonesize": 0.01131158236246509
+   },
+   "corrected": {
+    "fpr_gene": 0.015,
+    "lam": 1.0637799668575403,
+    "corr_absZ_clonesize": 0.008047652346972928
+   }
+  },
+  {
+   "fitness_sd": 0.8,
+   "density_beta": 1.0,
+   "n_cells": 97956,
+   "patch_size_sd": 5.1182415134389645,
+   "naive": {
+    "fpr_gene": 0.0125,
+    "lam": 1.1278015963852341,
+    "corr_absZ_clonesize": -0.2569592918898166
+   },
+   "+degree": {
+    "fpr_gene": 0.01,
+    "lam": 0.829808731258389,
+    "corr_absZ_clonesize": -0.356492652357839
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0025,
+    "lam": 0.9500346442591969,
+    "corr_absZ_clonesize": -0.045816821682752897
+   },
+   "corrected": {
+    "fpr_gene": 0.01,
+    "lam": 0.948850820658528,
+    "corr_absZ_clonesize": -0.13824668993167932
+   }
+  },
+  {
+   "fitness_sd": 0.8,
+   "density_beta": 2.0,
+   "n_cells": 99097,
+   "patch_size_sd": 5.138666722863715,
+   "naive": {
+    "fpr_gene": 0.02,
+    "lam": 1.1502028168402203,
+    "corr_absZ_clonesize": -0.3003592666617153
+   },
+   "+degree": {
+    "fpr_gene": 0.005,
+    "lam": 0.8102299975016174,
+    "corr_absZ_clonesize": -0.22983419395685822
+   },
+   "+clonesize": {
+    "fpr_gene": 0.0075,
+    "lam": 0.9578547943530569,
+    "corr_absZ_clonesize": 0.0019380140203211172
+   },
+   "corrected": {
+    "fpr_gene": 0.005,
+    "lam": 0.9490284787815968,
+    "corr_absZ_clonesize": -0.0952783455293271
+   }
+  }
+ ],
+ "note": "Sweep over gene-specific fitness spread (which creates clone-size variation) and outcome-density coupling. No true spillover anywhere, so every call is a false positive and the FPR is the artefact."
+}

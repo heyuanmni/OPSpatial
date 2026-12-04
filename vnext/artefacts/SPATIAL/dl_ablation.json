@@ -1,0 +1,49 @@
+{
+ "reference_linear_corumAP": 0.04864553335611794,
+ "rows": [
+  {
+   "variant": "full",
+   "corumAP": 0.006176477566866045,
+   "meanAP": 0.0074856433113829795,
+   "OR_percentile": 66.61386138613861,
+   "valid": false
+  },
+  {
+   "variant": "no_degree",
+   "corumAP": 0.019230484125898895,
+   "meanAP": 0.016564051492942298,
+   "OR_percentile": 51.722772277227726,
+   "valid": true
+  },
+  {
+   "variant": "no_tile",
+   "corumAP": 0.011457949776570995,
+   "meanAP": 0.01175502044914705,
+   "OR_percentile": 62.4950495049505,
+   "valid": true
+  },
+  {
+   "variant": "no_adv",
+   "corumAP": 0.04316924330500353,
+   "meanAP": 0.03471867999237964,
+   "OR_percentile": 51.54455445544555,
+   "valid": true
+  },
+  {
+   "variant": "no_perm",
+   "corumAP": 0.00693627345401249,
+   "meanAP": 0.008279771696636158,
+   "OR_percentile": 43.64356435643565,
+   "valid": true
+  },
+  {
+   "variant": "linear",
+   "corumAP": 0.04321692854158867,
+   "meanAP": 0.03462375853496385,
+   "OR_percentile": 48.32673267326732,
+   "valid": true
+  }
+ ],
+ "conclusion": "downstream DL does not beat the linear estimator (best DL 0.043 < linear 0.049); invariance machinery suppresses the weak signal without leakage-driven gains; the minimized effective model = degree-norm + tile-center (= the linear estimator). Ceiling is the encoder vocabulary, not the interaction model.",
+ "minimized_effective_model": "degree_norm + tile_center (no adversary, no permutation-contrastive)"
+}

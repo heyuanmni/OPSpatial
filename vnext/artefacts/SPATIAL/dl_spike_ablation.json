@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "variant": "full",
+   "auc": 0.583,
+   "power": 0.01,
+   "OR_pct": 55,
+   "calib": "OK"
+  },
+  {
+   "variant": "no_adv",
+   "auc": 0.674,
+   "power": 0.04,
+   "OR_pct": 64,
+   "calib": "OK"
+  },
+  {
+   "variant": "linear",
+   "auc": 0.673,
+   "power": 0.04,
+   "OR_pct": 64,
+   "calib": "OK"
+  },
+  {
+   "variant": "no_degree",
+   "auc": 0.618,
+   "power": 0.01,
+   "OR_pct": 57,
+   "calib": "OK"
+  },
+  {
+   "variant": "no_perm",
+   "auc": 0.585,
+   "power": 0.01,
+   "OR_pct": 45,
+   "calib": "OK"
+  },
+  {
+   "variant": "no_tile",
+   "auc": 0.578,
+   "power": 0.01,
+   "OR_pct": 75,
+   "calib": "HIGH"
+  }
+ ],
+ "criterion": "spike-in detection AUC + OR-control calibration (delta=0.1, channel 0, 200 senders)",
+ "conclusion": "DL model UNDERpowered vs linear (best AUC 0.67 vs linear 97% power at same effect); adversary+perm HURT detection without calibration benefit; tile-centering load-bearing for calibration; minimized effective model = degree+tile = the linear estimator. Downstream DL does not beat linear by any criterion (mAP, spike detection, cross-lab)."
+}

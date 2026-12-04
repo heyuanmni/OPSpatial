@@ -1,0 +1,158 @@
+{
+ "d_self|pca": {
+  "norm": {
+   "lam": 0.5450107550257147,
+   "calls": 97,
+   "or_calls": 0,
+   "top": [
+    "KCTD10",
+    "CAPZB",
+    "CFL1",
+    "ARPC4",
+    "RRM1"
+   ]
+  },
+  "whitened": {
+   "lam": 0.5219902831779245,
+   "calls": 85,
+   "or_calls": 0,
+   "top": [
+    "RRM1",
+    "RPA1",
+    "CFL1",
+    "KCTD10",
+    "CAPZB"
+   ]
+  }
+ },
+ "d_self|dl_m1n": {
+  "norm": {
+   "lam": 0.6736186419233268,
+   "calls": 79,
+   "or_calls": 0,
+   "top": [
+    "CFL1",
+    "RBX1",
+    "KCTD10",
+    "RRM1",
+    "CAPZB"
+   ]
+  },
+  "whitened": {
+   "lam": 0.8918206174208831,
+   "calls": 88,
+   "or_calls": 0,
+   "top": [
+    "RRM1",
+    "CFL1",
+    "CAPZB",
+    "RBX1",
+    "HMGCS1"
+   ]
+  }
+ },
+ "d_self|dl_m1d": {
+  "norm": {
+   "lam": 0.5863051100657736,
+   "calls": 89,
+   "or_calls": 0,
+   "top": [
+    "KCTD10",
+    "NCKAP1",
+    "CFL1",
+    "ITGAV",
+    "RBX1"
+   ]
+  },
+  "whitened": {
+   "lam": 0.6140110172307423,
+   "calls": 82,
+   "or_calls": 0,
+   "top": [
+    "RRM1",
+    "CAPZB",
+    "CFL1",
+    "RPA1",
+    "RBX1"
+   ]
+  }
+ },
+ "d_nbr|pca": {
+  "norm": {
+   "lam": 0.7848807326007208,
+   "calls": 56,
+   "or_calls": 0,
+   "top": [
+    "DNM2",
+    "ITGAV",
+    "KCTD10",
+    "CUL3",
+    "FBXW7"
+   ]
+  },
+  "whitened": {
+   "lam": 0.49971540195889064,
+   "calls": 38,
+   "or_calls": 0,
+   "top": [
+    "RBX1",
+    "DNM2",
+    "RRM1",
+    "ITGAV",
+    "CFL1"
+   ]
+  }
+ },
+ "d_nbr|dl_m1n": {
+  "norm": {
+   "lam": 2.3579503267346227,
+   "calls": 54,
+   "or_calls": 0,
+   "top": [
+    "RBX1",
+    "DNM2",
+    "ITGAV",
+    "KCTD10",
+    "PSMC6"
+   ]
+  },
+  "whitened": {
+   "lam": 5.505685833428525,
+   "calls": 54,
+   "or_calls": 0,
+   "top": [
+    "RBX1",
+    "CFL1",
+    "DNM2",
+    "KCTD10",
+    "CAPZB"
+   ]
+  }
+ },
+ "d_nbr|dl_m1d": {
+  "norm": {
+   "lam": 0.541557097599787,
+   "calls": 56,
+   "or_calls": 0,
+   "top": [
+    "DNM2",
+    "RBX1",
+    "CUL3",
+    "ITGAV",
+    "KCTD10"
+   ]
+  },
+  "whitened": {
+   "lam": 0.7297581802315318,
+   "calls": 53,
+   "or_calls": 0,
+   "top": [
+    "RBX1",
+    "CFL1",
+    "DNM2",
+    "CAPZB",
+    "RRM1"
+   ]
+  }
+ }
+}

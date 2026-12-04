@@ -1,0 +1,154 @@
+{
+ "frozen_at": "2026-09-22T06:23:24",
+ "git_commit": "26949b23355ef3f052c09395f4e7bd64a15eee53",
+ "purpose": "Every vNext choice fixed on Funk BEFORE the PERISCOPE transfer arm was built or run. PERISCOPE is therefore confirmatory, not a second chance at selection.",
+ "phenotype": {
+  "representation": "X40_total",
+  "n_intrinsic_features": 137,
+  "npc": 40,
+  "excluded_neighbourhood_features": [
+   "nucleus_number_neighbors_1",
+   "nucleus_percent_touching_1",
+   "nucleus_first_neighbor_distance",
+   "nucleus_second_neighbor_distance",
+   "nucleus_angle_between_neighbors",
+   "cell_number_neighbors_1",
+   "cell_percent_touching_1",
+   "cell_first_neighbor_distance",
+   "cell_second_neighbor_distance",
+   "cell_angle_between_neighbors"
+  ],
+  "dead_features_dropped": [
+   "nucleus_euler_number"
+  ],
+  "winsor": 0.001,
+  "radial_basis": "cubic in r/1000, tile-demeaned",
+  "frozen_on_train_plates": [
+   "20200202_6W-LaC024A",
+   "20200202_6W-LaC024B",
+   "20200202_6W-LaC024C",
+   "20200202_6W-LaC024D"
+  ],
+  "pca_refit_per_fold": false
+ },
+ "residualisation": {
+  "mode": "xfit",
+  "folds": "leave-one-plate-out",
+  "nfold": 8,
+  "kappa_gene": 50.0,
+  "kappa_guide": 50.0,
+  "covariates_allowed": "own guide, gene fallback, technical only"
+ },
+ "bands_um": [
+  [
+   0.0,
+   15.94
+  ],
+  [
+   15.94,
+   23.9
+  ],
+  [
+   23.9,
+   31.87
+  ]
+ ],
+ "px_um": 0.2125,
+ "clone_weights": {
+  "modes": [
+   "hard_clone",
+   "known_lineage",
+   "adaptive"
+  ],
+  "primary": "hard_clone",
+  "kappa_q": 200.0,
+  "size_edges": [
+   1,
+   2,
+   3,
+   5,
+   9,
+   17
+  ],
+  "wellmixed_fold_rule": 2.0
+ },
+ "joint": {
+  "alpha_ridge": 3.0,
+  "alpha_range": 0.1,
+  "selected_by": "held-out-plate predictive SSE from sufficient statistics only",
+  "never_selected_on": [
+   "CORUM",
+   "STRING",
+   "OR controls",
+   "test plates"
+  ]
+ },
+ "inference": {
+  "nperm": 100,
+  "nulls": [
+   "block",
+   "stratified"
+  ],
+  "seed_block": 21100,
+  "seed_stratified": 21200,
+  "marginal": "exact",
+  "joint": "approximate (frozen information matrix)"
+ },
+ "evaluation": {
+  "arms": [
+   "A",
+   "S",
+   "A+S",
+   "Sperp",
+   "A+Sperp",
+   "A+O",
+   "A+S+O"
+  ],
+  "priors": [
+   "corum_pairs_filtered_inlib",
+   "corum_pairs_all_human_inlib",
+   "string_700_inlib",
+   "string_900_inlib",
+   "string_950_inlib",
+   "stringch_experimental_inlib",
+   "stringch_database_inlib",
+   "stringch_coexpression_inlib",
+   "stringch_textmining_inlib"
+  ],
+  "nfold": 5,
+  "folds": "complex-disjoint",
+  "weight_grid": [
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5
+  ],
+  "weight_tuned_on": "training genes only",
+  "bootstrap_unit": "query gene",
+  "negatives": "degree-matched",
+  "boot_seed": 20260915
+ },
+ "admission": {
+  "min_contact_pairs": 50,
+  "excluded_from_real": [
+   "OR cutting controls",
+   "nontargeting"
+  ]
+ },
+ "code_hashes": {
+  "vn_common.py": "288def9ea9e4b0d0",
+  "vn_pheno.py": "a198057c68de2920",
+  "vn_resid.py": "63202aa385b64551",
+  "vn_q.py": "27f9f78f98a36bca",
+  "vn_exposure.py": "f5ddf019a25aff2a",
+  "vn_joint.py": "2aef9352df2fe847",
+  "vn_perm.py": "9a65e4c70ef5ce01",
+  "vn_kernels.py": "6941496fcc2fa44b",
+  "vn_signature.py": "5e39cac85f2e1aae",
+  "vn_eval.py": "3fcfa8ef8f61528c",
+  "vn_stats.py": "a2440be28e1fb93f",
+  "vn_sim.py": "43da5f83413669ed"
+ },
+ "causal_grade": "design-calibrated spatial response"
+}

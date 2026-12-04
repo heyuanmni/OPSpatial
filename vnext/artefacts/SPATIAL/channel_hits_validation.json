@@ -1,0 +1,88 @@
+{
+ "dapi": {
+  "n_hits": 562,
+  "n_in_basis": 543,
+  "mean_cosine": 0.062306822015158275,
+  "frac_concordant": 0.5580110497237569,
+  "rotation_null_z": 3.7245306121185475,
+  "channel_cosine": {
+   "shape": 0.04093537478942068,
+   "dna": 0.08084087629507791,
+   "actin": 0.0702451069959284
+  }
+ },
+ "tubulin": {
+  "n_hits": 670,
+  "n_in_basis": 652,
+  "mean_cosine": 0.06469960246814455,
+  "frac_concordant": 0.5705521472392638,
+  "rotation_null_z": 4.123107554552379,
+  "channel_cosine": {
+   "shape": 0.045088895562873224,
+   "dna": 0.07356809687484171,
+   "actin": 0.05515049423753097
+  }
+ },
+ "phalloidin": {
+  "n_hits": 760,
+  "n_in_basis": 738,
+  "mean_cosine": 0.08657678261202789,
+  "frac_concordant": 0.575880758807588,
+  "rotation_null_z": 5.369713993258255,
+  "channel_cosine": {
+   "shape": 0.026990474184021538,
+   "dna": 0.07226143243445239,
+   "actin": 0.09881004699970397
+  }
+ },
+ "shape": {
+  "n_hits": 621,
+  "n_in_basis": 604,
+  "mean_cosine": 0.06949979133695645,
+  "frac_concordant": 0.5745033112582781,
+  "rotation_null_z": 4.595829553104647,
+  "channel_cosine": {
+   "shape": 0.044707735869911794,
+   "dna": 0.09796741245851698,
+   "actin": 0.06793496075548361
+  }
+ },
+ "union_all_channels": {
+  "n_hits": 819,
+  "n_in_basis": 799,
+  "mean_cosine": 0.0677931519599994,
+  "frac_concordant": 0.5632040050062578,
+  "rotation_null_z": 4.688280648770315,
+  "channel_cosine": {
+   "shape": 0.015208651357884819,
+   "dna": 0.06847612253440978,
+   "actin": 0.06997137083816099
+  }
+ },
+ "_overlap": {
+  "dapi": {
+   "dapi": 562,
+   "tubulin": 347,
+   "phalloidin": 329,
+   "shape": 302
+  },
+  "tubulin": {
+   "dapi": 347,
+   "tubulin": 670,
+   "phalloidin": 438,
+   "shape": 342
+  },
+  "phalloidin": {
+   "dapi": 329,
+   "tubulin": 438,
+   "phalloidin": 760,
+   "shape": 325
+  },
+  "shape": {
+   "dapi": 302,
+   "tubulin": 342,
+   "phalloidin": 325,
+   "shape": 621
+  }
+ }
+}
