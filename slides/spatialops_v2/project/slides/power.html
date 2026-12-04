@@ -1,0 +1,52 @@
+<section id="power" data-transition="fade" style="background:#F6F7F9;color:#0F1B2D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:30px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="font-size:58px;font-weight:600;line-height:1.1">Power against planted sender effects</h2>
+<p style="font-size:28px;color:#4A5568">2,500 genes spiked as the model parameterises a sender effect: 5 magnitudes &times; 5 support quintiles &times; 100 genes</p>
+</div>
+<div style="display:flex;gap:44px;align-items:flex-start">
+<div style="width:1000px;position:relative;height:400px">
+<svg aria-label="Detection rate against planted sender magnitude for three estimators; the learned encoder leads at every magnitude" width="1000" height="360" viewBox="0 0 1000 360">
+<line x1="110" y1="20" x2="940" y2="20" stroke="#E4E8ED" stroke-width="1"/>
+<line x1="110" y1="95" x2="940" y2="95" stroke="#E4E8ED" stroke-width="1"/>
+<line x1="110" y1="170" x2="940" y2="170" stroke="#E4E8ED" stroke-width="1"/>
+<line x1="110" y1="245" x2="940" y2="245" stroke="#E4E8ED" stroke-width="1"/>
+<line x1="525" y1="20" x2="525" y2="320" stroke="#C3CCD7" stroke-width="1.5" stroke-dasharray="3 5"/>
+<line x1="110" y1="80" x2="940" y2="80" stroke="#8C99A8" stroke-width="1.5" stroke-dasharray="6 6"/>
+<line x1="110" y1="320" x2="940" y2="320" stroke="#5C6B7E" stroke-width="2"/>
+<polyline points="110,311 318,293 525,185 733,47 940,20" fill="none" stroke="#9AA6B5" stroke-width="4"/>
+<polyline points="110,305 318,230 525,71 733,23 940,20" fill="none" stroke="#8FB4E8" stroke-width="4"/>
+<polyline points="110,293 318,197 525,44 733,20 940,20" fill="none" stroke="#2F6FD0" stroke-width="5"/>
+<circle cx="110" cy="311" r="6" fill="#9AA6B5"/><circle cx="318" cy="293" r="6" fill="#9AA6B5"/><circle cx="525" cy="185" r="7" fill="#9AA6B5"/><circle cx="733" cy="47" r="6" fill="#9AA6B5"/><circle cx="940" cy="20" r="6" fill="#9AA6B5"/>
+<circle cx="110" cy="305" r="6" fill="#8FB4E8"/><circle cx="318" cy="230" r="6" fill="#8FB4E8"/><circle cx="525" cy="71" r="7" fill="#8FB4E8"/><circle cx="733" cy="23" r="6" fill="#8FB4E8"/><circle cx="940" cy="20" r="6" fill="#8FB4E8"/>
+<circle cx="110" cy="293" r="6" fill="#2F6FD0"/><circle cx="318" cy="197" r="6" fill="#2F6FD0"/><circle cx="525" cy="44" r="9" fill="#2F6FD0"/><circle cx="733" cy="20" r="6" fill="#2F6FD0"/><circle cx="940" cy="20" r="6" fill="#2F6FD0"/>
+</svg>
+<p style="position:absolute;left:0px;top:8px;width:95px;text-align:right;font-size:24px;color:#7F8EA3">100%</p>
+<p style="position:absolute;left:0px;top:158px;width:95px;text-align:right;font-size:24px;color:#7F8EA3">50%</p>
+<p style="position:absolute;left:0px;top:308px;width:95px;text-align:right;font-size:24px;color:#7F8EA3">0%</p>
+<p style="position:absolute;left:124px;top:46px;width:260px;font-size:24px;color:#5C6B7E">80% power</p>
+<p style="position:absolute;left:50px;top:332px;width:120px;text-align:center;font-size:25px;color:#4A5568">0.25&times;</p>
+<p style="position:absolute;left:258px;top:332px;width:120px;text-align:center;font-size:25px;color:#4A5568">0.5&times;</p>
+<p style="position:absolute;left:465px;top:332px;width:120px;text-align:center;font-size:25px;font-weight:600;color:#0F1B2D">1&times;</p>
+<p style="position:absolute;left:673px;top:332px;width:120px;text-align:center;font-size:25px;color:#4A5568">2&times;</p>
+<p style="position:absolute;left:880px;top:332px;width:120px;text-align:center;font-size:25px;color:#4A5568">4&times;</p>
+<p style="position:absolute;left:110px;top:366px;width:860px;font-size:24px;color:#7F8EA3">Planted magnitude, as a multiple of the median real sender effect. Raw-planted arm.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<p style="font-size:26px;color:#2F6FD0;font-weight:600">&#9632;&nbsp; M1n, rank-64 bottleneck</p>
+<p style="font-size:26px;color:#6E97D4;font-weight:600">&#9632;&nbsp; M1d, full-rank gene effects</p>
+<p style="font-size:26px;color:#7F8EA3;font-weight:600">&#9632;&nbsp; Linear baseline, 40 PCs</p>
+</div>
+<div style="background:#FFFFFF;padding:28px;border:2px solid #2F6FD0;border-radius:14px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:28px;font-weight:600">At 1&times; the real effect</h3>
+<p style="font-size:26px;color:#4A5568;line-height:1.4">92% detected against the baseline's 45%, with lower false discovery (0.034 vs 0.052).</p>
+</div>
+<div style="background:#FFFFFF;padding:28px;border:1px solid #DCE1E8;border-radius:14px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:28px;font-weight:600">Largest where predicted</h3>
+<p style="font-size:26px;color:#4A5568;line-height:1.4">Thinnest-support quintile: 77% vs 17%, a 4.5&times; advantage against 2.0&times; overall. The bottleneck's shrinkage pays where support is thin.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#7F8EA3">First run of this benchmark reported ~0 power for everything: the null was drawn from a gene set that was 49.5% spiked</p>
+<aside>Hit counts cannot adjudicate between estimators because they move with the scoring norm and with how conservative each null is. Planted effects give ground truth. The null bug is worth describing: a permutation null assumes the permuted set is mostly null, and at a 49.5% spike rate that fails silently, producing a plausible table of zeros that reads as no method having power.</aside>
+</section>

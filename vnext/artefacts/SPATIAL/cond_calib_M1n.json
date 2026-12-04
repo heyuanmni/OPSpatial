@@ -1,0 +1,83 @@
+{
+ "d_self|fold|OR": {
+  "lam": 146.92618440333752,
+  "calls": 5083,
+  "ctrl_calls": 28
+ },
+ "d_self|fold|NTCps": {
+  "lam": 246.13314895536217,
+  "calls": 5083,
+  "ctrl_calls": 63
+ },
+ "d_self|top": [
+  "MMS22L",
+  "FBXW7",
+  "SNRPG",
+  "RBX1",
+  "RRM1"
+ ],
+ "d_self|perm|OR": {
+  "lam": 328.0849870797906,
+  "calls": 4838,
+  "ctrl_calls": 28
+ },
+ "d_self|perm|NTCps": {
+  "lam": 0.0,
+  "calls": 4838,
+  "ctrl_calls": 0
+ },
+ "d_nbr|fold|OR": {
+  "lam": 25.36646975289744,
+  "calls": 5012,
+  "ctrl_calls": 28
+ },
+ "d_nbr|fold|NTCps": {
+  "lam": 27.987320525683867,
+  "calls": 5012,
+  "ctrl_calls": 62
+ },
+ "d_nbr|top": [
+  "DNM2",
+  "RBX1",
+  "TLN1",
+  "ITGAV",
+  "ARIH1"
+ ],
+ "d_nbr|perm|OR": {
+  "lam": 2.3518194565991966,
+  "calls": 906,
+  "ctrl_calls": 2
+ },
+ "d_nbr|perm|NTCps": {
+  "lam": 0.0,
+  "calls": 906,
+  "ctrl_calls": 0
+ },
+ "d_dens|fold|OR": {
+  "lam": 39729.26176272527,
+  "calls": 3883,
+  "ctrl_calls": 27
+ },
+ "d_dens|fold|NTCps": {
+  "lam": 39728.151670411244,
+  "calls": 3883,
+  "ctrl_calls": 50
+ },
+ "d_dens|top": [
+  "NEUROG3",
+  "EPC1",
+  "NR4A2",
+  "OXA1L",
+  "HIP1R"
+ ],
+ "d_dens|perm|OR": {
+  "lam": 3.858776358580404,
+  "calls": 2603,
+  "ctrl_calls": 9
+ },
+ "d_dens|perm|NTCps": {
+  "lam": 0.0,
+  "calls": 2603,
+  "ctrl_calls": 0
+ }
+}

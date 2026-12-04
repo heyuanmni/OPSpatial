@@ -1,0 +1,3174 @@
+{
+ "generated_by": "vnext/vn_report.py",
+ "causal_grade": "design-calibrated spatial response",
+ "frozen_config": "/mnt/SPATIAL/vnext/FROZEN.json",
+ "artefacts": {
+  "clonality": {
+   "path": "/mnt/SPATIAL/vnext/q/q_diagnostics.json",
+   "present": true,
+   "data": {
+    "nperm": 20,
+    "kappa_q": 200.0,
+    "wellmixed_fold_rule": 2.0,
+    "bands_um": [
+     [
+      0.0,
+      15.94
+     ],
+     [
+      15.94,
+      23.9
+     ],
+     [
+      23.9,
+      31.87
+     ]
+    ],
+    "total_edges": 201089258.0,
+    "within_patch_edges": 62069870.0,
+    "same_guide_frac_by_band": [
+     0.5204414314308646,
+     0.3405265355719274,
+     0.1839046847648661
+    ],
+    "same_guide_frac_cellnull_by_band": [
+     0.004895928311812318,
+     0.004809994652766614,
+     0.004699410720023162
+    ],
+    "fold_clonal_by_band": [
+     106.30086845332374,
+     70.7956162437859,
+     39.13356284890964
+    ],
+    "fold_enrichment_betweenpatch_by_band": [
+     0.9693053311793214,
+     929.1357010880721,
+     467.24137931034477
+    ],
+    "betweenpatch_degenerate_by_band": [
+     true,
+     false,
+     false
+    ],
+    "betweenpatch_share_of_sameguide_by_band": [
+     7.329701710459191e-06,
+     0.020636570971971906,
+     0.025849635041818
+    ],
+    "band0_note": "band 0 between-patch same-guide population is empty BY CONSTRUCTION: the patch link radius (15.9375 um) equals band 0 upper edge (15.94 um), so same-guide contact edges are always within-patch. hard_clone and adaptive agree exactly at contact range.",
+    "q_band": [
+     1.0,
+     0.0010762690517961387,
+     0.0021402214022140224
+    ],
+    "q_by_band_sizebin": [
+     [
+      0.8471530249110321,
+      0.927,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.0005593286674085014,
+      0.0007698586965453919,
+      0.0018412142174364307,
+      0.0032582677259406644,
+      0.005874664483075192,
+      0.0014940938879584253
+     ],
+     [
+      0.0010568728641904793,
+      0.0013783561439374315,
+      0.003530648366982254,
+      0.0060035589901523785,
+      0.009041081475453537,
+      0.0024907749077490776
+     ]
+    ],
+    "verdict": "CLONAL: same-guide contact edges enriched 106.3x over the clone-breaking null; clonal correction is required",
+    "wellmixed": false
+   }
+  },
+  "lambda_selection": {
+   "path": "/mnt/SPATIAL/vnext/joint/lambda_hard_clone.json",
+   "present": true,
+   "data": {
+    "best": {
+     "alpha_ridge": 3.0,
+     "alpha_range": 0.1,
+     "heldout_sse": 1964702876.9631946
+    },
+    "grid": [
+     {
+      "alpha_ridge": 1.0,
+      "alpha_range": 0.0,
+      "heldout_sse": 1964903350.6797702
+     },
+     {
+      "alpha_ridge": 1.0,
+      "alpha_range": 0.001,
+      "heldout_sse": 1964902990.984983
+     },
+     {
+      "alpha_ridge": 1.0,
+      "alpha_range": 0.01,
+      "heldout_sse": 1964899831.331326
+     },
+     {
+      "alpha_ridge": 1.0,
+      "alpha_range": 0.1,
+      "heldout_sse": 1964874438.7441633
+     },
+     {
+      "alpha_ridge": 3.0,
+      "alpha_range": 0.0,
+      "heldout_sse": 1964705563.2112296
+     },
+     {
+      "alpha_ridge": 3.0,
+      "alpha_range": 0.001,
+      "heldout_sse": 1964705533.340489
+     },
+     {
+      "alpha_ridge": 3.0,
+      "alpha_range": 0.01,
+      "heldout_sse": 1964705267.5001237
+     },
+     {
+      "alpha_ridge": 3.0,
+      "alpha_range": 0.1,
+      "heldout_sse": 1964702876.9631946
+     },
+     {
+      "alpha_ridge": 10.0,
+      "alpha_range": 0.0,
+      "heldout_sse": 1964716053.9107504
+     },
+     {
+      "alpha_ridge": 10.0,
+      "alpha_range": 0.001,
+      "heldout_sse": 1964716053.9922562
+     },
+     {
+      "alpha_ridge": 10.0,
+      "alpha_range": 0.01,
+      "heldout_sse": 1964716054.7402024
+     },
+     {
+      "alpha_ridge": 10.0,
+      "alpha_range": 0.1,
+      "heldout_sse": 1964716063.5655487
+     },
+     {
+      "alpha_ridge": 30.0,
+      "alpha_range": 0.0,
+      "heldout_sse": 1964760758.483778
+     },
+     {
+      "alpha_ridge": 30.0,
+      "alpha_range": 0.001,
+      "heldout_sse": 1964760758.696275
+     },
+     {
+      "alpha_ridge": 30.0,
+      "alpha_range": 0.01,
+      "heldout_sse": 1964760760.6074758
+     },
+     {
+      "alpha_ridge": 30.0,
+      "alpha_range": 0.1,
+      "heldout_sse": 1964760779.5942879
+     },
+     {
+      "alpha_ridge": 100.0,
+      "alpha_range": 0.0,
+      "heldout_sse": 1964785958.994147
+     },
+     {
+      "alpha_ridge": 100.0,
+      "alpha_range": 0.001,
+      "heldout_sse": 1964785959.0224998
+     },
+     {
+      "alpha_ridge": 100.0,
+      "alpha_range": 0.01,
+      "heldout_sse": 1964785959.277619
+     },
+     {
+      "alpha_ridge": 100.0,
+      "alpha_range": 0.1,
+      "heldout_sse": 1964785961.8231714
+     },
+     {
+      "alpha_ridge": 300.0,
+      "alpha_range": 0.0,
+      "heldout_sse": 1964794596.5745106
+     },
+     {
+      "alpha_ridge": 300.0,
+      "alpha_range": 0.001,
+      "heldout_sse": 1964794596.5780444
+     },
+     {
+      "alpha_ridge": 300.0,
+      "alpha_range": 0.01,
+      "heldout_sse": 1964794596.609846
+     },
+     {
+      "alpha_ridge": 300.0,
+      "alpha_range": 0.1,
+      "heldout_sse": 1964794596.9276268
+     },
+     {
+      "alpha_ridge": 1000.0,
+      "alpha_range": 0.0,
+      "heldout_sse": 1964798097.7942002
+     },
+     {
+      "alpha_ridge": 1000.0,
+      "alpha_range": 0.001,
+      "heldout_sse": 1964798097.7945368
+     },
+     {
+      "alpha_ridge": 1000.0,
+      "alpha_range": 0.01,
+      "heldout_sse": 1964798097.7975678
+     },
+     {
+      "alpha_ridge": 1000.0,
+      "alpha_range": 0.1,
+      "heldout_sse": 1964798097.8278697
+     },
+     {
+      "alpha_ridge": 10000.0,
+      "alpha_range": 0.0,
+      "heldout_sse": 1964799686.3955235
+     },
+     {
+      "alpha_ridge": 10000.0,
+      "alpha_range": 0.001,
+      "heldout_sse": 1964799686.3955271
+     },
+     {
+      "alpha_ridge": 10000.0,
+      "alpha_range": 0.01,
+      "heldout_sse": 1964799686.3955588
+     },
+     {
+      "alpha_ridge": 10000.0,
+      "alpha_range": 0.1,
+      "heldout_sse": 1964799686.3958771
+     }
+    ],
+    "sse_blockFE_only": 2014964596.6067667,
+    "sse_tau0_plus_degree": 1964799879.2845592,
+    "frac_var_explained_by_degree": 0.024896078773138573,
+    "frac_var_explained_by_exposure": 4.937007701769737e-05,
+    "note": "Held-out-plate predictive SSE. The degree nuisance explains ~500x more variance than donor gene composition, which is why it must be unpenalized: absorbing it into tau would manufacture spatial effects out of local density."
+   }
+  },
+  "nested_exposure": {
+   "path": "/mnt/SPATIAL/vnext/joint/nested_hard_clone.json",
+   "present": true,
+   "data": {
+    "mode": "hard_clone",
+    "alpha_ridge": 3.0,
+    "alpha_range": 0.1,
+    "rows": [
+     {
+      "model": "1_own_treatment_only",
+      "bands": [],
+      "npar": 0,
+      "heldout_sse": 1964799879.2845592,
+      "delta_vs_own": 0.0
+     },
+     {
+      "model": "2_contact",
+      "bands": [
+       0
+      ],
+      "npar": 222200,
+      "heldout_sse": 1964722588.8386924,
+      "delta_vs_own": -77290.4458668232
+     },
+     {
+      "model": "3_contact+near",
+      "bands": [
+       0,
+       1
+      ],
+      "npar": 444400,
+      "heldout_sse": 1964650471.9456787,
+      "delta_vs_own": -149407.33888053894
+     },
+     {
+      "model": "4_all_three_bands",
+      "bands": [
+       0,
+       1,
+       2
+      ],
+      "npar": 666600,
+      "heldout_sse": 1964702876.9631946,
+      "delta_vs_own": -97002.32136464119
+     }
+    ],
+    "best": "3_contact+near",
+    "note": "Held-out-plate predictive SSE. A negative delta means the exposure mapping predicts better than own-treatment-only. This is a restricted, signed specification test, NOT proof that the exposure mapping is correct."
+   }
+  },
+  "score_approximation": {
+   "path": "/mnt/SPATIAL/vnext/perm/score_approx_validation_hard_clone.json",
+   "present": true,
+   "data": {
+    "mode": "hard_clone",
+    "nwell": 8,
+    "ndraw": 20,
+    "ncell": 5807309,
+    "nedge": 27607052,
+    "lam_ridge": 3.0,
+    "lam_range": 0.1,
+    "G_drift_mean": 0.1135395353219582,
+    "G_drift_max": 0.11832544526014525,
+    "null_sd_ratio_pheno": 1.0029166009534025,
+    "null_sd_ratio_geom": 1.4155516863099535,
+    "z_corr_pheno": 0.9828632296873286,
+    "z_corr_geom": 0.4625878329689273,
+    "lambda_full_pheno": 1.1832706454346869,
+    "lambda_appr_pheno": 1.2005124619946868,
+    "lambda_full_geom": 1.2930590224171536,
+    "lambda_appr_geom": 2.012305072452615,
+    "note": "null_sd_ratio < 1 means the approximation UNDERSTATES the null spread and therefore INFLATES z. Compare per channel family: the two behave differently."
+   }
+  },
+  "shortcut_diagnostics": {
+   "path": "/mnt/SPATIAL/vnext/shortcut_diagnostics.json",
+   "present": true,
+   "data": {
+    "nwell": 8,
+    "edge_accounting": {
+     "total_edges": [
+      9282898.0,
+      12857062.0,
+      17925084.0
+     ],
+     "same_guide": [
+      4849092.0,
+      4357740.0,
+      3251160.0
+     ],
+     "same_patch": [
+      4849056.0,
+      4270894.0,
+      3170778.0
+     ],
+     "frac_discarded_hard_clone": [
+      0.5223683379910024,
+      0.3389374648733902,
+      0.18137488225996598
+     ],
+     "frac_discarded_known_lineage": [
+      0.5223644598917278,
+      0.33218273350474625,
+      0.1768905518099664
+     ],
+     "overall_frac_discarded_hard_clone": 0.31094417367918026,
+     "overall_frac_discarded_known_lineage": 0.3067693623398991
+    },
+    "residual_predicts_own_gene": {
+     "crossfit": {
+      "r2_per_channel": [
+       -0.0011687719762030202,
+       -0.001369715730505261,
+       -0.001157261237429319,
+       -0.001224390459939606,
+       -0.0013635869271244605,
+       -0.0014549235004159833,
+       -0.0009507345401371659,
+       -0.000853715134062627,
+       -0.0008055608845516371,
+       -0.0008903157470132594,
+       -0.0008523044951118663,
+       -0.0010255102534513227,
+       -0.0009068407048964389,
+       -0.0007986254609992915,
+       -0.0008127330995304494,
+       -0.0005987542834593462,
+       -0.0005440410906720761,
+       -0.0008129564195173966,
+       -0.0009253677621821055,
+       -0.0010925029570529876,
+       -0.000977506756829838,
+       -0.0008456957406293153,
+       -0.0008640931196992607,
+       -0.0011009667386381317,
+       -0.0008484206064056643,
+       -0.0008501571768917415,
+       -0.0008429429506078279,
+       -0.0008697893153730707,
+       -0.0008577693329121505,
+       -0.001035069622571605,
+       -0.0008968433343021776,
+       -0.001263865952201737,
+       -0.0008272147988177547,
+       -0.0010634149830306416,
+       -0.0014664184438459849,
+       -0.001197971526145425,
+       -0.001355147041618876,
+       -0.0008030139869148467,
+       -0.0012240296369465664,
+       -0.0016345909423187699,
+       -0.001099744057298624,
+       -0.0011878194838743639,
+       -0.0010727320524335227,
+       -0.00167699106954311
+      ],
+      "r2_pooled": -0.0011584582873960247,
+      "n_train": 15766356,
+      "n_test": 14890801
+     },
+     "insample": {
+      "r2_per_channel": [
+       -0.000881705767458163,
+       -0.0010347400982011479,
+       -0.0008749716766116578,
+       -0.0009267347886088295,
+       -0.0010305294240191554,
+       -0.0010946884113265387,
+       -0.0007172262041685862,
+       -0.0006446205031158669,
+       -0.0006071467800286001,
+       -0.00067068857643382,
+       -0.0006430995557218377,
+       -0.0007745219164181361,
+       -0.0006831797695618924,
+       -0.000602725035029561,
+       -0.0006133937361318953,
+       -0.0004516304357249368,
+       -0.00041028877136772834,
+       -0.0006146191904665699,
+       -0.0006985859090018476,
+       -0.0008276017394419632,
+       -0.0007353572524360086,
+       -0.0006371080080656011,
+       -0.0006517990394421247,
+       -0.0008307211714004836,
+       -0.0006397269649085491,
+       -0.0006413931869297951,
+       -0.0006363105632865018,
+       -0.0006563498096030518,
+       -0.0006476235863228652,
+       -0.0007787889312682594,
+       -0.000676199741865835,
+       -0.0009521863862054225,
+       -0.0006246198490762467,
+       -0.0008037111076428793,
+       -0.0011011181816307225,
+       -0.0009032214231339264,
+       -0.0010218082649304794,
+       -0.0006053384964037622,
+       -0.0009165817573866253,
+       -0.0012292562196472012,
+       -0.0008328043400895879,
+       -0.0008984728880245818,
+       -0.0008104247893281347,
+       -0.0012677830878304874
+      ],
+      "r2_pooled": -0.000874539401052532,
+      "n_train": 15766356,
+      "n_test": 14890801
+     },
+     "none": {
+      "r2_per_channel": [
+       0.007572160110900561,
+       0.0168289639240915,
+       0.014946035322562334,
+       0.01546681813293993,
+       0.009463921525089791,
+       0.007386031407092264,
+       0.002829349041381546,
+       0.001892409718733612,
+       0.0017044515823546602,
+       0.005529327684725249,
+       0.0030261300967683313,
+       0.0016758234149263362,
+       0.0066716722598559874,
+       0.0023288885997972963,
+       0.001536968712343656,
+       0.002938785155159107,
+       0.0019647094141345134,
+       0.00343548472255073,
+       0.00278599095037968,
+       0.0024006090416562875,
+       0.002731556157562265,
+       0.0006055054062092946,
+       0.0016570636550473639,
+       0.0046872278047058735,
+       -0.0001348052349490203,
+       0.0007439879685271489,
+       0.000577149349803463,
+       0.0015583972582602357,
+       0.0015722481276609912,
+       0.0007744535092398808,
+       0.0005789029644256427,
+       0.0016236397392224156,
+       0.003016434868855278,
+       0.0012122977917528033,
+       0.0007524000777643369,
+       0.0016489847987068984,
+       0.0003755441739988763,
+       0.0005029344931545277,
+       0.0005497874846162043,
+       0.0015284996642325188,
+       0.004475862169451839,
+       0.0043846331261298,
+       0.0028301479799457407,
+       0.003009385789485952
+      ],
+      "r2_pooled": 0.009239996954906515,
+      "n_train": 15766356,
+      "n_test": 14890801
+     }
+    },
+    "neighbour_identity": {
+     "none": {
+      "cell_split": 0.010333333333333333,
+      "patch_split": 0.0003333333333333333,
+      "plate_split": NaN,
+      "permuted_null": 0.0005833333333333334,
+      "chance": 0.00019801980198019803,
+      "n": 5795758
+     },
+     "hard_clone": {
+      "cell_split": 0.009833333333333333,
+      "patch_split": 0.0009166666666666666,
+      "plate_split": NaN,
+      "permuted_null": 0.0006666666666666666,
+      "chance": 0.00019801980198019803,
+      "n": 5615782
+     },
+     "known_lineage": {
+      "cell_split": 0.009916666666666667,
+      "patch_split": 0.0005,
+      "plate_split": NaN,
+      "permuted_null": 0.0008333333333333334,
+      "chance": 0.00019801980198019803,
+      "n": 5620055
+     },
+     "adaptive": {
+      "cell_split": 0.008333333333333333,
+      "patch_split": 0.0005833333333333334,
+      "plate_split": NaN,
+      "permuted_null": 0.0004166666666666667,
+      "chance": 0.00019801980198019803,
+      "n": 5620055
+     }
+    },
+    "note": "Zero identity information is NOT an optimisation target; genuine receiver-specific biology may remain. These are diagnostics."
+   }
+  },
+  "simulation": {
+   "path": "/mnt/SPATIAL/vnext/sim/sim_bench.json",
+   "present": true,
+   "data": {
+    "recovery": {
+     "corr_by_band": [
+      0.9092296389984927,
+      0.8994264262917456,
+      0.7533922511154058
+     ],
+     "true_decay": [
+      1.0,
+      0.35,
+      0.1
+     ],
+     "sign_agreement_contact": 0.8924731182795699,
+     "n_cells": 34773,
+     "note": "corr(estimated, true beta) must fall across bands as the true kernel decays"
+    },
+    "marginal_vs_joint": {
+     "marginal": {
+      "rmse": 0.25573324093399147,
+      "corr": 0.9092296389984927
+     },
+     "joint": {
+      "rmse": 0.1324221438633849,
+      "corr": 0.9769976260177574
+     }
+    },
+    "no_spillover": {
+     "call_rate": 0.004629629629629629,
+     "gene_call_rate": 0.05,
+     "lambda_gc": 1.343593039239088,
+     "zb": 3.5,
+     "note": "with zero true spillover the permutation null must give a call rate at the nominal level and lambda ~ 1"
+    },
+    "fitness_confound": {
+     "rows": [
+      {
+       "fitness": 0.0,
+       "null": "block",
+       "lambda_gc": 1.1412479663490853,
+       "call_rate": 0.0
+      },
+      {
+       "fitness": 0.0,
+       "null": "stratified",
+       "lambda_gc": 1.1865379875347921,
+       "call_rate": 0.0
+      },
+      {
+       "fitness": 0.5,
+       "null": "block",
+       "lambda_gc": 1.343593039239088,
+       "call_rate": 0.004629629629629629
+      },
+      {
+       "fitness": 0.5,
+       "null": "stratified",
+       "lambda_gc": 1.1017697955208847,
+       "call_rate": 0.002777777777777778
+      }
+     ],
+     "note": "No true spillover anywhere. Gene-specific fitness changes clone size, which changes local density, which shifts the phenotype -- so the BLOCK null is inflated even though nothing is sending. Stratifying the null on gene cell count repairs it. This is the baseline s20_strat.py fix, validated here against known ground truth."
+    },
+    "clonality_sweep": [
+     {
+      "clonality": 0.0,
+      "n_cells": 4680,
+      "sg_contact": 0.016235190873189996,
+      "mean_patch": 1.0160660008684326,
+      "frac_singleton": 0.9839339991315675,
+      "none": {
+       "corr_true": 0.9763680422654734,
+       "leak_corr_own_alpha_nullgenes": 0.10334552540578938,
+       "fpr": 0.0,
+       "power": 0.9705882352941176
+      },
+      "hard_clone": {
+       "corr_true": 0.9765863560127348,
+       "leak_corr_own_alpha_nullgenes": 0.022784855883082482,
+       "fpr": 0.0,
+       "power": 0.9705882352941176
+      },
+      "known_lineage": {
+       "corr_true": 0.9763680422654734,
+       "leak_corr_own_alpha_nullgenes": 0.10334552540578938,
+       "fpr": 0.0,
+       "power": 0.9705882352941176
+      }
+     },
+     {
+      "clonality": 0.25,
+      "n_cells": 11153,
+      "sg_contact": 0.30849787280462526,
+      "mean_patch": 2.3465179886387544,
+      "frac_singleton": 0.3528297917104986,
+      "none": {
+       "corr_true": 0.9469856771604532,
+       "leak_corr_own_alpha_nullgenes": 0.28737999353778937,
+       "fpr": 0.038461538461538464,
+       "power": 0.9117647058823529
+      },
+      "hard_clone": {
+       "corr_true": 0.9491413565810701,
+       "leak_corr_own_alpha_nullgenes": -0.20215359537981323,
+       "fpr": 0.038461538461538464,
+       "power": 0.9117647058823529
+      },
+      "known_lineage": {
+       "corr_true": 0.9481396425504972,
+       "leak_corr_own_alpha_nullgenes": -0.18859924806493103,
+       "fpr": 0.038461538461538464,
+       "power": 0.9117647058823529
+      }
+     },
+     {
+      "clonality": 0.5,
+      "n_cells": 17794,
+      "sg_contact": 0.3523474054991851,
+      "mean_patch": 3.8274897827489784,
+      "frac_singleton": 0.1598193159819316,
+      "none": {
+       "corr_true": 0.9457121704182981,
+       "leak_corr_own_alpha_nullgenes": 0.31033872841041305,
+       "fpr": 0.038461538461538464,
+       "power": 0.9411764705882353
+      },
+      "hard_clone": {
+       "corr_true": 0.9493552394402456,
+       "leak_corr_own_alpha_nullgenes": 0.005716021947917747,
+       "fpr": 0.038461538461538464,
+       "power": 0.9705882352941176
+      },
+      "known_lineage": {
+       "corr_true": 0.9490548388986851,
+       "leak_corr_own_alpha_nullgenes": 0.015642473663013516,
+       "fpr": 0.038461538461538464,
+       "power": 0.9411764705882353
+      }
+     },
+     {
+      "clonality": 0.75,
+      "n_cells": 24631,
+      "sg_contact": 0.3523191679361244,
+      "mean_patch": 5.337161430119177,
+      "frac_singleton": 0.08732394366197183,
+      "none": {
+       "corr_true": 0.9306970444297682,
+       "leak_corr_own_alpha_nullgenes": 0.2172430627992107,
+       "fpr": 0.0,
+       "power": 0.8823529411764706
+      },
+      "hard_clone": {
+       "corr_true": 0.9344337242830995,
+       "leak_corr_own_alpha_nullgenes": -0.028125972453096313,
+       "fpr": 0.0,
+       "power": 0.9117647058823529
+      },
+      "known_lineage": {
+       "corr_true": 0.9340804382581606,
+       "leak_corr_own_alpha_nullgenes": -0.013245260665067203,
+       "fpr": 0.0,
+       "power": 0.8823529411764706
+      }
+     },
+     {
+      "clonality": 1.0,
+      "n_cells": 30739,
+      "sg_contact": 0.35991787108981843,
+      "mean_patch": 6.73067659294942,
+      "frac_singleton": 0.05693015108386249,
+      "none": {
+       "corr_true": 0.9289107055880136,
+       "leak_corr_own_alpha_nullgenes": 0.23643410084494382,
+       "fpr": 0.0,
+       "power": 0.8823529411764706
+      },
+      "hard_clone": {
+       "corr_true": 0.9328527397604958,
+       "leak_corr_own_alpha_nullgenes": 0.05040618989656625,
+       "fpr": 0.0,
+       "power": 0.8823529411764706
+      },
+      "known_lineage": {
+       "corr_true": 0.9318891478982969,
+       "leak_corr_own_alpha_nullgenes": 0.055403790823275324,
+       "fpr": 0.0,
+       "power": 0.8823529411764706
+      }
+     }
+    ],
+    "wellmixed": {
+     "mean_patch": 1.01364522417154,
+     "frac_singleton": 0.9870045484080572,
+     "npatch": 4617,
+     "ncell": 4680,
+     "ess_ratio": 0.9865384615384616,
+     "note": "with no outgrowth every patch is a singleton, patch permutation degrades to cell permutation and ESS rises to ~n"
+    },
+    "leakage_split": {
+     "cell_split_acc": 0.518,
+     "patch_split_acc": 0.013333333333333334,
+     "permuted_null_acc": 0.015,
+     "chance": 0.016666666666666666,
+     "n": 34667,
+     "ngene": 60,
+     "classifier": "1-NN on the neighbour-mean representation (centre excluded)",
+     "note": "1-NN, not nearest-centroid: a centroid cannot memorise an individual clone, so it cannot reveal why the split matters. Under a CELL split a held-out cell keeps clone-mates in the training set with near-identical neighbourhoods; under a PATCH split it does not."
+    },
+    "kernel_misspecified": {
+     "corr_contact": 0.9018127835628142,
+     "true_decay": [
+      1.0,
+      0.26491842426901024,
+      0.13646778948577465
+     ],
+     "note": "data generated with an exponential kernel, estimated with 3 bands: the band estimator should still recover sign and ordering, with attenuated magnitude"
+    },
+    "config": {
+     "bands_um": [
+      [
+       0.0,
+       15.94
+      ],
+      [
+       15.94,
+       23.9
+      ],
+      [
+       23.9,
+       31.87
+      ]
+     ],
+     "nperm": 120,
+     "zb": 3.5,
+     "seed": 21400,
+     "quick": false
+    }
+   }
+  },
+  "comparison_grid": {
+   "path": "/mnt/SPATIAL/vnext/eval/comparison_grid.json",
+   "present": true,
+   "data": {
+    "baseline": [
+     {
+      "arm": "baseline Step 20, block null",
+      "label": "baseline Step 20, block null",
+      "estimator": "baseline",
+      "approximate": false,
+      "lambda_OR_pheno": 1.0333982172304128,
+      "lambda_real_pheno": 1.2119904884441637,
+      "genes_pheno": 213,
+      "OR_calls_pheno": 0
+     },
+     {
+      "arm": "baseline Step 20, fitness-stratified",
+      "label": "baseline Step 20, fitness-stratified",
+      "estimator": "baseline",
+      "approximate": false,
+      "lambda_OR_pheno": 1.0566870934885666,
+      "lambda_real_pheno": 1.2004525446846614,
+      "genes_pheno": 193,
+      "OR_calls_pheno": 0
+     },
+     {
+      "arm": "baseline Step 19 encoder",
+      "label": "baseline Step 19 encoder",
+      "estimator": "baseline",
+      "approximate": false,
+      "lambda_OR_pheno": 1.0428808930918072,
+      "lambda_real_pheno": 1.2032163608507767,
+      "genes_pheno": 199,
+      "OR_calls_pheno": 0
+     }
+    ],
+    "vnext": [
+     {
+      "arm": "adaptive_joint_block_adaptive",
+      "label": "JOINT, ADAPTIVE q [approx inference]",
+      "estimator": "joint",
+      "null": "block",
+      "clone": "adaptive",
+      "approximate": true,
+      "lambda_OR_pheno": 1.1760358101857589,
+      "lambda_real_pheno": 1.2475236316363314,
+      "genes_pheno": 258,
+      "calls_pheno": 814,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 5.142766491683302,
+      "genes_geom": 618,
+      "ntc_absZ": 10.383882764884195,
+      "genes_by_band": [
+       229,
+       143,
+       22
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "adaptive_marginal_block_adaptive",
+      "label": "cross-fitted marginal, ADAPTIVE q",
+      "estimator": "marginal",
+      "null": "block",
+      "clone": "adaptive",
+      "approximate": false,
+      "lambda_OR_pheno": 1.1398483072046408,
+      "lambda_real_pheno": 1.2454511421972811,
+      "genes_pheno": 277,
+      "calls_pheno": 1027,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 2.5927681263443163,
+      "genes_geom": 308,
+      "ntc_absZ": 9.371411165425485,
+      "genes_by_band": [
+       234,
+       178,
+       43
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "hard_clone_joint_block",
+      "label": "JOINT, hard clone [approx inference]",
+      "estimator": "joint",
+      "null": "block",
+      "clone": "hard_clone",
+      "approximate": true,
+      "lambda_OR_pheno": 1.176213688965137,
+      "lambda_real_pheno": 1.2475505973847125,
+      "genes_pheno": 258,
+      "calls_pheno": 814,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 5.142327165331364,
+      "genes_geom": 618,
+      "ntc_absZ": 10.384184398282486,
+      "genes_by_band": [
+       229,
+       143,
+       22
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "hard_clone_joint_block_condpheno",
+      "label": "JOINT, geometry-conditioned phenotype [approx]",
+      "estimator": "joint",
+      "null": "block",
+      "clone": "hard_clone",
+      "approximate": true,
+      "lambda_OR_pheno": 1.0708802425038617,
+      "lambda_real_pheno": 1.1874664573127367,
+      "genes_pheno": 181,
+      "calls_pheno": 542,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 5.142327165331364,
+      "genes_geom": 618,
+      "ntc_absZ": 7.276640930313748,
+      "genes_by_band": [
+       163,
+       63,
+       16
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "hard_clone_joint_block_insample",
+      "label": "JOINT, in-sample residualisation [approx]",
+      "estimator": "joint",
+      "null": "block",
+      "clone": "hard_clone",
+      "approximate": true,
+      "lambda_OR_pheno": 1.181612458419186,
+      "lambda_real_pheno": 1.2466900821251374,
+      "genes_pheno": 256,
+      "calls_pheno": 813,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 5.113175721188436,
+      "genes_geom": 620,
+      "ntc_absZ": 10.400752182805928,
+      "genes_by_band": [
+       227,
+       143,
+       22
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "hard_clone_joint_block_noresid",
+      "label": "JOINT, NO autonomous residualisation [approx]",
+      "estimator": "joint",
+      "null": "block",
+      "clone": "hard_clone",
+      "approximate": true,
+      "lambda_OR_pheno": 1.1657654802573931,
+      "lambda_real_pheno": 1.237647941378483,
+      "genes_pheno": 246,
+      "calls_pheno": 752,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 4.6717463237922345,
+      "genes_geom": 596,
+      "ntc_absZ": 10.22144257874902,
+      "genes_by_band": [
+       216,
+       130,
+       19
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "hard_clone_marginal_block",
+      "label": "cross-fitted marginal, hard clone, block null",
+      "estimator": "marginal",
+      "null": "block",
+      "clone": "hard_clone",
+      "approximate": false,
+      "lambda_OR_pheno": 1.1403135774367166,
+      "lambda_real_pheno": 1.2454386245035824,
+      "genes_pheno": 278,
+      "calls_pheno": 1028,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 2.590434436199088,
+      "genes_geom": 308,
+      "ntc_absZ": 9.371560024532318,
+      "genes_by_band": [
+       235,
+       178,
+       43
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "hard_clone_marginal_block_condpheno",
+      "label": "marginal, GEOMETRY-CONDITIONED phenotype",
+      "estimator": "marginal",
+      "null": "block",
+      "clone": "hard_clone",
+      "approximate": false,
+      "lambda_OR_pheno": 1.0817578394797849,
+      "lambda_real_pheno": 1.2162699369187207,
+      "genes_pheno": 218,
+      "calls_pheno": 766,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 2.590434436199088,
+      "genes_geom": 308,
+      "ntc_absZ": 6.710130624453309,
+      "genes_by_band": [
+       201,
+       107,
+       26
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "hard_clone_marginal_block_insample",
+      "label": "marginal, IN-SAMPLE residualisation",
+      "estimator": "marginal",
+      "null": "block",
+      "clone": "hard_clone",
+      "approximate": false,
+      "lambda_OR_pheno": 1.140582413265548,
+      "lambda_real_pheno": 1.2458132012761767,
+      "genes_pheno": 276,
+      "calls_pheno": 1025,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 2.6478926414086166,
+      "genes_geom": 309,
+      "ntc_absZ": 9.368658011955938,
+      "genes_by_band": [
+       235,
+       175,
+       44
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "hard_clone_marginal_block_noresid",
+      "label": "marginal, NO autonomous residualisation",
+      "estimator": "marginal",
+      "null": "block",
+      "clone": "hard_clone",
+      "approximate": false,
+      "lambda_OR_pheno": 1.1058854415440709,
+      "lambda_real_pheno": 1.2382849372968074,
+      "genes_pheno": 256,
+      "calls_pheno": 940,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 2.2886417339928267,
+      "genes_geom": 296,
+      "ntc_absZ": 9.006564768491943,
+      "genes_by_band": [
+       218,
+       159,
+       34
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "hard_clone_marginal_stratified",
+      "label": "cross-fitted marginal, hard clone, fitness-stratified",
+      "estimator": "marginal",
+      "null": "stratified",
+      "clone": "hard_clone",
+      "approximate": false,
+      "lambda_OR_pheno": 1.1361174003737626,
+      "lambda_real_pheno": 1.2362639666054658,
+      "genes_pheno": 254,
+      "calls_pheno": 935,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 2.1128970459937593,
+      "genes_geom": 269,
+      "ntc_absZ": 7.09337755186111,
+      "genes_by_band": [
+       226,
+       151,
+       35
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "known_lineage_joint_block_lineage",
+      "label": "JOINT, known lineage [approx inference]",
+      "estimator": "joint",
+      "null": "block",
+      "clone": "known_lineage",
+      "approximate": true,
+      "lambda_OR_pheno": 1.1473323065552166,
+      "lambda_real_pheno": 1.2470348463909429,
+      "genes_pheno": 256,
+      "calls_pheno": 806,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 5.123172668257615,
+      "genes_geom": 611,
+      "ntc_absZ": 10.478354385588183,
+      "genes_by_band": [
+       230,
+       141,
+       21
+      ],
+      "band_decay_ok": true
+     },
+     {
+      "arm": "known_lineage_marginal_block_lineage",
+      "label": "cross-fitted marginal, KNOWN LINEAGE (patch only)",
+      "estimator": "marginal",
+      "null": "block",
+      "clone": "known_lineage",
+      "approximate": false,
+      "lambda_OR_pheno": 1.1406276587682143,
+      "lambda_real_pheno": 1.2454101613619484,
+      "genes_pheno": 273,
+      "calls_pheno": 1028,
+      "OR_calls_pheno": 0,
+      "lambda_OR_geom": 2.5200106845723926,
+      "genes_geom": 301,
+      "ntc_absZ": 9.24523636359669,
+      "genes_by_band": [
+       234,
+       177,
+       44
+      ],
+      "band_decay_ok": true
+     }
+    ]
+   }
+  }
+ },
+ "headline": {
+  "primary_arm": "hard_clone_marginal_block (X40_total, cross-fitted, block null, 100 draws)",
+  "lambda_OR_pheno": 1.1403135774367166,
+  "OR_control_calls": 0,
+  "genes_called": 278,
+  "genes_by_band": [
+   235,
+   178,
+   43
+  ],
+  "A_plus_S_significant_of_9": 7,
+  "A_plus_Sperp_significant_of_9": 1,
+  "degree_matched_AUC": {
+   "A": 0.7073997348211828,
+   "S": 0.6385483077280045,
+   "A+S": 0.7032719788549545,
+   "Sperp": 0.5288592623252775,
+   "A+Sperp": 0.7064813474370282
+  },
+  "conclusion": "Spatial signatures improve the MEASUREMENT of autonomous biological axes; they do not carry functional information orthogonal to them. The A+S retrieval gain does not survive degree-matched negatives."
+ },
+ "calibration": {
+  "adaptive_joint_block_adaptive": {
+   "estimator": "joint",
+   "null": "block",
+   "clone": "adaptive",
+   "approximate": true,
+   "lambda_OR_pheno": 1.1760358101857589,
+   "genes_pheno": 258,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 10.383882764884195,
+   "lambda_OR_geom": 5.142766491683302,
+   "genes_by_band": [
+    229,
+    143,
+    22
+   ]
+  },
+  "adaptive_marginal_block_adaptive": {
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "adaptive",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1398483072046408,
+   "genes_pheno": 277,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 9.371411165425485,
+   "lambda_OR_geom": 2.5927681263443163,
+   "genes_by_band": [
+    234,
+    178,
+    43
+   ]
+  },
+  "hard_clone_joint_block": {
+   "estimator": "joint",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": true,
+   "lambda_OR_pheno": 1.176213688965137,
+   "genes_pheno": 258,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 10.384184398282486,
+   "lambda_OR_geom": 5.142327165331364,
+   "genes_by_band": [
+    229,
+    143,
+    22
+   ]
+  },
+  "hard_clone_joint_block_condpheno": {
+   "estimator": "joint",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": true,
+   "lambda_OR_pheno": 1.0708802425038617,
+   "genes_pheno": 181,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 7.276640930313748,
+   "lambda_OR_geom": 5.142327165331364,
+   "genes_by_band": [
+    163,
+    63,
+    16
+   ]
+  },
+  "hard_clone_joint_block_insample": {
+   "estimator": "joint",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": true,
+   "lambda_OR_pheno": 1.181612458419186,
+   "genes_pheno": 256,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 10.400752182805928,
+   "lambda_OR_geom": 5.113175721188436,
+   "genes_by_band": [
+    227,
+    143,
+    22
+   ]
+  },
+  "hard_clone_joint_block_noresid": {
+   "estimator": "joint",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": true,
+   "lambda_OR_pheno": 1.1657654802573931,
+   "genes_pheno": 246,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 10.22144257874902,
+   "lambda_OR_geom": 4.6717463237922345,
+   "genes_by_band": [
+    216,
+    130,
+    19
+   ]
+  },
+  "hard_clone_marginal_block": {
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1403135774367166,
+   "genes_pheno": 278,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 9.371560024532318,
+   "lambda_OR_geom": 2.590434436199088,
+   "genes_by_band": [
+    235,
+    178,
+    43
+   ]
+  },
+  "hard_clone_marginal_block_condpheno": {
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.0817578394797849,
+   "genes_pheno": 218,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 6.710130624453309,
+   "lambda_OR_geom": 2.590434436199088,
+   "genes_by_band": [
+    201,
+    107,
+    26
+   ]
+  },
+  "hard_clone_marginal_block_fitadj": {
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.15053170430102,
+   "genes_pheno": 141,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 5.213975970205457,
+   "lambda_OR_geom": 1.2257709238817827,
+   "genes_by_band": [
+    132,
+    65,
+    23
+   ]
+  },
+  "hard_clone_marginal_block_insample": {
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.140582413265548,
+   "genes_pheno": 276,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 9.368658011955938,
+   "lambda_OR_geom": 2.6478926414086166,
+   "genes_by_band": [
+    235,
+    175,
+    44
+   ]
+  },
+  "hard_clone_marginal_block_noresid": {
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1058854415440709,
+   "genes_pheno": 256,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 9.006564768491943,
+   "lambda_OR_geom": 2.2886417339928267,
+   "genes_by_band": [
+    218,
+    159,
+    34
+   ]
+  },
+  "hard_clone_marginal_clonesize": {
+   "estimator": "marginal",
+   "null": "clonesize",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1380119644001367,
+   "genes_pheno": 228,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 7.033744778471276,
+   "lambda_OR_geom": 1.4373104372077974,
+   "genes_by_band": [
+    187,
+    151,
+    24
+   ]
+  },
+  "hard_clone_marginal_corrected": {
+   "estimator": "marginal",
+   "null": "clonesize+degree",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1512512996829274,
+   "genes_pheno": 221,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 6.790558035838046,
+   "lambda_OR_geom": 1.3446472751010548,
+   "genes_by_band": [
+    189,
+    139,
+    31
+   ]
+  },
+  "hard_clone_marginal_stratified": {
+   "estimator": "marginal",
+   "null": "stratified",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1361174003737626,
+   "genes_pheno": 254,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 7.09337755186111,
+   "lambda_OR_geom": 2.1128970459937593,
+   "genes_by_band": [
+    226,
+    151,
+    35
+   ]
+  },
+  "known_lineage_joint_block_lineage": {
+   "estimator": "joint",
+   "null": "block",
+   "clone": "known_lineage",
+   "approximate": true,
+   "lambda_OR_pheno": 1.1473323065552166,
+   "genes_pheno": 256,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 10.478354385588183,
+   "lambda_OR_geom": 5.123172668257615,
+   "genes_by_band": [
+    230,
+    141,
+    21
+   ]
+  },
+  "known_lineage_marginal_block_lineage": {
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "known_lineage",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1406276587682143,
+   "genes_pheno": 273,
+   "OR_calls_pheno": 0,
+   "ntc_absZ": 9.24523636359669,
+   "lambda_OR_geom": 2.5200106845723926,
+   "genes_by_band": [
+    234,
+    177,
+    44
+   ]
+  }
+ },
+ "evaluation": {
+  "eval_hard_clone_marginal_block": {
+   "path": "/mnt/SPATIAL/vnext/eval/eval_hard_clone_marginal_block.json",
+   "n_genes": 5021,
+   "nfold": 5,
+   "significant_positive": {
+    "S": 0,
+    "A+S": 7,
+    "Sperp": 0,
+    "A+Sperp": 1,
+    "A+O": 2,
+    "A+S+O": 2
+   },
+   "n_priors": 9,
+   "degree_matched_AUC": {
+    "A": 0.7073997348211828,
+    "S": 0.6385483077280045,
+    "A+S": 0.7032719788549545,
+    "Sperp": 0.5288592623252775,
+    "A+Sperp": 0.7064813474370282
+   },
+   "mAP": {
+    "corum_pairs_filtered_inlib": {
+     "A": {
+      "mAP": 0.22613457958175717,
+      "P10": 0.16826126954921802,
+      "AUC": 0.6988091205617741,
+      "degree_matched_AUC": 0.7311586708900364,
+      "n_query": 1087
+     },
+     "S": {
+      "mAP": 0.10925560824022149,
+      "P10": 0.09070837166513339,
+      "AUC": 0.6517357317677588,
+      "degree_matched_AUC": 0.6775729125031354,
+      "n_query": 1087,
+      "delta_mAP": -0.1168789713415357,
+      "ci": [
+       -0.13002881362313642,
+       -0.10415426253938925
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.23133804995711624,
+      "P10": 0.16991720331186752,
+      "AUC": 0.7017589180614012,
+      "degree_matched_AUC": 0.729768322153752,
+      "n_query": 1087,
+      "delta_mAP": 0.005203470375359051,
+      "ci": [
+       0.002559179882057729,
+       0.008087676288310124
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.032685566038160696,
+      "P10": 0.03164673413063478,
+      "AUC": 0.5523040070513539,
+      "degree_matched_AUC": 0.5473326173073431,
+      "n_query": 1087,
+      "delta_mAP": -0.1934490135435965,
+      "ci": [
+       -0.21118194935416337,
+       -0.1761373006726008
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.22843612716712142,
+      "P10": 0.16835326586936522,
+      "AUC": 0.6987990562381858,
+      "degree_matched_AUC": 0.7304748351998669,
+      "n_query": 1087,
+      "delta_mAP": 0.002301547585364209,
+      "ci": [
+       0.0008933908730476829,
+       0.003850255547345111
+      ],
+      "p_holm": 0.003,
+      "reject": true
+     },
+     "A+O": {
+      "mAP": 0.22758972372755878,
+      "P10": 0.16826126954921805,
+      "AUC": 0.6992973873425798,
+      "degree_matched_AUC": 0.7329194994411268,
+      "n_query": 1087,
+      "delta_mAP": 0.0014551441458016015,
+      "ci": [
+       0.0005051035221350894,
+       0.002497553034500503
+      ],
+      "p_holm": 0.003,
+      "reject": true
+     },
+     "A+S+O": {
+      "mAP": 0.2292832139420974,
+      "P10": 0.1686292548298068,
+      "AUC": 0.6985892062067061,
+      "degree_matched_AUC": 0.7457546635664053,
+      "n_query": 1087,
+      "delta_mAP": 0.003148634360340232,
+      "ci": [
+       0.00011739972632549391,
+       0.0059023117999975104
+      ],
+      "p_holm": 0.043,
+      "reject": true
+     }
+    },
+    "corum_pairs_all_human_inlib": {
+     "A": {
+      "mAP": 0.18485312864955125,
+      "P10": 0.16621983914209115,
+      "AUC": 0.6628243537386653,
+      "degree_matched_AUC": 0.7073997348211828,
+      "n_query": 1492
+     },
+     "S": {
+      "mAP": 0.09540479940634986,
+      "P10": 0.09805630026809652,
+      "AUC": 0.6291081795188952,
+      "degree_matched_AUC": 0.6385483077280045,
+      "n_query": 1492,
+      "delta_mAP": -0.08944832924320138,
+      "ci": [
+       -0.099294546914742,
+       -0.07971150106500928
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.18973910876587766,
+      "P10": 0.16769436997319034,
+      "AUC": 0.6660649549099212,
+      "degree_matched_AUC": 0.7032719788549545,
+      "n_query": 1492,
+      "delta_mAP": 0.004885980116326475,
+      "ci": [
+       0.002861905702851874,
+       0.006990815252004998
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.028693873552293397,
+      "P10": 0.030428954423592496,
+      "AUC": 0.540583132622761,
+      "degree_matched_AUC": 0.5288592623252775,
+      "n_query": 1492,
+      "delta_mAP": -0.1561592550972578,
+      "ci": [
+       -0.169343539373771,
+       -0.1437079442337985
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.1861343649433171,
+      "P10": 0.16635388739946383,
+      "AUC": 0.6631281306960838,
+      "degree_matched_AUC": 0.7064813474370282,
+      "n_query": 1492,
+      "delta_mAP": 0.0012812362937658585,
+      "ci": [
+       8.18068686841554e-05,
+       0.002403666246186716
+      ],
+      "p_holm": 0.07,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.18586565016550674,
+      "P10": 0.16615281501340484,
+      "AUC": 0.662830608862516,
+      "degree_matched_AUC": 0.7093253391545515,
+      "n_query": 1492,
+      "delta_mAP": 0.0010125215159555755,
+      "ci": [
+       0.00033806828491444194,
+       0.0018284298482854687
+      ],
+      "p_holm": 0.0078,
+      "reject": true
+     },
+     "A+S+O": {
+      "mAP": 0.18697513960784692,
+      "P10": 0.16575067024128687,
+      "AUC": 0.6606891077290007,
+      "degree_matched_AUC": 0.7229092410700514,
+      "n_query": 1492,
+      "delta_mAP": 0.0021220109582956986,
+      "ci": [
+       -0.00013188569211011823,
+       0.004156275258163067
+      ],
+      "p_holm": 0.07,
+      "reject": false
+     }
+    },
+    "string_700_inlib": {
+     "A": {
+      "mAP": 0.10140872008726858,
+      "P10": 0.11186392224128074,
+      "AUC": 0.5988420210211026,
+      "degree_matched_AUC": 0.6708139613599131,
+      "n_query": 3498
+     },
+     "S": {
+      "mAP": 0.057471424081838654,
+      "P10": 0.06672384219554031,
+      "AUC": 0.5694714267947119,
+      "degree_matched_AUC": 0.6290558530292824,
+      "n_query": 3498,
+      "delta_mAP": -0.04393729600542993,
+      "ci": [
+       -0.048123033571277805,
+       -0.03970489391916776
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.10269244758385937,
+      "P10": 0.11226415094339623,
+      "AUC": 0.6011239016934048,
+      "degree_matched_AUC": 0.6733943547825173,
+      "n_query": 3498,
+      "delta_mAP": 0.0012837274965907873,
+      "ci": [
+       0.0003015551331294043,
+       0.0023001233826649104
+      ],
+      "p_holm": 0.0424,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.020172114557899756,
+      "P10": 0.01818181818181818,
+      "AUC": 0.51204383366107,
+      "degree_matched_AUC": 0.5203407456021462,
+      "n_query": 3498,
+      "delta_mAP": -0.08123660552936883,
+      "ci": [
+       -0.08695211958383639,
+       -0.07542773861920096
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.10130380461984946,
+      "P10": 0.11163522012578617,
+      "AUC": 0.5988771853446851,
+      "degree_matched_AUC": 0.6715668207722227,
+      "n_query": 3498,
+      "delta_mAP": -0.00010491546741911701,
+      "ci": [
+       -0.0006339076647231914,
+       0.0004312806993841777
+      ],
+      "p_holm": 1.0,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.10124113100267762,
+      "P10": 0.11180674671240709,
+      "AUC": 0.5982513650667118,
+      "degree_matched_AUC": 0.6703361057698197,
+      "n_query": 3498,
+      "delta_mAP": -0.00016758908459095623,
+      "ci": [
+       -0.0005807882800407053,
+       0.00016395967033684084
+      ],
+      "p_holm": 1.0,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.1015039884225796,
+      "P10": 0.1111206403659234,
+      "AUC": 0.5953844010555615,
+      "degree_matched_AUC": 0.6768202562920141,
+      "n_query": 3498,
+      "delta_mAP": 9.526833531102707e-05,
+      "ci": [
+       -0.0007357117815863511,
+       0.0009049554265203949
+      ],
+      "p_holm": 1.0,
+      "reject": false
+     }
+    },
+    "string_900_inlib": {
+     "A": {
+      "mAP": 0.1395809805967209,
+      "P10": 0.12122234720659918,
+      "AUC": 0.650258502304224,
+      "degree_matched_AUC": 0.7207404113502275,
+      "n_query": 2667
+     },
+     "S": {
+      "mAP": 0.06980001392785501,
+      "P10": 0.06981627296587928,
+      "AUC": 0.6062773488516411,
+      "degree_matched_AUC": 0.6644921866144842,
+      "n_query": 2667,
+      "delta_mAP": -0.0697809666688659,
+      "ci": [
+       -0.0764269624759365,
+       -0.06319407376599638
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.1421869521868991,
+      "P10": 0.12170978627671541,
+      "AUC": 0.6533228420590467,
+      "degree_matched_AUC": 0.7201725823632327,
+      "n_query": 2667,
+      "delta_mAP": 0.0026059715901782256,
+      "ci": [
+       0.0011177136176604334,
+       0.00413272925695103
+      ],
+      "p_holm": 0.004,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.020259643776885484,
+      "P10": 0.01754780652418448,
+      "AUC": 0.5235401745167577,
+      "degree_matched_AUC": 0.5375305837144218,
+      "n_query": 2667,
+      "delta_mAP": -0.11932133681983542,
+      "ci": [
+       -0.12794552932198208,
+       -0.11066234717599764
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.14003940589971187,
+      "P10": 0.12088488938882638,
+      "AUC": 0.6503739270957062,
+      "degree_matched_AUC": 0.7184276634268476,
+      "n_query": 2667,
+      "delta_mAP": 0.0004584253029909778,
+      "ci": [
+       -0.000433639902994874,
+       0.00134202493962119
+      ],
+      "p_holm": 0.9072,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.13943397355484105,
+      "P10": 0.12118485189351333,
+      "AUC": 0.6500345571168883,
+      "degree_matched_AUC": 0.7233743953306775,
+      "n_query": 2667,
+      "delta_mAP": -0.00014700704187983797,
+      "ci": [
+       -0.0008758920686775224,
+       0.00044509902438637553
+      ],
+      "p_holm": 0.9072,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.14020905669992015,
+      "P10": 0.12084739407574052,
+      "AUC": 0.6478185627281821,
+      "degree_matched_AUC": 0.7291032441641428,
+      "n_query": 2667,
+      "delta_mAP": 0.0006280761031992436,
+      "ci": [
+       -0.0007923703692755385,
+       0.0019995932444520775
+      ],
+      "p_holm": 0.9072,
+      "reject": false
+     }
+    },
+    "string_950_inlib": {
+     "A": {
+      "mAP": 0.16467411664359563,
+      "P10": 0.12801742919389977,
+      "AUC": 0.6770982044364654,
+      "degree_matched_AUC": 0.7367920198195061,
+      "n_query": 2295
+     },
+     "S": {
+      "mAP": 0.07894754126747305,
+      "P10": 0.07368191721132898,
+      "AUC": 0.6311643904451868,
+      "degree_matched_AUC": 0.6794987698214366,
+      "n_query": 2295,
+      "delta_mAP": -0.0857265753761226,
+      "ci": [
+       -0.0938430569016781,
+       -0.07760429125184612
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.16844242044410412,
+      "P10": 0.12849673202614378,
+      "AUC": 0.6810062923357928,
+      "degree_matched_AUC": 0.7445361020278224,
+      "n_query": 2295,
+      "delta_mAP": 0.0037683038005084752,
+      "ci": [
+       0.001886668255803766,
+       0.00569381064518808
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.02053781558045334,
+      "P10": 0.01803921568627451,
+      "AUC": 0.5350346466506819,
+      "degree_matched_AUC": 0.5429685899846474,
+      "n_query": 2295,
+      "delta_mAP": -0.1441363010631423,
+      "ci": [
+       -0.1546198493905522,
+       -0.1340022836645955
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.1657911881986313,
+      "P10": 0.12766884531590414,
+      "AUC": 0.6775591326285406,
+      "degree_matched_AUC": 0.7416323683320747,
+      "n_query": 2295,
+      "delta_mAP": 0.0011170715550356707,
+      "ci": [
+       0.00010003618439806746,
+       0.002205892761405251
+      ],
+      "p_holm": 0.09240000000000001,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.16476550830223374,
+      "P10": 0.12810457516339868,
+      "AUC": 0.6769630738619572,
+      "degree_matched_AUC": 0.7451862395322533,
+      "n_query": 2295,
+      "delta_mAP": 9.139165863809928e-05,
+      "ci": [
+       -0.0006226827122572289,
+       0.0007535102866274683
+      ],
+      "p_holm": 0.7734,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.166402418919397,
+      "P10": 0.12806100217864924,
+      "AUC": 0.6755675937552907,
+      "degree_matched_AUC": 0.7510029093320846,
+      "n_query": 2295,
+      "delta_mAP": 0.0017283022758013975,
+      "ci": [
+       6.840314236391768e-05,
+       0.0032823229012654736
+      ],
+      "p_holm": 0.09240000000000001,
+      "reject": false
+     }
+    },
+    "stringch_experimental_inlib": {
+     "A": {
+      "mAP": 0.1725711684094105,
+      "P10": 0.14774774774774777,
+      "AUC": 0.6813322252195416,
+      "degree_matched_AUC": 0.7461033610547809,
+      "n_query": 2109
+     },
+     "S": {
+      "mAP": 0.08522178164426057,
+      "P10": 0.0858226647700332,
+      "AUC": 0.6323937291717255,
+      "degree_matched_AUC": 0.6858368387698557,
+      "n_query": 2109,
+      "delta_mAP": -0.08734938676514994,
+      "ci": [
+       -0.09574290398592132,
+       -0.07906335258603212
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.17577701488015016,
+      "P10": 0.14817449027975343,
+      "AUC": 0.685497042733812,
+      "degree_matched_AUC": 0.7510969972517333,
+      "n_query": 2109,
+      "delta_mAP": 0.003205846470739656,
+      "ci": [
+       0.001374314441910928,
+       0.005153046354576125
+      ],
+      "p_holm": 0.0024,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.023536203411528796,
+      "P10": 0.021669037458511144,
+      "AUC": 0.5321925024334869,
+      "degree_matched_AUC": 0.5324381748004999,
+      "n_query": 2109,
+      "delta_mAP": -0.1490349649978817,
+      "ci": [
+       -0.15966438641288763,
+       -0.13855836822527598
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.17364199031073613,
+      "P10": 0.14755808440018967,
+      "AUC": 0.6816931367104309,
+      "degree_matched_AUC": 0.7446291603533208,
+      "n_query": 2109,
+      "delta_mAP": 0.001070821901325621,
+      "ci": [
+       2.360461443566379e-05,
+       0.00219663814408467
+      ],
+      "p_holm": 0.1344,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.17249299947521152,
+      "P10": 0.14774774774774774,
+      "AUC": 0.6809724548025098,
+      "degree_matched_AUC": 0.7499650621271916,
+      "n_query": 2109,
+      "delta_mAP": -7.816893419898392e-05,
+      "ci": [
+       -0.0008275961176605675,
+       0.0005517921674877822
+      ],
+      "p_holm": 0.8612,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.17407064015363233,
+      "P10": 0.1465149359886202,
+      "AUC": 0.6781993006205752,
+      "degree_matched_AUC": 0.761033746283022,
+      "n_query": 2109,
+      "delta_mAP": 0.0014994717442218222,
+      "ci": [
+       -0.00047772572353086936,
+       0.003362911044518108
+      ],
+      "p_holm": 0.2716,
+      "reject": false
+     }
+    },
+    "stringch_database_inlib": {
+     "A": {
+      "mAP": 0.1638102675692408,
+      "P10": 0.11053751995742415,
+      "AUC": 0.6696175907578191,
+      "degree_matched_AUC": 0.7363012596201807,
+      "n_query": 1879
+     },
+     "S": {
+      "mAP": 0.06876060594164198,
+      "P10": 0.053060138371474184,
+      "AUC": 0.6190398863626106,
+      "degree_matched_AUC": 0.6552700460627521,
+      "n_query": 1879,
+      "delta_mAP": -0.09504966162759883,
+      "ci": [
+       -0.10437300365961567,
+       -0.08558475080119496
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.1682725777868238,
+      "P10": 0.11053751995742417,
+      "AUC": 0.6720148741861885,
+      "degree_matched_AUC": 0.7355545545401235,
+      "n_query": 1879,
+      "delta_mAP": 0.00446231021758304,
+      "ci": [
+       0.0023759716380757413,
+       0.006693654895469075
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.021632279381207098,
+      "P10": 0.017881852048962216,
+      "AUC": 0.5372056208088837,
+      "degree_matched_AUC": 0.5611614120229963,
+      "n_query": 1879,
+      "delta_mAP": -0.1421779881880337,
+      "ci": [
+       -0.1537509774167729,
+       -0.1302439509218755
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.1648401282326629,
+      "P10": 0.11000532197977647,
+      "AUC": 0.6696547443294418,
+      "degree_matched_AUC": 0.7347462690620248,
+      "n_query": 1879,
+      "delta_mAP": 0.0010298606634220706,
+      "ci": [
+       -0.00035034996152760235,
+       0.002480283711908474
+      ],
+      "p_holm": 0.2952,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.1638049653051032,
+      "P10": 0.11059073975518893,
+      "AUC": 0.6696440206891289,
+      "degree_matched_AUC": 0.7338578370680566,
+      "n_query": 1879,
+      "delta_mAP": -5.302264137607922e-06,
+      "ci": [
+       -0.0008449071815457258,
+       0.0007230008476218088
+      ],
+      "p_holm": 0.9598,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.16623585181751113,
+      "P10": 0.11021820117083554,
+      "AUC": 0.6688613800898164,
+      "degree_matched_AUC": 0.7430621275413809,
+      "n_query": 1879,
+      "delta_mAP": 0.0024255842482703172,
+      "ci": [
+       0.0006314986068538139,
+       0.004247573020415692
+      ],
+      "p_holm": 0.019799999999999998,
+      "reject": true
+     }
+    },
+    "stringch_coexpression_inlib": {
+     "A": {
+      "mAP": 0.18475291139753727,
+      "P10": 0.17272727272727273,
+      "AUC": 0.7060400984768062,
+      "degree_matched_AUC": 0.7193231141098779,
+      "n_query": 781
+     },
+     "S": {
+      "mAP": 0.13618933085064883,
+      "P10": 0.13597951344430217,
+      "AUC": 0.6889249388861769,
+      "degree_matched_AUC": 0.6822433352958853,
+      "n_query": 781,
+      "delta_mAP": -0.04856358054688843,
+      "ci": [
+       -0.06090471844527965,
+       -0.03703941710362802
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.1867626246305077,
+      "P10": 0.17541613316261204,
+      "AUC": 0.7121995293061947,
+      "degree_matched_AUC": 0.7201031135458955,
+      "n_query": 781,
+      "delta_mAP": 0.0020097132329704643,
+      "ci": [
+       -0.0006081731486446419,
+       0.004354877391417432
+      ],
+      "p_holm": 0.4784,
+      "reject": false
+     },
+     "Sperp": {
+      "mAP": 0.031230569711427795,
+      "P10": 0.033034571062740076,
+      "AUC": 0.550326085487109,
+      "degree_matched_AUC": 0.5548802456599502,
+      "n_query": 781,
+      "delta_mAP": -0.15352234168610945,
+      "ci": [
+       -0.17159732197698815,
+       -0.1364503039278587
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.1848898254814894,
+      "P10": 0.17439180537772087,
+      "AUC": 0.7062986963082005,
+      "degree_matched_AUC": 0.7102566125862969,
+      "n_query": 781,
+      "delta_mAP": 0.00013691408395213994,
+      "ci": [
+       -0.0010358637390435706,
+       0.0013884447664391402
+      ],
+      "p_holm": 1.0,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.18530593196030526,
+      "P10": 0.17336747759282972,
+      "AUC": 0.7048175884856976,
+      "degree_matched_AUC": 0.7131013619816416,
+      "n_query": 781,
+      "delta_mAP": 0.0005530205627680174,
+      "ci": [
+       -0.00016396448950240346,
+       0.0013540466114946475
+      ],
+      "p_holm": 0.4784,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.18467206319122134,
+      "P10": 0.17464788732394368,
+      "AUC": 0.7007797546640688,
+      "degree_matched_AUC": 0.7289697207052546,
+      "n_query": 781,
+      "delta_mAP": -8.084820631587246e-05,
+      "ci": [
+       -0.0018288577574110555,
+       0.0016464904028911074
+      ],
+      "p_holm": 1.0,
+      "reject": false
+     }
+    },
+    "stringch_textmining_inlib": {
+     "A": {
+      "mAP": 0.12529276915063547,
+      "P10": 0.07233185662505034,
+      "AUC": 0.6445794902895543,
+      "degree_matched_AUC": 0.7046946572419348,
+      "n_query": 2483
+     },
+     "S": {
+      "mAP": 0.05146746969346783,
+      "P10": 0.03503826016915022,
+      "AUC": 0.6050986394706088,
+      "degree_matched_AUC": 0.6276217624720097,
+      "n_query": 2483,
+      "delta_mAP": -0.07382529945716766,
+      "ci": [
+       -0.08144398637965694,
+       -0.06627153078191375
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.12690040611757938,
+      "P10": 0.0725332259363673,
+      "AUC": 0.6469856074606338,
+      "degree_matched_AUC": 0.7068936797393504,
+      "n_query": 2483,
+      "delta_mAP": 0.0016076369669438854,
+      "ci": [
+       -0.00024342105965214543,
+       0.003498221108352736
+      ],
+      "p_holm": 0.356,
+      "reject": false
+     },
+     "Sperp": {
+      "mAP": 0.016312889454956434,
+      "P10": 0.01135722915827628,
+      "AUC": 0.5327393505006205,
+      "degree_matched_AUC": 0.5480834489093444,
+      "n_query": 2483,
+      "delta_mAP": -0.10897987969567907,
+      "ci": [
+       -0.11817102383625806,
+       -0.09991262948835777
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.12599455073301014,
+      "P10": 0.07225130890052356,
+      "AUC": 0.644949051163252,
+      "degree_matched_AUC": 0.6962107186698293,
+      "n_query": 2483,
+      "delta_mAP": 0.0007017815823746298,
+      "ci": [
+       -0.0007700555794394697,
+       0.002077903665151163
+      ],
+      "p_holm": 0.723,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.1251364976380116,
+      "P10": 0.07233185662505034,
+      "AUC": 0.644731623302745,
+      "degree_matched_AUC": 0.6933818310483213,
+      "n_query": 2483,
+      "delta_mAP": -0.00015627151262386697,
+      "ci": [
+       -0.0011657443374819144,
+       0.0006546383629711341
+      ],
+      "p_holm": 0.7508,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.1262505562072185,
+      "P10": 0.07168747482883608,
+      "AUC": 0.6447272755922728,
+      "degree_matched_AUC": 0.7054122592635561,
+      "n_query": 2483,
+      "delta_mAP": 0.000957787056583035,
+      "ci": [
+       -0.0006872426175332344,
+       0.0025175571203893605
+      ],
+      "p_holm": 0.723,
+      "reject": false
+     }
+    }
+   }
+  },
+  "eval_hard_clone_marginal_stratified": {
+   "path": "/mnt/SPATIAL/vnext/eval/eval_hard_clone_marginal_stratified.json",
+   "n_genes": 5021,
+   "nfold": 5,
+   "significant_positive": {
+    "S": 0,
+    "A+S": 5,
+    "Sperp": 0,
+    "A+Sperp": 2,
+    "A+O": 2,
+    "A+S+O": 1
+   },
+   "n_priors": 9,
+   "degree_matched_AUC": {
+    "A": 0.7073997348211828,
+    "S": 0.6388136660046668,
+    "A+S": 0.7023738374700976,
+    "Sperp": 0.5255696048773244,
+    "A+Sperp": 0.7064039091413575
+   },
+   "mAP": {
+    "corum_pairs_filtered_inlib": {
+     "A": {
+      "mAP": 0.22613457958175717,
+      "P10": 0.16826126954921802,
+      "AUC": 0.6988091205617741,
+      "degree_matched_AUC": 0.7311586708900364,
+      "n_query": 1087
+     },
+     "S": {
+      "mAP": 0.1087018737420101,
+      "P10": 0.08840846366145354,
+      "AUC": 0.6469481434999234,
+      "degree_matched_AUC": 0.6765389188554629,
+      "n_query": 1087,
+      "delta_mAP": -0.1174327058397471,
+      "ci": [
+       -0.13071829738412266,
+       -0.10461861220236349
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.23039497817153215,
+      "P10": 0.16715731370745168,
+      "AUC": 0.7016540325576939,
+      "degree_matched_AUC": 0.7290588108468621,
+      "n_query": 1087,
+      "delta_mAP": 0.004260398589774944,
+      "ci": [
+       0.0012436717279993902,
+       0.007438592759445158
+      ],
+      "p_holm": 0.0084,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.03250988746690568,
+      "P10": 0.03238270469181233,
+      "AUC": 0.5529117840640732,
+      "degree_matched_AUC": 0.5488873626590619,
+      "n_query": 1087,
+      "delta_mAP": -0.1936246921148515,
+      "ci": [
+       -0.21119029055379654,
+       -0.1763124588662928
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.22878005346566904,
+      "P10": 0.16853725850965964,
+      "AUC": 0.698764065648459,
+      "degree_matched_AUC": 0.730494581360871,
+      "n_query": 1087,
+      "delta_mAP": 0.0026454738839118766,
+      "ci": [
+       0.0011138107740521098,
+       0.004298475926671296
+      ],
+      "p_holm": 0.0024,
+      "reject": true
+     },
+     "A+O": {
+      "mAP": 0.2275939275374973,
+      "P10": 0.16816927322907085,
+      "AUC": 0.6992362591858569,
+      "degree_matched_AUC": 0.7325317964834255,
+      "n_query": 1087,
+      "delta_mAP": 0.0014593479557400838,
+      "ci": [
+       0.0005949009436024977,
+       0.0024466191186778264
+      ],
+      "p_holm": 0.0024,
+      "reject": true
+     },
+     "A+S+O": {
+      "mAP": 0.22843457988820579,
+      "P10": 0.16807727690892366,
+      "AUC": 0.6984822661448609,
+      "degree_matched_AUC": 0.7447936643172259,
+      "n_query": 1087,
+      "delta_mAP": 0.0023000003064485718,
+      "ci": [
+       -0.000638287991167923,
+       0.004904361565306511
+      ],
+      "p_holm": 0.118,
+      "reject": false
+     }
+    },
+    "corum_pairs_all_human_inlib": {
+     "A": {
+      "mAP": 0.18485312864955125,
+      "P10": 0.16621983914209115,
+      "AUC": 0.6628243537386653,
+      "degree_matched_AUC": 0.7073997348211828,
+      "n_query": 1492
+     },
+     "S": {
+      "mAP": 0.09477407861737788,
+      "P10": 0.09457104557640748,
+      "AUC": 0.6239399464236387,
+      "degree_matched_AUC": 0.6388136660046668,
+      "n_query": 1492,
+      "delta_mAP": -0.09007905003217333,
+      "ci": [
+       -0.09991226106422382,
+       -0.08041844191098335
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.18951881771734055,
+      "P10": 0.16595174262734586,
+      "AUC": 0.6661905411936846,
+      "degree_matched_AUC": 0.7023738374700976,
+      "n_query": 1492,
+      "delta_mAP": 0.00466568906778935,
+      "ci": [
+       0.002334310419344021,
+       0.0070282480620465024
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.029139511663040907,
+      "P10": 0.030361930294906164,
+      "AUC": 0.5400396507196675,
+      "degree_matched_AUC": 0.5255696048773244,
+      "n_query": 1492,
+      "delta_mAP": -0.1557136169865103,
+      "ci": [
+       -0.16892131944669056,
+       -0.1433452006718305
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.1866500962656573,
+      "P10": 0.1662868632707775,
+      "AUC": 0.6630033950742873,
+      "degree_matched_AUC": 0.7064039091413575,
+      "n_query": 1492,
+      "delta_mAP": 0.00179696761610606,
+      "ci": [
+       0.0007800664848356423,
+       0.0028711880815132226
+      ],
+      "p_holm": 0.0018,
+      "reject": true
+     },
+     "A+O": {
+      "mAP": 0.18586549431260183,
+      "P10": 0.16621983914209115,
+      "AUC": 0.6627981804638575,
+      "degree_matched_AUC": 0.7091318268994964,
+      "n_query": 1492,
+      "delta_mAP": 0.0010123656630506136,
+      "ci": [
+       0.0003765609094868192,
+       0.001792642689541014
+      ],
+      "p_holm": 0.0018,
+      "reject": true
+     },
+     "A+S+O": {
+      "mAP": 0.18653488959608758,
+      "P10": 0.16575067024128687,
+      "AUC": 0.6606850910471154,
+      "degree_matched_AUC": 0.722254959483623,
+      "n_query": 1492,
+      "delta_mAP": 0.0016817609465363764,
+      "ci": [
+       -0.0005057171257067703,
+       0.0036199095207760995
+      ],
+      "p_holm": 0.1236,
+      "reject": false
+     }
+    },
+    "string_700_inlib": {
+     "A": {
+      "mAP": 0.10140872008726858,
+      "P10": 0.11186392224128074,
+      "AUC": 0.5988420210211026,
+      "degree_matched_AUC": 0.6708139613599131,
+      "n_query": 3498
+     },
+     "S": {
+      "mAP": 0.057184524611827076,
+      "P10": 0.06506575185820469,
+      "AUC": 0.5665614847694417,
+      "degree_matched_AUC": 0.6287492304660306,
+      "n_query": 3498,
+      "delta_mAP": -0.0442241954754415,
+      "ci": [
+       -0.04848251989690217,
+       -0.03994353526725507
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.10235406271225864,
+      "P10": 0.11137793024585478,
+      "AUC": 0.6008884830928733,
+      "degree_matched_AUC": 0.6737802940069416,
+      "n_query": 3498,
+      "delta_mAP": 0.0009453426249900553,
+      "ci": [
+       -4.944758402688054e-05,
+       0.0019597247995401727
+      ],
+      "p_holm": 0.2568,
+      "reject": false
+     },
+     "Sperp": {
+      "mAP": 0.02019740112853525,
+      "P10": 0.018210405946255004,
+      "AUC": 0.5122046988790405,
+      "degree_matched_AUC": 0.5227317207869129,
+      "n_query": 3498,
+      "delta_mAP": -0.08121131895873333,
+      "ci": [
+       -0.08694731766443349,
+       -0.07539303180123369
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.10136606510586,
+      "P10": 0.11183533447684392,
+      "AUC": 0.5988512330568595,
+      "degree_matched_AUC": 0.6715079098996064,
+      "n_query": 3498,
+      "delta_mAP": -4.265498140858709e-05,
+      "ci": [
+       -0.0005870390369235474,
+       0.0005119571299076932
+      ],
+      "p_holm": 1.0,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.10124296333509837,
+      "P10": 0.11180674671240709,
+      "AUC": 0.5982566005648866,
+      "degree_matched_AUC": 0.6701333696615284,
+      "n_query": 3498,
+      "delta_mAP": -0.000165756752170208,
+      "ci": [
+       -0.0005669775020704251,
+       0.0001482147438993078
+      ],
+      "p_holm": 1.0,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.10136637881321348,
+      "P10": 0.11123499142367067,
+      "AUC": 0.595434957720575,
+      "degree_matched_AUC": 0.6762919259755329,
+      "n_query": 3498,
+      "delta_mAP": -4.234127405510274e-05,
+      "ci": [
+       -0.0008235767801535725,
+       0.0006965462751354056
+      ],
+      "p_holm": 1.0,
+      "reject": false
+     }
+    },
+    "string_900_inlib": {
+     "A": {
+      "mAP": 0.1395809805967209,
+      "P10": 0.12122234720659918,
+      "AUC": 0.650258502304224,
+      "degree_matched_AUC": 0.7207404113502275,
+      "n_query": 2667
+     },
+     "S": {
+      "mAP": 0.06925300834071448,
+      "P10": 0.06782902137232846,
+      "AUC": 0.6038711305936618,
+      "degree_matched_AUC": 0.6651780856928282,
+      "n_query": 2667,
+      "delta_mAP": -0.07032797225600643,
+      "ci": [
+       -0.07708777153946421,
+       -0.06375457593234987
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.14144427861760114,
+      "P10": 0.1210723659542557,
+      "AUC": 0.6533225925856091,
+      "degree_matched_AUC": 0.7201007876320308,
+      "n_query": 2667,
+      "delta_mAP": 0.0018632980208802665,
+      "ci": [
+       0.00026709981286363575,
+       0.0034439959599521877
+      ],
+      "p_holm": 0.096,
+      "reject": false
+     },
+     "Sperp": {
+      "mAP": 0.020513556730870217,
+      "P10": 0.01792275965504312,
+      "AUC": 0.5231364752185375,
+      "degree_matched_AUC": 0.5384567531134079,
+      "n_query": 2667,
+      "delta_mAP": -0.11906742386585067,
+      "ci": [
+       -0.12778308737131533,
+       -0.11043656732132567
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.14011883334075664,
+      "P10": 0.12084739407574052,
+      "AUC": 0.6503127316703341,
+      "degree_matched_AUC": 0.7184087824651566,
+      "n_query": 2667,
+      "delta_mAP": 0.0005378527440357432,
+      "ci": [
+       -0.00035737432326037917,
+       0.0014271056594853677
+      ],
+      "p_holm": 0.6894,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.13931926959487662,
+      "P10": 0.12114735658042744,
+      "AUC": 0.6499886162152894,
+      "degree_matched_AUC": 0.7230914485441071,
+      "n_query": 2667,
+      "delta_mAP": -0.00026171100184428945,
+      "ci": [
+       -0.0009759343107927008,
+       0.0003103272662136231
+      ],
+      "p_holm": 0.6894,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.140205711723471,
+      "P10": 0.12073490813648294,
+      "AUC": 0.6479361551962243,
+      "degree_matched_AUC": 0.7285240041711344,
+      "n_query": 2667,
+      "delta_mAP": 0.0006247311267500695,
+      "ci": [
+       -0.0007417477402166014,
+       0.001908580315190967
+      ],
+      "p_holm": 0.6894,
+      "reject": false
+     }
+    },
+    "string_950_inlib": {
+     "A": {
+      "mAP": 0.16467411664359563,
+      "P10": 0.12801742919389977,
+      "AUC": 0.6770982044364654,
+      "degree_matched_AUC": 0.7367920198195061,
+      "n_query": 2295
+     },
+     "S": {
+      "mAP": 0.07772471641522598,
+      "P10": 0.07150326797385621,
+      "AUC": 0.628346968749373,
+      "degree_matched_AUC": 0.6798724740089815,
+      "n_query": 2295,
+      "delta_mAP": -0.08694940022836967,
+      "ci": [
+       -0.09505139747639114,
+       -0.0788292924114895
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.1681699244495499,
+      "P10": 0.1277124183006536,
+      "AUC": 0.6814797163121672,
+      "degree_matched_AUC": 0.7450106140384192,
+      "n_query": 2295,
+      "delta_mAP": 0.0034958078059542648,
+      "ci": [
+       0.0013959907225233271,
+       0.0055434919730832964
+      ],
+      "p_holm": 0.0016,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.02160300060349813,
+      "P10": 0.01821350762527233,
+      "AUC": 0.5344955230584347,
+      "degree_matched_AUC": 0.5428777771073187,
+      "n_query": 2295,
+      "delta_mAP": -0.1430711160400975,
+      "ci": [
+       -0.1534753484864322,
+       -0.13285768610736742
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.16586387116629434,
+      "P10": 0.12749455337690632,
+      "AUC": 0.6775169412757017,
+      "degree_matched_AUC": 0.7416477963938449,
+      "n_query": 2295,
+      "delta_mAP": 0.0011897545226987145,
+      "ci": [
+       0.00018155241020663667,
+       0.002267547952482301
+      ],
+      "p_holm": 0.056400000000000006,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.16471147905754574,
+      "P10": 0.12810457516339868,
+      "AUC": 0.6769144806077024,
+      "degree_matched_AUC": 0.7449024630613093,
+      "n_query": 2295,
+      "delta_mAP": 3.736241395009068e-05,
+      "ci": [
+       -0.0006898537313009121,
+       0.0006964350579777257
+      ],
+      "p_holm": 0.8858,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.16621498030477475,
+      "P10": 0.12775599128540305,
+      "AUC": 0.6756355483980431,
+      "degree_matched_AUC": 0.7503221531816406,
+      "n_query": 2295,
+      "delta_mAP": 0.0015408636611790986,
+      "ci": [
+       -7.059999296033572e-05,
+       0.0030285589343073747
+      ],
+      "p_holm": 0.1212,
+      "reject": false
+     }
+    },
+    "stringch_experimental_inlib": {
+     "A": {
+      "mAP": 0.1725711684094105,
+      "P10": 0.14774774774774777,
+      "AUC": 0.6813322252195416,
+      "degree_matched_AUC": 0.7461033610547809,
+      "n_query": 2109
+     },
+     "S": {
+      "mAP": 0.08450348719033565,
+      "P10": 0.08397344713134187,
+      "AUC": 0.6287726665544889,
+      "degree_matched_AUC": 0.6859563565922213,
+      "n_query": 2109,
+      "delta_mAP": -0.08806768121907485,
+      "ci": [
+       -0.09658234511000888,
+       -0.07972106433918054
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.1758005362967314,
+      "P10": 0.14708392603129444,
+      "AUC": 0.6860979869017254,
+      "degree_matched_AUC": 0.7512431340615668,
+      "n_query": 2109,
+      "delta_mAP": 0.003229367887320892,
+      "ci": [
+       0.0011133764545959728,
+       0.005391059154390728
+      ],
+      "p_holm": 0.0096,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.023899368326514188,
+      "P10": 0.022048364153627317,
+      "AUC": 0.5334865283303408,
+      "degree_matched_AUC": 0.531044437395946,
+      "n_query": 2109,
+      "delta_mAP": -0.1486718000828963,
+      "ci": [
+       -0.15933322320387924,
+       -0.13824678850468958
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.17376382782483182,
+      "P10": 0.1475580844001897,
+      "AUC": 0.6817598796661333,
+      "degree_matched_AUC": 0.7446174480918588,
+      "n_query": 2109,
+      "delta_mAP": 0.0011926594154213095,
+      "ci": [
+       0.00010636640440494961,
+       0.002337903738777049
+      ],
+      "p_holm": 0.09480000000000001,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.17244100533058596,
+      "P10": 0.1476529160739687,
+      "AUC": 0.6809334926919707,
+      "degree_matched_AUC": 0.7497226292678991,
+      "n_query": 2109,
+      "delta_mAP": -0.00013016307882454813,
+      "ci": [
+       -0.0008317628096084145,
+       0.0004525632104589251
+      ],
+      "p_holm": 0.7376,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.1740263790473801,
+      "P10": 0.14665718349928877,
+      "AUC": 0.6783530217967948,
+      "degree_matched_AUC": 0.7605308602034679,
+      "n_query": 2109,
+      "delta_mAP": 0.0014552106379696144,
+      "ci": [
+       -0.0004288532584326377,
+       0.003227590442674403
+      ],
+      "p_holm": 0.254,
+      "reject": false
+     }
+    },
+    "stringch_database_inlib": {
+     "A": {
+      "mAP": 0.1638102675692408,
+      "P10": 0.11053751995742415,
+      "AUC": 0.6696175907578191,
+      "degree_matched_AUC": 0.7363012596201807,
+      "n_query": 1879
+     },
+     "S": {
+      "mAP": 0.06849625808134151,
+      "P10": 0.05167642362959021,
+      "AUC": 0.6188101179266731,
+      "degree_matched_AUC": 0.6552403144720043,
+      "n_query": 1879,
+      "delta_mAP": -0.09531400948789928,
+      "ci": [
+       -0.10473300313320708,
+       -0.08581995078640448
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.16758409211471215,
+      "P10": 0.1092602448110697,
+      "AUC": 0.672769924191761,
+      "degree_matched_AUC": 0.7364140764178952,
+      "n_query": 1879,
+      "delta_mAP": 0.0037738245454713637,
+      "ci": [
+       0.0013378805437113072,
+       0.006293811483290364
+      ],
+      "p_holm": 0.0064,
+      "reject": true
+     },
+     "Sperp": {
+      "mAP": 0.022167771809710128,
+      "P10": 0.017828632251197445,
+      "AUC": 0.5402564567443823,
+      "degree_matched_AUC": 0.5630667286784673,
+      "n_query": 1879,
+      "delta_mAP": -0.14164249575953064,
+      "ci": [
+       -0.1532022712731968,
+       -0.12989033306176592
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.16511114725320983,
+      "P10": 0.11000532197977649,
+      "AUC": 0.6697749944593787,
+      "degree_matched_AUC": 0.7348017455577659,
+      "n_query": 1879,
+      "delta_mAP": 0.001300879683969038,
+      "ci": [
+       6.625709695471261e-05,
+       0.0025580166000143388
+      ],
+      "p_holm": 0.072,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.16370040018171922,
+      "P10": 0.1106439595529537,
+      "AUC": 0.6696993455873688,
+      "degree_matched_AUC": 0.7337866132625211,
+      "n_query": 1879,
+      "delta_mAP": -0.00010986738752155479,
+      "ci": [
+       -0.0009414971906177053,
+       0.0005959685511242696
+      ],
+      "p_holm": 0.82,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.16623771690423655,
+      "P10": 0.11011176157530603,
+      "AUC": 0.6690342317089281,
+      "degree_matched_AUC": 0.7423873342545674,
+      "n_query": 1879,
+      "delta_mAP": 0.002427449334995755,
+      "ci": [
+       0.0006360857171947394,
+       0.004258653241832671
+      ],
+      "p_holm": 0.019200000000000002,
+      "reject": true
+     }
+    },
+    "stringch_coexpression_inlib": {
+     "A": {
+      "mAP": 0.18475291139753727,
+      "P10": 0.17272727272727273,
+      "AUC": 0.7060400984768062,
+      "degree_matched_AUC": 0.7193231141098779,
+      "n_query": 781
+     },
+     "S": {
+      "mAP": 0.13084160422844202,
+      "P10": 0.13137003841229195,
+      "AUC": 0.6838767643007083,
+      "degree_matched_AUC": 0.6791748705032516,
+      "n_query": 781,
+      "delta_mAP": -0.05391130716909522,
+      "ci": [
+       -0.06529983266464955,
+       -0.04317815725339874
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.18816385457755602,
+      "P10": 0.1764404609475032,
+      "AUC": 0.7129267106206507,
+      "degree_matched_AUC": 0.7196588462931413,
+      "n_query": 781,
+      "delta_mAP": 0.003410943180018789,
+      "ci": [
+       0.0006242011301992547,
+       0.006400559773326805
+      ],
+      "p_holm": 0.0592,
+      "reject": false
+     },
+     "Sperp": {
+      "mAP": 0.03057894811415714,
+      "P10": 0.035211267605633804,
+      "AUC": 0.5439897792941684,
+      "degree_matched_AUC": 0.553322095802581,
+      "n_query": 781,
+      "delta_mAP": -0.15417396328338012,
+      "ci": [
+       -0.1720155507432048,
+       -0.13735987305079922
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.1847706874265555,
+      "P10": 0.17349551856594111,
+      "AUC": 0.7060086203335566,
+      "degree_matched_AUC": 0.7102159311119935,
+      "n_query": 781,
+      "delta_mAP": 1.7776029018235396e-05,
+      "ci": [
+       -0.0010470465528863858,
+       0.0011456261889499927
+      ],
+      "p_holm": 1.0,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.1851341587172762,
+      "P10": 0.17349551856594111,
+      "AUC": 0.7047870252557058,
+      "degree_matched_AUC": 0.7127894447296119,
+      "n_query": 781,
+      "delta_mAP": 0.00038124731973894764,
+      "ci": [
+       -0.0003092188987879756,
+       0.001175141190087147
+      ],
+      "p_holm": 0.9732000000000001,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.18505874055916055,
+      "P10": 0.17439180537772087,
+      "AUC": 0.7010319974791924,
+      "degree_matched_AUC": 0.7287087467678484,
+      "n_query": 781,
+      "delta_mAP": 0.00030582916162325805,
+      "ci": [
+       -0.001386928602250424,
+       0.002013169678451914
+      ],
+      "p_holm": 1.0,
+      "reject": false
+     }
+    },
+    "stringch_textmining_inlib": {
+     "A": {
+      "mAP": 0.12529276915063547,
+      "P10": 0.07233185662505034,
+      "AUC": 0.6445794902895543,
+      "degree_matched_AUC": 0.7046946572419348,
+      "n_query": 2483
+     },
+     "S": {
+      "mAP": 0.05241532512223311,
+      "P10": 0.03387031816351188,
+      "AUC": 0.6005380037819276,
+      "degree_matched_AUC": 0.626619299766942,
+      "n_query": 2483,
+      "delta_mAP": -0.07287744402840238,
+      "ci": [
+       -0.08049382956165937,
+       -0.06534349855631759
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+S": {
+      "mAP": 0.12650592768269095,
+      "P10": 0.07184857027788967,
+      "AUC": 0.6467452500625066,
+      "degree_matched_AUC": 0.7059695274209346,
+      "n_query": 2483,
+      "delta_mAP": 0.0012131585320554678,
+      "ci": [
+       -0.000813670599123909,
+       0.0032348898910484927
+      ],
+      "p_holm": 0.9712,
+      "reject": false
+     },
+     "Sperp": {
+      "mAP": 0.016934972674435066,
+      "P10": 0.010954490535642366,
+      "AUC": 0.5314851345794277,
+      "degree_matched_AUC": 0.5468961532091576,
+      "n_query": 2483,
+      "delta_mAP": -0.10835779647620042,
+      "ci": [
+       -0.11753096941723283,
+       -0.0992974243662641
+      ],
+      "p_holm": 0.0,
+      "reject": true
+     },
+     "A+Sperp": {
+      "mAP": 0.12601695657292467,
+      "P10": 0.07237213048731372,
+      "AUC": 0.6448977154782306,
+      "degree_matched_AUC": 0.696093854873874,
+      "n_query": 2483,
+      "delta_mAP": 0.0007241874222891669,
+      "ci": [
+       -0.0006925560477370197,
+       0.0020174521205850488
+      ],
+      "p_holm": 0.9712,
+      "reject": false
+     },
+     "A+O": {
+      "mAP": 0.12501171308313577,
+      "P10": 0.07245267821184052,
+      "AUC": 0.6446859990152322,
+      "degree_matched_AUC": 0.6933151587677278,
+      "n_query": 2483,
+      "delta_mAP": -0.00028105606749972593,
+      "ci": [
+       -0.0013938811595154519,
+       0.0006279885717733457
+      ],
+      "p_holm": 0.9712,
+      "reject": false
+     },
+     "A+S+O": {
+      "mAP": 0.12589517639695633,
+      "P10": 0.07164720096657269,
+      "AUC": 0.6445675464691366,
+      "degree_matched_AUC": 0.7048524270435178,
+      "n_query": 2483,
+      "delta_mAP": 0.000602407246320828,
+      "ci": [
+       -0.0010170155492404886,
+       0.0020972712917216186
+      ],
+      "p_holm": 0.9712,
+      "reject": false
+     }
+    }
+   }
+  }
+ },
+ "periscope_transfer": {
+  "A549": {
+   "path": "/mnt/PERISCOPE/vnext/perm_A549_marginal_block.npz",
+   "n_genes": 20393,
+   "n_testable": 19809,
+   "n_OR": 382,
+   "lambda_OR_pheno": 1.1497843913396437,
+   "lambda_OR_geom": 1.2187227385486115,
+   "genes_called": 36,
+   "OR_calls": 2,
+   "genes_by_band": [
+    29,
+    11,
+    12
+   ]
+  },
+  "HeLa": {
+   "path": "/mnt/PERISCOPE/vnext/perm_HeLa_marginal_block.npz",
+   "n_genes": 20422,
+   "n_testable": 20027,
+   "n_OR": 382,
+   "lambda_OR_pheno": 1.150681477518247,
+   "lambda_OR_geom": 1.130648029814294,
+   "genes_called": 26,
+   "OR_calls": 0,
+   "genes_by_band": [
+    18,
+    8,
+    11
+   ]
+  }
+ }
+}

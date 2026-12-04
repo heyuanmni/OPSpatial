@@ -1,0 +1,169 @@
+{
+ "winner": "mknn4",
+ "results": {
+  "r16": {
+   "degree": null,
+   "isolated": 0.16928952935483033,
+   "cp_spearman": 0.15595158231128045,
+   "or_ratio": 0.9434327142437702,
+   "reliability": 0.05827706520564888,
+   "lam1": 1.8989343206192524,
+   "n_pos": 31,
+   "edges_per_gene": 1234.0
+  },
+  "r24": {
+   "degree": null,
+   "isolated": 0.021425672954247927,
+   "cp_spearman": 0.44147344688911483,
+   "or_ratio": 0.8453140909352767,
+   "reliability": 0.06642808129119872,
+   "lam1": 2.221737127704162,
+   "n_pos": 28,
+   "edges_per_gene": 3582.0
+  },
+  "r32": {
+   "degree": null,
+   "isolated": 0.004920808225886502,
+   "cp_spearman": 0.4449449733296778,
+   "or_ratio": 0.8775581530683421,
+   "reliability": 0.040023991730769565,
+   "lam1": 1.5152356789780876,
+   "n_pos": 26,
+   "edges_per_gene": 7563.0
+  },
+  "knn3": {
+   "degree": null,
+   "isolated": 0.004920808225886502,
+   "cp_spearman": 0.28572199180719404,
+   "or_ratio": 0.8824182122629591,
+   "reliability": 0.0634827778440125,
+   "lam1": 2.250627396231063,
+   "n_pos": 28,
+   "edges_per_gene": 3295.0
+  },
+  "knn4": {
+   "degree": null,
+   "isolated": 0.004920808225886502,
+   "cp_spearman": 0.336279851028876,
+   "or_ratio": 0.8828829164503945,
+   "reliability": 0.05935019248859455,
+   "lam1": 2.0357706870270906,
+   "n_pos": 29,
+   "edges_per_gene": 4426.0
+  },
+  "knn6": {
+   "degree": null,
+   "isolated": 0.004920808225886502,
+   "cp_spearman": 0.40694767207349153,
+   "or_ratio": 0.8603799646870267,
+   "reliability": 0.05073330569453592,
+   "lam1": 1.7372925565026565,
+   "n_pos": 27,
+   "edges_per_gene": 6226.0
+  },
+  "knn8": {
+   "degree": null,
+   "isolated": 0.004920808225886502,
+   "cp_spearman": 0.4394362383919423,
+   "or_ratio": 0.8686352622080229,
+   "reliability": 0.04407324906885556,
+   "lam1": 1.5845777915094605,
+   "n_pos": 27,
+   "edges_per_gene": 7169.0
+  },
+  "mknn4": {
+   "degree": null,
+   "isolated": 0.007303244577284628,
+   "cp_spearman": 0.2959983866537111,
+   "or_ratio": 0.8737111837489995,
+   "reliability": 0.07437429275367127,
+   "lam1": 2.4103309314500487,
+   "n_pos": 31,
+   "edges_per_gene": 2935.0
+  },
+  "mknn6": {
+   "degree": null,
+   "isolated": 0.0051246549841624895,
+   "cp_spearman": 0.37412049556633004,
+   "or_ratio": 0.8778750043228752,
+   "reliability": 0.05544687199609755,
+   "lam1": 1.9886527411106285,
+   "n_pos": 28,
+   "edges_per_gene": 4808.0
+  },
+  "adapt1.3": {
+   "degree": null,
+   "isolated": 0.004920808225886502,
+   "cp_spearman": 0.3430035669568552,
+   "or_ratio": 0.8632228019861284,
+   "reliability": 0.05790226487201812,
+   "lam1": 1.8742543146104187,
+   "n_pos": 28,
+   "edges_per_gene": 5201.0
+  },
+  "adapt1.6": {
+   "degree": null,
+   "isolated": 0.004920808225886502,
+   "cp_spearman": 0.4176711097273791,
+   "or_ratio": 0.8706431235871149,
+   "reliability": 0.048624338022494364,
+   "lam1": 1.6557466695512286,
+   "n_pos": 26,
+   "edges_per_gene": 6671.0
+  },
+  "delaunay24": {
+   "degree": null,
+   "isolated": 0.029039087378864587,
+   "cp_spearman": 0.4645040039425692,
+   "or_ratio": 0.8775930487971858,
+   "reliability": 0.064747504793789,
+   "lam1": 2.3877676698356467,
+   "n_pos": 28,
+   "edges_per_gene": 3047.0
+  },
+  "delaunay32": {
+   "degree": null,
+   "isolated": 0.008275328447826696,
+   "cp_spearman": 0.4393836482131361,
+   "or_ratio": 0.8954696550921204,
+   "reliability": 0.05490396437364977,
+   "lam1": 1.9975498399182519,
+   "n_pos": 28,
+   "edges_per_gene": 4561.0
+  },
+  "delaunay48": {
+   "degree": null,
+   "isolated": 0.001218947571617871,
+   "cp_spearman": 0.2206624350983827,
+   "or_ratio": 0.9030648406640329,
+   "reliability": 0.0581791547340396,
+   "lam1": 1.6027950697361435,
+   "n_pos": 27,
+   "edges_per_gene": 6061.0
+  },
+  "gabriel32": {
+   "degree": null,
+   "isolated": 0.008275328447826696,
+   "cp_spearman": 0.4316263734048942,
+   "or_ratio": 0.8841869180915042,
+   "reliability": 0.0641263303207772,
+   "lam1": 2.126094167193515,
+   "n_pos": 28,
+   "edges_per_gene": 3516.0
+  }
+ },
+ "wells": [
+  "20200202_6W-LaC024A__A1",
+  "20200202_6W-LaC024A__A2",
+  "20200202_6W-LaC024A__A3",
+  "20200202_6W-LaC024A__B1",
+  "20200202_6W-LaC024A__B2",
+  "20200202_6W-LaC024A__B3",
+  "20200202_6W-LaC024E__A1",
+  "20200202_6W-LaC024E__A2",
+  "20200202_6W-LaC024E__A3",
+  "20200202_6W-LaC024E__B2",
+  "20200202_6W-LaC024E__B3",
+  "20200202_6W-LaC024F__A1"
+ ]
+}

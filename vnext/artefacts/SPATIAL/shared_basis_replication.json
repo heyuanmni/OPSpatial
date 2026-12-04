@@ -1,0 +1,145 @@
+{
+ "n_features": 30,
+ "features": [
+  [
+   "cell_area",
+   "Cells_AreaShape_Area"
+  ],
+  [
+   "cell_perimeter",
+   "Cells_AreaShape_Perimeter"
+  ],
+  [
+   "cell_eccentricity",
+   "Cells_AreaShape_Eccentricity"
+  ],
+  [
+   "cell_solidity",
+   "Cells_AreaShape_Solidity"
+  ],
+  [
+   "cell_compactness",
+   "Cells_AreaShape_Compactness"
+  ],
+  [
+   "cell_extent",
+   "Cells_AreaShape_Extent"
+  ],
+  [
+   "cell_major_axis",
+   "Cells_AreaShape_MajorAxisLength"
+  ],
+  [
+   "cell_minor_axis",
+   "Cells_AreaShape_MinorAxisLength"
+  ],
+  [
+   "cell_dapi_mean",
+   "Cells_Intensity_MeanIntensity_DAPI_Painting"
+  ],
+  [
+   "cell_dapi_std",
+   "Cells_Intensity_StdIntensity_DAPI_Painting"
+  ],
+  [
+   "cell_dapi_max",
+   "Cells_Intensity_MaxIntensity_DAPI_Painting"
+  ],
+  [
+   "cell_dapi_int",
+   "Cells_Intensity_IntegratedIntensity_DAPI_Painting"
+  ],
+  [
+   "cell_dapi_lower_quartile",
+   "Cells_Intensity_LowerQuartileIntensity_DAPI_Painting"
+  ],
+  [
+   "cell_dapi_upper_quartile",
+   "Cells_Intensity_UpperQuartileIntensity_DAPI_Painting"
+  ],
+  [
+   "cell_dapi_mad",
+   "Cells_Intensity_MADIntensity_DAPI_Painting"
+  ],
+  [
+   "nucleus_area",
+   "Nuclei_AreaShape_Area"
+  ],
+  [
+   "nucleus_perimeter",
+   "Nuclei_AreaShape_Perimeter"
+  ],
+  [
+   "nucleus_eccentricity",
+   "Nuclei_AreaShape_Eccentricity"
+  ],
+  [
+   "nucleus_solidity",
+   "Nuclei_AreaShape_Solidity"
+  ],
+  [
+   "nucleus_compactness",
+   "Nuclei_AreaShape_Compactness"
+  ],
+  [
+   "nucleus_extent",
+   "Nuclei_AreaShape_Extent"
+  ],
+  [
+   "nucleus_major_axis",
+   "Nuclei_AreaShape_MajorAxisLength"
+  ],
+  [
+   "nucleus_minor_axis",
+   "Nuclei_AreaShape_MinorAxisLength"
+  ],
+  [
+   "nucleus_dapi_mean",
+   "Nuclei_Intensity_MeanIntensity_DAPI_Painting"
+  ],
+  [
+   "nucleus_dapi_std",
+   "Nuclei_Intensity_StdIntensity_DAPI_Painting"
+  ],
+  [
+   "nucleus_dapi_max",
+   "Nuclei_Intensity_MaxIntensity_DAPI_Painting"
+  ],
+  [
+   "nucleus_dapi_int",
+   "Nuclei_Intensity_IntegratedIntensity_DAPI_Painting"
+  ],
+  [
+   "nucleus_dapi_lower_quartile",
+   "Nuclei_Intensity_LowerQuartileIntensity_DAPI_Painting"
+  ],
+  [
+   "nucleus_dapi_upper_quartile",
+   "Nuclei_Intensity_UpperQuartileIntensity_DAPI_Painting"
+  ],
+  [
+   "nucleus_dapi_mad",
+   "Nuclei_Intensity_MADIntensity_DAPI_Painting"
+  ]
+ ],
+ "nperm": 50,
+ "results": {
+  "HeLa": {
+   "n_shared": 4832,
+   "direction_cosine": 0.036893961556918695,
+   "null_mean": 0.0011437813394108852,
+   "null_sd": 0.006043841547494065,
+   "z": 5.9151418740173245,
+   "magnitude_spearman": 0.19630439699503166
+  },
+  "A549": {
+   "n_shared": 4778,
+   "direction_cosine": 0.000748862751581877,
+   "null_mean": 8.105159636911035e-05,
+   "null_sd": 0.005161899868138828,
+   "z": 0.12937313242644363,
+   "magnitude_spearman": 0.11620923511688666
+  }
+ },
+ "note": "Cross-dataset replication of the contact-band neighbour effect in a COMMON 30-feature basis, so direction is meaningful. Compare with the per-dataset-PC result in section 11c.1, where phenotype channels were not comparable across screens."
+}

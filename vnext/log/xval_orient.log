@@ -1,0 +1,11 @@
+wells 8 cells 5327134
+nucleus: cal s=1.096 z0=0.058 amp=0.283 rms=0.0045
+cell mask: cal s=1.111 z0=0.014 amp=0.410 rms=0.0159
+agreement cos2(theta_cell - theta_nuc): elongated 0.754, all 0.443 ; eccentricity rank corr 0.230
+C(r) bins um [np.float64(0.0), np.float64(8.0), np.float64(14.0), np.float64(20.0), np.float64(30.0), np.float64(45.0), np.float64(65.0), np.float64(90.0), np.float64(140.0)]
+  nucleus [0.57, 0.158, -0.02, 0.024, 0.015, 0.015, 0.014, 0.012]
+  cell [0.825, 0.365, -0.26, 0.072, -0.002, 0.003, 0.003, 0.003]
+nucleus: defects/1000 cells real +1/2 23.24 -1/2 23.08; shuffled 24.35 24.40; real/shuf 0.95; contact alignment 0.042; bond +/- +0.044 +0.004
+   order S vs density r=+0.049; S by density tertile [0.403, 0.416, 0.426]; elongation rank by tertile [0.492, 0.501, 0.507]
+cell: defects/1000 cells real +1/2 24.30 -1/2 24.47; shuffled 24.85 24.79; real/shuf 0.98; contact alignment 0.047; bond +/- +0.113 -0.013
+   order S vs density r=+0.045; S by density tertile [0.397, 0.414, 0.416]; elongation rank by tertile [0.498, 0.516, 0.486]

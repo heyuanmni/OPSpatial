@@ -1,0 +1,56 @@
+{
+ "nperm": 200,
+ "A_direction": {
+  "all_shared_genes": {
+   "n": 4832,
+   "mean_cosine": 0.041157720808836985,
+   "frac_positive": 0.5411837748344371,
+   "null_mean": 0.041157720808836985,
+   "null_sd": 2.7052788744732946e-18,
+   "z": 0.0
+  },
+  "DAPI_hit": {
+   "n": 533,
+   "mean_cosine": 0.07190150500849454,
+   "frac_positive": 0.5647279549718575,
+   "null_mean": 0.040967004004368715,
+   "null_sd": 0.01602119931028833,
+   "z": 1.9308480223612614
+  },
+  "phalloidin_hit": {
+   "n": 730,
+   "mean_cosine": 0.0945966684924781,
+   "frac_positive": 0.584931506849315,
+   "null_mean": 0.041010911337711,
+   "null_sd": 0.013452020195150774,
+   "z": 3.983472844776419
+  },
+  "DAPI_AND_phalloidin_hit": {
+   "n": 307,
+   "mean_cosine": 0.09179333141390196,
+   "frac_positive": 0.5765472312703583,
+   "null_mean": 0.041418172674192275,
+   "null_sd": 0.02167403887020204,
+   "z": 2.3242164988901353
+  },
+  "DAPI_OR_phalloidin_hit": {
+   "n": 956,
+   "mean_cosine": 0.08284363747381664,
+   "frac_positive": 0.5763598326359832,
+   "null_mean": 0.04104633840561581,
+   "null_sd": 0.011446679122585538,
+   "z": 3.651478181626514
+  }
+ },
+ "B_magnitude_native": {
+  "funk_hit_thr": 5.3777,
+  "n_funk_hit": 218,
+  "n_matched": 4839,
+  "perisc_maxz_median_hit": 3.084322813237323,
+  "perisc_maxz_median_nonhit": 2.9967798601903306,
+  "mwu_p": 0.08352110080133024,
+  "rank_biserial": 0.05529801127282896,
+  "magnitude_spearman_all_matched": 0.03303219862899979,
+  "note": "PERISCOPE side uses the on-disk marginal_block (naive) estimator; Funk side is corrected."
+ }
+}

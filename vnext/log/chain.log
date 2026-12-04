@@ -1,0 +1,62 @@
+### Funk disjoint-half fits finished Tue Sep 29 02:17:43 UTC 2026
+### [1/3] honest reliability
+30,657,157 cells | 55,615,216 edges | 192 feats [28s]
+shared 40-PC basis from 1,000,000 plate-balanced cells [44s]
+  pca half 0 (15,766,356 cells) [97s]
+  pca half 1 (14,890,801 cells) [147s]
+5,021 genes present in BOTH halves
+
+  M1d: disjoint-half fits loaded, R2 [0.08100724151620631, 0.08437522002164555]
+  M1n: disjoint-half fits loaded, R2 [0.08142968854827126, 0.08482682954814258]
+
+====================================================================================
+HONEST RELIABILITY -- disjoint plate halves, one shared 40-PC basis
+contrast  estimator       r(all)   r(top decile)
+------------------------------------------------
+d_self    pca             0.9443          0.9864
+          M1d             0.9127          0.9792
+          M1n             0.9302          0.9837
+
+d_nbr     pca             0.3688          0.7363
+          M1d             0.1657          0.4788
+          M1n             0.2079          0.5972
+
+====================================================================================
+INFLATION from the confounded design (same fits, same basis)
+contrast  arch     LOO fold-halves   disjoint halves   inflation
+------------------------------------------------------------------
+d_self    M1d               0.9954            0.9127     +0.0827
+          M1n               0.9944            0.9302     +0.0643
+
+d_nbr     M1d               0.9100            0.1657     +0.7444
+          M1n               0.8986            0.2079     +0.6908
+
+wrote /mnt/SPATIAL/vnext/cond_halfrel.json/.npz [148s]
+### [2/3] spike power curves
+  M1d[post]: 8 folds
+  M1d[raw]: 8 folds
+2500 spike genes | magnitudes [0.25 0.5  1.   2.   4.  ] x reference 0.3482
+
+PCA[post]: 32 calls, empirical FDR (non-spike share) 0.438
+ magnitude      Q1      Q2      Q3      Q4      Q5     all
+----------------------------------------------------------
+      0.25    0.02    0.00    0.00    0.00    0.00    0.00
+      0.50    0.00    0.00    0.02    0.03    0.00    0.01
+      1.00    0.00    0.00    0.00    0.01    0.01    0.00
+      2.00    0.01    0.01    0.00    0.02    0.00    0.01
+      4.00    0.02    0.03    0.00    0.00    0.00    0.01
+Traceback (most recent call last):
+  File "/home/unix/hni/OPSpatial/vnext/vn_cond_spike.py", line 248, in <module>
+    cs.append(float(np.dot(C[g], d) / (np.linalg.norm(C[g]) * np.linalg.norm(d))))
+                    ^^^^^^^^^^^^^^^
+ValueError: shapes (40,) and (192,) not aligned: 40 (dim 0) != 192 (dim 0)
+### [3/3] PERISCOPE disjoint-half fits (plates 0-4 vs 5-8)
+device=cpu | 4 jobs
+loaded 21,437,229 cells | 66,063,492 edges | 320 feats [58s]
+resident on cpu [61s]
+[1/4] M1d_exclude_mean_r0_f0 R2 +0.021283 (255s)
+[2/4] M1d_exclude_mean_r0_f1 R2 +0.022661 (228s)
+[3/4] M1n_exclude_mean_r0_f0 R2 +0.022710 (149s)
+[4/4] M1n_exclude_mean_r0_f1 R2 +0.024145 (144s)
+=== SWEEP DONE [837s] ===
+### CHAIN DONE Tue Sep 29 02:34:34 UTC 2026

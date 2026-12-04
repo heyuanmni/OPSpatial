@@ -1,0 +1,34 @@
+residual-like seed 0 done
+residual-like seed 1 done
+residual-like seed 2 done
+
+== planted direction: residual-like   (power = fraction of planted genes called at 5% FDR; columns = support tertile low/mid/high)
+  energy                             A raw                        B whitened                          E cosine
+    0.05    0.10   0.22   0.36                    0.59   0.66   0.81                    0.00   0.00   0.00                
+    0.10    0.32   0.45   0.67                    0.91   1.00   0.95                    0.02   0.02   0.03                
+    0.20    0.74   0.94   0.97                    0.98   1.00   1.00                    0.06   0.06   0.23                
+    0.40    0.95   0.98   1.00                    1.00   1.00   1.00                    0.13   0.35   0.44                
+    0.80    1.00   1.00   1.00                    1.00   1.00   1.00                    0.33   0.37   0.51                
+    1.60    1.00   1.00   1.00                    1.00   1.00   1.00                    0.58   0.61   0.54                
+    3.20    1.00   1.00   1.00                    1.00   1.00   1.00                    0.51   0.65   0.48                
+   false-call fraction among calls / OR controls called: {'A raw': (0.087, 0), 'B whitened': (0.109, 0), 'E cosine': (0.0, 0)}
+isotropic seed 0 done
+isotropic seed 1 done
+isotropic seed 2 done
+
+== planted direction: isotropic   (power = fraction of planted genes called at 5% FDR; columns = support tertile low/mid/high)
+  energy                             A raw                        B whitened                          E cosine
+    0.05    0.11   0.29   0.38                    1.00   1.00   1.00                    0.07   0.11   0.20                
+    0.10    0.59   0.70   0.90                    1.00   1.00   1.00                    0.24   0.40   0.73                
+    0.20    0.95   0.97   1.00                    1.00   1.00   1.00                    0.66   0.74   0.89                
+    0.40    1.00   1.00   1.00                    1.00   1.00   1.00                    0.85   1.00   0.98                
+    0.80    1.00   1.00   1.00                    1.00   1.00   1.00                    0.98   1.00   1.00                
+    1.60    1.00   1.00   1.00                    1.00   1.00   1.00                    1.00   1.00   1.00                
+    3.20    1.00   1.00   1.00                    1.00   1.00   1.00                    1.00   1.00   1.00                
+   false-call fraction among calls / OR controls called: {'A raw': (0.082, 0), 'B whitened': (0.104, 0), 'E cosine': (0.0, 0)}
+
+median null noise scale (sd of e) by support tertile, A raw:
+  tertile 0 median support 3800 sd e 0.051
+  tertile 1 median support 5177 sd e 0.032
+  tertile 2 median support 6674 sd e 0.080
+done

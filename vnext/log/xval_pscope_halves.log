@@ -1,0 +1,17 @@
+  HeLa__CP257A: 2,275,034 cells [3s]
+  HeLa__CP257B: 2,237,043 cells [6s]
+  HeLa__CP257D: 2,792,061 cells [10s]
+    aligned by content: 214 rich rows are absent from the cache
+  HeLa__CP257F: 2,662,865 cells [15s]
+  HeLa__CP257H: 2,352,471 cells [18s]
+    aligned by content: 242 rich rows are absent from the cache
+  HeLa__CP257J: 2,246,675 cells [23s]
+    aligned by content: 263 rich rows are absent from the cache
+  HeLa__CP257K: 2,229,118 cells [27s]
+  HeLa__CP257L: 2,181,423 cells [30s]
+  HeLa__CP257N: 2,460,539 cells [34s]
+21,437,229 cells | 45,265,134 edges | 84,281 global guides; guides mapping to >1 gene: 0 [50s]
+basis + projection + centring [133s]
+  half 0: 12,319,474 cells, 24,446,558 edges [150s]
+  half 1: 9,117,755 cells, 20,818,576 edges [164s]
+wrote /mnt/PERISCOPE/vnext/cond_guide_halves.npz [164s]

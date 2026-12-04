@@ -1,0 +1,174 @@
+{
+ "best": {
+  "alpha_ridge": 3.0,
+  "alpha_range": 0.1,
+  "heldout_sse": 1964702876.9631946
+ },
+ "grid": [
+  {
+   "alpha_ridge": 1.0,
+   "alpha_range": 0.0,
+   "heldout_sse": 1964903350.6797702
+  },
+  {
+   "alpha_ridge": 1.0,
+   "alpha_range": 0.001,
+   "heldout_sse": 1964902990.984983
+  },
+  {
+   "alpha_ridge": 1.0,
+   "alpha_range": 0.01,
+   "heldout_sse": 1964899831.331326
+  },
+  {
+   "alpha_ridge": 1.0,
+   "alpha_range": 0.1,
+   "heldout_sse": 1964874438.7441633
+  },
+  {
+   "alpha_ridge": 3.0,
+   "alpha_range": 0.0,
+   "heldout_sse": 1964705563.2112296
+  },
+  {
+   "alpha_ridge": 3.0,
+   "alpha_range": 0.001,
+   "heldout_sse": 1964705533.340489
+  },
+  {
+   "alpha_ridge": 3.0,
+   "alpha_range": 0.01,
+   "heldout_sse": 1964705267.5001237
+  },
+  {
+   "alpha_ridge": 3.0,
+   "alpha_range": 0.1,
+   "heldout_sse": 1964702876.9631946
+  },
+  {
+   "alpha_ridge": 10.0,
+   "alpha_range": 0.0,
+   "heldout_sse": 1964716053.9107504
+  },
+  {
+   "alpha_ridge": 10.0,
+   "alpha_range": 0.001,
+   "heldout_sse": 1964716053.9922562
+  },
+  {
+   "alpha_ridge": 10.0,
+   "alpha_range": 0.01,
+   "heldout_sse": 1964716054.7402024
+  },
+  {
+   "alpha_ridge": 10.0,
+   "alpha_range": 0.1,
+   "heldout_sse": 1964716063.5655487
+  },
+  {
+   "alpha_ridge": 30.0,
+   "alpha_range": 0.0,
+   "heldout_sse": 1964760758.483778
+  },
+  {
+   "alpha_ridge": 30.0,
+   "alpha_range": 0.001,
+   "heldout_sse": 1964760758.696275
+  },
+  {
+   "alpha_ridge": 30.0,
+   "alpha_range": 0.01,
+   "heldout_sse": 1964760760.6074758
+  },
+  {
+   "alpha_ridge": 30.0,
+   "alpha_range": 0.1,
+   "heldout_sse": 1964760779.5942879
+  },
+  {
+   "alpha_ridge": 100.0,
+   "alpha_range": 0.0,
+   "heldout_sse": 1964785958.994147
+  },
+  {
+   "alpha_ridge": 100.0,
+   "alpha_range": 0.001,
+   "heldout_sse": 1964785959.0224998
+  },
+  {
+   "alpha_ridge": 100.0,
+   "alpha_range": 0.01,
+   "heldout_sse": 1964785959.277619
+  },
+  {
+   "alpha_ridge": 100.0,
+   "alpha_range": 0.1,
+   "heldout_sse": 1964785961.8231714
+  },
+  {
+   "alpha_ridge": 300.0,
+   "alpha_range": 0.0,
+   "heldout_sse": 1964794596.5745106
+  },
+  {
+   "alpha_ridge": 300.0,
+   "alpha_range": 0.001,
+   "heldout_sse": 1964794596.5780444
+  },
+  {
+   "alpha_ridge": 300.0,
+   "alpha_range": 0.01,
+   "heldout_sse": 1964794596.609846
+  },
+  {
+   "alpha_ridge": 300.0,
+   "alpha_range": 0.1,
+   "heldout_sse": 1964794596.9276268
+  },
+  {
+   "alpha_ridge": 1000.0,
+   "alpha_range": 0.0,
+   "heldout_sse": 1964798097.7942002
+  },
+  {
+   "alpha_ridge": 1000.0,
+   "alpha_range": 0.001,
+   "heldout_sse": 1964798097.7945368
+  },
+  {
+   "alpha_ridge": 1000.0,
+   "alpha_range": 0.01,
+   "heldout_sse": 1964798097.7975678
+  },
+  {
+   "alpha_ridge": 1000.0,
+   "alpha_range": 0.1,
+   "heldout_sse": 1964798097.8278697
+  },
+  {
+   "alpha_ridge": 10000.0,
+   "alpha_range": 0.0,
+   "heldout_sse": 1964799686.3955235
+  },
+  {
+   "alpha_ridge": 10000.0,
+   "alpha_range": 0.001,
+   "heldout_sse": 1964799686.3955271
+  },
+  {
+   "alpha_ridge": 10000.0,
+   "alpha_range": 0.01,
+   "heldout_sse": 1964799686.3955588
+  },
+  {
+   "alpha_ridge": 10000.0,
+   "alpha_range": 0.1,
+   "heldout_sse": 1964799686.3958771
+  }
+ ],
+ "sse_blockFE_only": 2014964596.6067667,
+ "sse_tau0_plus_degree": 1964799879.2845592,
+ "frac_var_explained_by_degree": 0.024896078773138573,
+ "frac_var_explained_by_exposure": 4.937007701769737e-05,
+ "note": "Held-out-plate predictive SSE. The degree nuisance explains ~500x more variance than donor gene composition, which is why it must be unpenalized: absorbing it into tau would manufacture spatial effects out of local density."
+}

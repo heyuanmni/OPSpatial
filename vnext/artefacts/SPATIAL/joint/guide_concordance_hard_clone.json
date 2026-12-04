@@ -1,0 +1,28 @@
+{
+ "mode": "hard_clone",
+ "tag": "",
+ "n_guides_admitted": 20172,
+ "rows": [
+  {
+   "set": "all_admitted_genes",
+   "n_guide_pairs": 59629,
+   "mean_within_gene_cosine": 0.09651929722644624,
+   "mean_between_gene_cosine": 0.00169703560192093,
+   "median_within": 0.10992440333969797,
+   "median_between": 0.0024446181904193703,
+   "frac_within_positive": 0.603162890539838,
+   "frac_between_positive": 0.5027754951449798
+  },
+  {
+   "set": "called_genes",
+   "n_guide_pairs": 1647,
+   "mean_within_gene_cosine": 0.5666391469591754,
+   "mean_between_gene_cosine": 0.005399966176073312,
+   "median_within": 0.661508737549873,
+   "median_between": 0.0032573204365209663,
+   "frac_within_positive": 0.9271402550091075,
+   "frac_between_positive": 0.5021250758955677
+  }
+ ],
+ "note": "Guides of the same gene are independent reagents. Agreement above the between-gene baseline is a reagent-independent check that a called effect is gene biology rather than a guide-specific artefact."
+}

@@ -1,0 +1,36 @@
+{
+ "mode": "hard_clone",
+ "rows": [
+  {
+   "dose": 1,
+   "n": 414554,
+   "mean_proj": 1.4519851426727428,
+   "mean_proj_dirperm_null": 1.3538624931397458,
+   "excess": 0.09812264953299699
+  },
+  {
+   "dose": 2,
+   "n": 43721,
+   "mean_proj": 3.283785497178002,
+   "mean_proj_dirperm_null": 3.148351985047579,
+   "excess": 0.13543351213042287
+  },
+  {
+   "dose": 3,
+   "n": 3700,
+   "mean_proj": 5.103429970327651,
+   "mean_proj_dirperm_null": 4.971795479645492,
+   "excess": 0.13163449068215893
+  },
+  {
+   "dose": 4,
+   "n": 301,
+   "mean_proj": 6.780568528184558,
+   "mean_proj_dirperm_null": 6.680631832192782,
+   "excess": 0.09993669599177579
+  }
+ ],
+ "slope_through_origin": 0.08620960212309463,
+ "monotone": false,
+ "note": "tau_g estimated on TRAINING plates, projection measured on HELD-OUT plates, so the direction is out-of-sample. The null re-projects the SAME recipient-gene-dose triples onto a PERMUTED gene direction, holding dose and degree fixed; the gene-specific effect is the excess over it."
+}

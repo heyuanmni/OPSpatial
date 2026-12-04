@@ -1,0 +1,72 @@
+20200202_6W-LaC024A__A1 8s
+20200202_6W-LaC024A__A2 18s
+20200202_6W-LaC024A__A3 27s
+20200202_6W-LaC024A__B1 35s
+20200202_6W-LaC024A__B2 45s
+20200202_6W-LaC024A__B3 53s
+20200202_6W-LaC024B__A1 61s
+20200202_6W-LaC024B__A2 71s
+20200202_6W-LaC024B__A3 79s
+20200202_6W-LaC024B__B1 88s
+20200202_6W-LaC024B__B2 97s
+20200202_6W-LaC024B__B3 106s
+20200202_6W-LaC024C__A1 114s
+20200202_6W-LaC024C__A2 123s
+20200202_6W-LaC024C__A3 130s
+20200202_6W-LaC024C__B1 137s
+20200202_6W-LaC024C__B2 144s
+20200202_6W-LaC024C__B3 150s
+20200202_6W-LaC024D__A1 158s
+20200202_6W-LaC024D__A2 166s
+20200202_6W-LaC024D__B1 174s
+20200202_6W-LaC024D__B2 183s
+20200202_6W-LaC024D__B3 191s
+20200202_6W-LaC024E__A1 200s
+20200202_6W-LaC024E__A2 209s
+20200202_6W-LaC024E__A3 217s
+20200202_6W-LaC024E__B2 226s
+20200202_6W-LaC024E__B3 231s
+20200202_6W-LaC024F__A1 240s
+20200202_6W-LaC024F__A2 248s
+20200202_6W-LaC024F__A3 256s
+20200202_6W-LaC024F__B1 264s
+20200202_6W-LaC024F__B2 274s
+20200202_6W-LaC024F__B3 282s
+20200206_6W-LaC025A__A1 290s
+20200206_6W-LaC025A__A2 298s
+20200206_6W-LaC025A__A3 306s
+20200206_6W-LaC025A__B1 314s
+20200206_6W-LaC025A__B2 322s
+20200206_6W-LaC025A__B3 329s
+20200206_6W-LaC025B__A1 338s
+20200206_6W-LaC025B__A2 345s
+20200206_6W-LaC025B__A3 353s
+20200206_6W-LaC025B__B1 361s
+20200206_6W-LaC025B__B2 369s
+20200206_6W-LaC025B__B3 376s
+30,657,157 cells; corr(other-guide, clone-mate density) = -0.157
+  fold 0 [429s]
+  fold 1 [459s]
+  fold 2 [486s]
+  fold 3 [513s]
+  fold 4 [540s]
+  fold 5 [568s]
+  fold 6 [596s]
+  fold 7 [624s]
+
+GENE-LEVEL density effect modification (PCA arm, shuffle null, OR-referenced)
+   covariate                                      lambda_OR  calls OR calls  top genes
+   total density (previous)                           0.894     40        0  CHEK1, CAPZB, EIF2B5, DONSON, SF3B3, RBX1, GRPEL1, CFL1, ITGB1, UTP3
+   other-guide density                                1.034     40        0  CAPZB, ARPC4, DDX3X, ITGB1, CFL1, CHEK1, EIF2B5, RAC1, RBX1, SRPRA
+   other-guide density | clone-mate count             1.267     39        0  CAPZB, CHEK1, ARPC4, DDX3X, EIF2B5, CFL1, ITGB1, RBX1, NFYB, RAC1
+   overlap of calls T vs O: 19 (of 40 / 40)
+   overlap of calls T vs J: 24 (of 40 / 39)
+   overlap of calls O vs J: 32 (of 40 / 39)
+   CHEK1: called T True, O True, J True
+   CAPZB: called T True, O True, J True
+   DONSON: called T True, O False, J False
+   CFL1: called T True, O True, J True
+   DNM2: called T True, O True, J True
+   RPS11: called T True, O True, J True
+   SF3B3: called T True, O False, J False
+   GRPEL1: called T True, O True, J True

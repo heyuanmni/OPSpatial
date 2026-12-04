@@ -1,0 +1,22 @@
+30,657,157 cells | 55,615,216 edges | projected [98s]
+
+======================================================================================
+BLEED TEST: does the sender contrast look like the sender's OWN profile?
+band         dist um   cos(sender,self)   |sender|               verdict
+--------------------------------------------------------------------------
+0           2.5-12.4             0.2711     0.4858
+1          12.4-13.7             0.2121     0.4490
+2          13.7-14.8             0.2121     0.4366
+3          14.8-15.9             0.2043     0.4366
+4          15.9-17.1             0.1879     0.4402
+5          17.1-18.4             0.1938     0.4528
+6          18.4-20.1             0.2109     0.4512
+7          20.1-22.2             0.1674     0.4558
+8          22.2-25.1             0.1263     0.4386
+9          25.1-31.9             0.0969     0.4463
+
+nearest +0.2711 vs farthest +0.0969  (delta +0.1742)
+  A STEEP RISE toward short distance => the near-band enrichment is mask bleed.
+  FLAT => bleed does not explain it; near-contact enrichment survives.
+
+wrote /mnt/SPATIAL/vnext/cond_decay_leak.json [162s]

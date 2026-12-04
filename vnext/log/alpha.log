@@ -1,0 +1,56 @@
+
+======================================================================================
+d_self: genes admitted by SNR gate -- >=1: 4,843, >=2: 4,291, >=3: 3,751, >=4: 3,262, >=6: 2,521
+  using SNR >= 2.0: 4,291 genes
+
+   alpha  r(radius, log mag)  kNN kept   CORUM sig  filled area
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  -------------------------------------------------------------
+    0.00               0.141     0.290     183/505          67%
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+    0.15               0.325     0.301     193/505          59%
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+    0.30               0.397     0.301     170/505          50%
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+    0.50               0.685     0.296     152/505          51%
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+    0.75               0.807     0.282     125/505          45%
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+    1.00               0.847     0.287     111/505          45%
+
+  --> CORUM peaks at alpha = 0.15 (193/505)
+
+======================================================================================
+d_nbr: genes admitted by SNR gate -- >=1: 3,155, >=2: 1,374, >=3: 676, >=4: 367, >=6: 172
+  using SNR >= 2.0: 1,374 genes
+
+   alpha  r(radius, log mag)  kNN kept   CORUM sig  filled area
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  -------------------------------------------------------------
+    0.00               0.187     0.338      43/132          42%
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+    0.15               0.159     0.353      35/132          40%
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+    0.30               0.368     0.362      43/132          44%
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+    0.50               0.428     0.353      41/132          43%
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+    0.75               0.521     0.334      33/132          43%
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+    1.00               0.577     0.323      30/132          42%
+
+  --> CORUM peaks at alpha = 0.0 (43/132)
+
+wrote /mnt/SPATIAL/vnext/cond_alpha_M1n.npz/.json [124s]

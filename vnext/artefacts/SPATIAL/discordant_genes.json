@@ -1,0 +1,10 @@
+{
+ "gate": {
+  "z": 1.639,
+  "a": 0.07745441626328597,
+  "n": 554
+ },
+ "n_discordant": 0,
+ "genes": [],
+ "annotation_counts": {}
+}

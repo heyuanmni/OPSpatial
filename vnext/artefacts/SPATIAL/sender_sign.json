@@ -1,0 +1,32 @@
+{
+ "estimator spatial": {
+  "name": "estimator spatial",
+  "cos_all": 0.3504367575959415,
+  "cos_strong": 0.5668941852834979,
+  "med_cos_strong": 0.6436437708430466,
+  "pct_pos_strong": 93.04174950298211,
+  "slope_strong": 0.48298539579465677,
+  "feat_r_mean": NaN,
+  "pct_feat_neg": 0.0
+ },
+ "sp SENDER": {
+  "name": "sp SENDER",
+  "cos_all": 0.5287694340375406,
+  "cos_strong": 0.6781374474990677,
+  "med_cos_strong": 0.7347954259648237,
+  "pct_pos_strong": 97.8131212723658,
+  "slope_strong": 0.6118904056448888,
+  "feat_r_mean": NaN,
+  "pct_feat_neg": 0.49504950495049505
+ },
+ "sp RECEIVED": {
+  "name": "sp RECEIVED",
+  "cos_all": -0.1635062084919536,
+  "cos_strong": -0.3762622116464234,
+  "med_cos_strong": -0.4657886763936732,
+  "pct_pos_strong": 17.892644135188867,
+  "slope_strong": -0.2363490029273961,
+  "feat_r_mean": NaN,
+  "pct_feat_neg": 98.51485148514851
+ }
+}

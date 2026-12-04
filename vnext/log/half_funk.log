@@ -1,0 +1,8 @@
+device=cpu | 4 jobs
+loaded 30,657,157 cells | 97,628,626 edges | 192 feats [30s]
+resident on cpu [35s]
+[1/4] M1d_exclude_mean_r0_f0 R2 +0.081007 (111s)
+[2/4] M1d_exclude_mean_r0_f1 R2 +0.084375 (109s)
+[3/4] M1n_exclude_mean_r0_f0 R2 +0.081430 (105s)
+[4/4] M1n_exclude_mean_r0_f1 R2 +0.084827 (107s)
+=== SWEEP DONE [467s] ===

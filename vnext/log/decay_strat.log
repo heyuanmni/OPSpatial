@@ -1,0 +1,19 @@
+30,657,157 cells | 51,527,284 edges after MINDIST 12.0 (dropped 7.35%) [31s]
+projected [95s]
+
+============================================================================================
+DISTANCE EFFECT WITHIN DENSITY STRATA (ego log1p_n150 quintiles)
+q     density      n edges       near um        far um    r near     r far   near/far
+-------------------------------------------------------------------------------------
+0       1.468    9,123,440     12.0-22.2     22.2-31.9    0.0887    0.0055      16.08
+1       1.792    6,900,974     12.0-19.8     19.8-31.9    0.0615    0.0381       1.61
+2       1.946    7,834,558     12.0-18.4     18.4-31.8    0.0629    0.0318       1.98
+3       2.134   14,544,003     12.0-17.1     17.1-31.6    0.1001    0.0681       1.47
+4       2.409   13,124,309     12.0-15.6     15.6-30.7    0.0830    0.0606       1.37
+
+near/far ratios across density strata: 16.08, 1.61, 1.98, 1.47, 1.37
+   mean 4.50  min 1.37  max 16.08
+   consistently >1 => distance matters beyond density
+   scattered around 1 => the apparent decay WAS density
+
+wrote /mnt/SPATIAL/vnext/cond_decay_strat.json [140s]

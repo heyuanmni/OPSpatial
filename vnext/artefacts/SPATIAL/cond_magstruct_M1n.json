@@ -1,0 +1,78 @@
+{
+ "d_self": {
+  "with magnitude|PCA": {
+   "r_mag": 0.8804981285730494,
+   "knn": 0.1861025955446556,
+   "corum": 0,
+   "tested": 436
+  },
+  "with magnitude|PHATE": {
+   "r_mag": 0.7457335753695032,
+   "knn": 0.22895973840179853,
+   "corum": 53,
+   "tested": 436
+  },
+  "with magnitude|UMAP": {
+   "r_mag": 0.839451007674749,
+   "knn": 0.3378091150623339,
+   "corum": 135,
+   "tested": 436
+  },
+  "direction only|PCA": {
+   "r_mag": 0.36309820327558534,
+   "knn": 0.11955855303494789,
+   "corum": 189,
+   "tested": 436
+  },
+  "direction only|PHATE": {
+   "r_mag": 0.3143711392759178,
+   "knn": 0.18871857755977928,
+   "corum": 190,
+   "tested": 436
+  },
+  "direction only|UMAP": {
+   "r_mag": 0.2572253969287375,
+   "knn": 0.3507459636215001,
+   "corum": 207,
+   "tested": 436
+  }
+ },
+ "d_nbr": {
+  "with magnitude|PCA": {
+   "r_mag": 0.6283999254225571,
+   "knn": 0.42597638510445046,
+   "corum": 18,
+   "tested": 30
+  },
+  "with magnitude|PHATE": {
+   "r_mag": 0.47097912996867364,
+   "knn": 0.4559491371480472,
+   "corum": 24,
+   "tested": 30
+  },
+  "with magnitude|UMAP": {
+   "r_mag": 0.47698805207214595,
+   "knn": 0.5182561307901907,
+   "corum": 24,
+   "tested": 30
+  },
+  "direction only|PCA": {
+   "r_mag": 0.09562954820441211,
+   "knn": 0.3396911898274297,
+   "corum": 22,
+   "tested": 30
+  },
+  "direction only|PHATE": {
+   "r_mag": 0.14234920887704627,
+   "knn": 0.3985467756584922,
+   "corum": 23,
+   "tested": 30
+  },
+  "direction only|UMAP": {
+   "r_mag": 0.0385044892124894,
+   "knn": 0.5082652134423252,
+   "corum": 22,
+   "tested": 30
+  }
+ }
+}

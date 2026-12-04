@@ -1,0 +1,9 @@
+d_self: PHATE on 5,021 genes x 192 feats [8s]
+   wrote /home/unix/hni/OPSpatial/docs/figures/phate_M1n_d_self.png
+d_nbr: PHATE on 5,021 genes x 192 feats [14s]
+   wrote /home/unix/hni/OPSpatial/docs/figures/phate_M1n_d_nbr.png
+
+Do the two maps place genes together? mean 25-NN overlap between the self map and the sender map: 0.008
+   random expectation 0.0048  =>  2x, but 83% of genes share NO neighbour between the two maps
+
+wrote /mnt/SPATIAL/vnext/cond_phate_M1n.npz [15s]

@@ -1,0 +1,119 @@
+{
+ "n_spatial": 278,
+ "n_auto_only": 278,
+ "categories": [
+  {
+   "category": "secreted",
+   "spatial_frac": 0.0,
+   "spatial_n": 0,
+   "auto_frac": 0.007380073800738007,
+   "auto_n": 2,
+   "odds_ratio": 0.0,
+   "p": 0.24589172295594314,
+   "q": 0.6147293073898579,
+   "significant": false
+  },
+  {
+   "category": "plasma_membrane",
+   "spatial_frac": 0.07636363636363637,
+   "spatial_n": 21,
+   "auto_frac": 0.055350553505535055,
+   "auto_n": 15,
+   "odds_ratio": 1.411023622047244,
+   "p": 0.3893329570017826,
+   "q": 0.7786659140035652,
+   "significant": false
+  },
+  {
+   "category": "extracellular_matrix",
+   "spatial_frac": 0.0,
+   "spatial_n": 0,
+   "auto_frac": 0.0,
+   "auto_n": 0,
+   "odds_ratio": NaN,
+   "p": 1.0,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "cell_junction",
+   "spatial_frac": 0.025454545454545455,
+   "spatial_n": 7,
+   "auto_frac": 0.02952029520295203,
+   "auto_n": 8,
+   "odds_ratio": 0.8586753731343284,
+   "p": 0.799635763112259,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "receptor",
+   "spatial_frac": 0.06181818181818182,
+   "spatial_n": 17,
+   "auto_frac": 0.014760147601476014,
+   "auto_n": 4,
+   "odds_ratio": 4.398255813953488,
+   "p": 0.006200280469337871,
+   "q": 0.02066760156445957,
+   "significant": true
+  },
+  {
+   "category": "cell_adhesion",
+   "spatial_frac": 0.01090909090909091,
+   "spatial_n": 3,
+   "auto_frac": 0.014760147601476014,
+   "auto_n": 4,
+   "odds_ratio": 0.7362132352941176,
+   "p": 0.7230572493578812,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "growth_factor",
+   "spatial_frac": 0.0,
+   "spatial_n": 0,
+   "auto_frac": 0.0,
+   "auto_n": 0,
+   "odds_ratio": NaN,
+   "p": 1.0,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "nucleus_CTRL",
+   "spatial_frac": 0.6945454545454546,
+   "spatial_n": 191,
+   "auto_frac": 0.6974169741697417,
+   "auto_n": 189,
+   "odds_ratio": 0.9865205341395817,
+   "p": 1.0,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "ribosome_CTRL",
+   "spatial_frac": 0.24363636363636362,
+   "spatial_n": 67,
+   "auto_frac": 0.14022140221402213,
+   "auto_n": 38,
+   "odds_ratio": 1.9750759109311742,
+   "p": 0.00233838198320889,
+   "q": 0.011691909916044449,
+   "significant": true
+  },
+  {
+   "category": "proteasome_CTRL",
+   "spatial_frac": 0.10181818181818182,
+   "spatial_n": 28,
+   "auto_frac": 0.01107011070110701,
+   "auto_n": 3,
+   "odds_ratio": 10.12685560053981,
+   "p": 2.632371311573742e-06,
+   "q": 2.6323713115737422e-05,
+   "significant": true
+  }
+ ],
+ "source": "UniProt reviewed human, subcellular location + keywords",
+ "contrast": "spatially called vs autonomous-strong-but-not-spatially-called",
+ "note": "CTRL categories are negative controls: a genuinely non-cell-autonomous signal should not be enriched for nucleus/ribosome/proteasome."
+}

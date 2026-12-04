@@ -1,0 +1,36 @@
+
+================================================================================================
+d_self: 3,262 genes
+  version         method   r(pos, log mag)  kNN kept   CORUM sig
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  --------------------------------------------------------------
+  with magnitude  PCA                0.880     0.186       0/436
+  with magnitude  PHATE              0.746     0.229      53/436
+  with magnitude  UMAP               0.839     0.338     135/436
+    SGD-MDS may not have converged: stress changed by -2.4% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  direction only  PCA                0.363     0.120     189/436
+  direction only  PHATE              0.314     0.189     190/436
+  direction only  UMAP               0.257     0.351     207/436
+  wrote /home/unix/hni/OPSpatial/docs/figures/magstruct_M1n_d_self.png
+
+================================================================================================
+d_nbr: 367 genes
+  version         method   r(pos, log mag)  kNN kept   CORUM sig
+  --------------------------------------------------------------
+    SGD-MDS may not have converged: stress changed by -1.6% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  with magnitude  PCA                0.628     0.426       18/30
+  with magnitude  PHATE              0.471     0.456       24/30
+  with magnitude  UMAP               0.477     0.518       24/30
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  direction only  PCA                0.096     0.340       22/30
+  direction only  PHATE              0.142     0.399       23/30
+  direction only  UMAP               0.039     0.508       22/30
+  wrote /home/unix/hni/OPSpatial/docs/figures/magstruct_M1n_d_nbr.png
+
+wrote /mnt/SPATIAL/vnext/cond_magstruct_M1n.json [77s]

@@ -1,0 +1,322 @@
+{
+ "baseline": [
+  {
+   "arm": "baseline Step 20, block null",
+   "label": "baseline Step 20, block null",
+   "estimator": "baseline",
+   "approximate": false,
+   "lambda_OR_pheno": 1.0333982172304128,
+   "lambda_real_pheno": 1.2119904884441637,
+   "genes_pheno": 213,
+   "OR_calls_pheno": 0
+  },
+  {
+   "arm": "baseline Step 20, fitness-stratified",
+   "label": "baseline Step 20, fitness-stratified",
+   "estimator": "baseline",
+   "approximate": false,
+   "lambda_OR_pheno": 1.0566870934885666,
+   "lambda_real_pheno": 1.2004525446846614,
+   "genes_pheno": 193,
+   "OR_calls_pheno": 0
+  },
+  {
+   "arm": "baseline Step 19 encoder",
+   "label": "baseline Step 19 encoder",
+   "estimator": "baseline",
+   "approximate": false,
+   "lambda_OR_pheno": 1.0428808930918072,
+   "lambda_real_pheno": 1.2032163608507767,
+   "genes_pheno": 199,
+   "OR_calls_pheno": 0
+  }
+ ],
+ "vnext": [
+  {
+   "arm": "adaptive_joint_block_adaptive",
+   "label": "JOINT, ADAPTIVE q [approx inference]",
+   "estimator": "joint",
+   "null": "block",
+   "clone": "adaptive",
+   "approximate": true,
+   "lambda_OR_pheno": 1.1760358101857589,
+   "lambda_real_pheno": 1.2475236316363314,
+   "genes_pheno": 258,
+   "calls_pheno": 814,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 5.142766491683302,
+   "genes_geom": 618,
+   "ntc_absZ": 10.383882764884195,
+   "genes_by_band": [
+    229,
+    143,
+    22
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "adaptive_marginal_block_adaptive",
+   "label": "cross-fitted marginal, ADAPTIVE q",
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "adaptive",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1398483072046408,
+   "lambda_real_pheno": 1.2454511421972811,
+   "genes_pheno": 277,
+   "calls_pheno": 1027,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 2.5927681263443163,
+   "genes_geom": 308,
+   "ntc_absZ": 9.371411165425485,
+   "genes_by_band": [
+    234,
+    178,
+    43
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "hard_clone_joint_block",
+   "label": "JOINT, hard clone [approx inference]",
+   "estimator": "joint",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": true,
+   "lambda_OR_pheno": 1.176213688965137,
+   "lambda_real_pheno": 1.2475505973847125,
+   "genes_pheno": 258,
+   "calls_pheno": 814,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 5.142327165331364,
+   "genes_geom": 618,
+   "ntc_absZ": 10.384184398282486,
+   "genes_by_band": [
+    229,
+    143,
+    22
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "hard_clone_joint_block_condpheno",
+   "label": "JOINT, geometry-conditioned phenotype [approx]",
+   "estimator": "joint",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": true,
+   "lambda_OR_pheno": 1.0708802425038617,
+   "lambda_real_pheno": 1.1874664573127367,
+   "genes_pheno": 181,
+   "calls_pheno": 542,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 5.142327165331364,
+   "genes_geom": 618,
+   "ntc_absZ": 7.276640930313748,
+   "genes_by_band": [
+    163,
+    63,
+    16
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "hard_clone_joint_block_insample",
+   "label": "JOINT, in-sample residualisation [approx]",
+   "estimator": "joint",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": true,
+   "lambda_OR_pheno": 1.181612458419186,
+   "lambda_real_pheno": 1.2466900821251374,
+   "genes_pheno": 256,
+   "calls_pheno": 813,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 5.113175721188436,
+   "genes_geom": 620,
+   "ntc_absZ": 10.400752182805928,
+   "genes_by_band": [
+    227,
+    143,
+    22
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "hard_clone_joint_block_noresid",
+   "label": "JOINT, NO autonomous residualisation [approx]",
+   "estimator": "joint",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": true,
+   "lambda_OR_pheno": 1.1657654802573931,
+   "lambda_real_pheno": 1.237647941378483,
+   "genes_pheno": 246,
+   "calls_pheno": 752,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 4.6717463237922345,
+   "genes_geom": 596,
+   "ntc_absZ": 10.22144257874902,
+   "genes_by_band": [
+    216,
+    130,
+    19
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "hard_clone_marginal_block",
+   "label": "cross-fitted marginal, hard clone, block null",
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1403135774367166,
+   "lambda_real_pheno": 1.2454386245035824,
+   "genes_pheno": 278,
+   "calls_pheno": 1028,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 2.590434436199088,
+   "genes_geom": 308,
+   "ntc_absZ": 9.371560024532318,
+   "genes_by_band": [
+    235,
+    178,
+    43
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "hard_clone_marginal_block_condpheno",
+   "label": "marginal, GEOMETRY-CONDITIONED phenotype",
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.0817578394797849,
+   "lambda_real_pheno": 1.2162699369187207,
+   "genes_pheno": 218,
+   "calls_pheno": 766,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 2.590434436199088,
+   "genes_geom": 308,
+   "ntc_absZ": 6.710130624453309,
+   "genes_by_band": [
+    201,
+    107,
+    26
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "hard_clone_marginal_block_insample",
+   "label": "marginal, IN-SAMPLE residualisation",
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.140582413265548,
+   "lambda_real_pheno": 1.2458132012761767,
+   "genes_pheno": 276,
+   "calls_pheno": 1025,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 2.6478926414086166,
+   "genes_geom": 309,
+   "ntc_absZ": 9.368658011955938,
+   "genes_by_band": [
+    235,
+    175,
+    44
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "hard_clone_marginal_block_noresid",
+   "label": "marginal, NO autonomous residualisation",
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1058854415440709,
+   "lambda_real_pheno": 1.2382849372968074,
+   "genes_pheno": 256,
+   "calls_pheno": 940,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 2.2886417339928267,
+   "genes_geom": 296,
+   "ntc_absZ": 9.006564768491943,
+   "genes_by_band": [
+    218,
+    159,
+    34
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "hard_clone_marginal_stratified",
+   "label": "cross-fitted marginal, hard clone, fitness-stratified",
+   "estimator": "marginal",
+   "null": "stratified",
+   "clone": "hard_clone",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1361174003737626,
+   "lambda_real_pheno": 1.2362639666054658,
+   "genes_pheno": 254,
+   "calls_pheno": 935,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 2.1128970459937593,
+   "genes_geom": 269,
+   "ntc_absZ": 7.09337755186111,
+   "genes_by_band": [
+    226,
+    151,
+    35
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "known_lineage_joint_block_lineage",
+   "label": "JOINT, known lineage [approx inference]",
+   "estimator": "joint",
+   "null": "block",
+   "clone": "known_lineage",
+   "approximate": true,
+   "lambda_OR_pheno": 1.1473323065552166,
+   "lambda_real_pheno": 1.2470348463909429,
+   "genes_pheno": 256,
+   "calls_pheno": 806,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 5.123172668257615,
+   "genes_geom": 611,
+   "ntc_absZ": 10.478354385588183,
+   "genes_by_band": [
+    230,
+    141,
+    21
+   ],
+   "band_decay_ok": true
+  },
+  {
+   "arm": "known_lineage_marginal_block_lineage",
+   "label": "cross-fitted marginal, KNOWN LINEAGE (patch only)",
+   "estimator": "marginal",
+   "null": "block",
+   "clone": "known_lineage",
+   "approximate": false,
+   "lambda_OR_pheno": 1.1406276587682143,
+   "lambda_real_pheno": 1.2454101613619484,
+   "genes_pheno": 273,
+   "calls_pheno": 1028,
+   "OR_calls_pheno": 0,
+   "lambda_OR_geom": 2.5200106845723926,
+   "genes_geom": 301,
+   "ntc_absZ": 9.24523636359669,
+   "genes_by_band": [
+    234,
+    177,
+    44
+   ],
+   "band_decay_ok": true
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+30,657,157 cells | 55,615,216 different-guide edges [31s]
+projected + tile-centred [101s]
+
+==================================================================================================
+SENDER SIGNAL vs CONTACT DISTANCE  (5 equal-count bands, noise-matched)
+band         dist um        edges  mean deg  reliability  r,top dec  cos w/ all  ||contrast||
+--------------------------------------------------------------------------------------------------
+0           2.5-13.7   11,123,036      3.48       0.2110     0.4992      0.6375        0.3593
+1          13.7-15.9   11,123,036      3.51       0.1443     0.3906      0.6301        0.3346
+2          15.9-18.4   11,123,048      3.51       0.1474     0.4085      0.6291        0.3411
+3          18.4-22.2   11,123,050      3.47       0.1569     0.4904      0.6201        0.3447
+4          22.2-31.9   11,123,046      3.29       0.0524     0.3105      0.4850        0.3292
+
+nearest vs farthest band: reliability 0.2110 -> 0.0524 (decay, ratio 4.02x)
+   mean local degree over the same bands: 3.48 -> 3.29 (tracks distance -- density confound is live)
+   all-edge reliability for reference: 0.3688
+
+wrote /mnt/SPATIAL/vnext/cond_decay.json [182s]

@@ -1,0 +1,19 @@
+
+d_self: 4,291 genes, alpha 0.15  [2s]
+  method     kNN kept    CORUM tighter than random
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  ------------------------------------------------
+  PHATE         0.166                   129 of 505
+  UMAP          0.301                   193 of 505
+
+d_nbr: 1,374 genes, alpha 0.3  [46s]
+  method     kNN kept    CORUM tighter than random
+  ------------------------------------------------
+    SGD-MDS may not have converged: stress changed by -3.0% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  PHATE         0.199                    34 of 132
+  UMAP          0.362                    43 of 132
+
+wrote /home/unix/hni/OPSpatial/docs/figures/maps_phate_M1n.png [60s]

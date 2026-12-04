@@ -1,0 +1,35 @@
+
+============================================================================================
+d_self: 3,262 genes with SNR >= 4.0
+    SGD-MDS may not have converged: stress changed by -2.4% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  embedded [28s]
+
+  method     kNN kept  vs random   dist rho    CORUM complexes tighter than random (q<0.05)
+  ----------------------------------------------------------------------------------------
+  PCA           0.120      26.0x      0.854                                      189 of 436
+  PHATE         0.189      41.0x      0.837                                      190 of 436
+  UMAP          0.353      76.7x      0.769                                      219 of 436
+    PCA    tightest: Arp2/3 protein complex; PA700 complex; Nuclear pore complex
+    PHATE  tightest: Condensin I complex; Arp2/3 protein complex; PA700 complex
+    UMAP   tightest: Condensin I complex; Arp2/3 protein complex; PA700 complex
+  wrote /home/unix/hni/OPSpatial/docs/figures/embed_M1n_d_self.png
+
+============================================================================================
+d_nbr: 367 genes with SNR >= 4.0
+/home/unix/hni/anaconda3/envs/sentinel/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  embedded [45s]
+
+  method     kNN kept  vs random   dist rho    CORUM complexes tighter than random (q<0.05)
+  ----------------------------------------------------------------------------------------
+  PCA           0.340       8.3x      0.888                                        22 of 30
+  PHATE         0.399       9.7x      0.851                                        23 of 30
+  UMAP          0.502      12.2x      0.775                                        22 of 30
+    PCA    tightest: Arp2/3 protein complex; PA700 complex; PA28-20S proteasome
+    PHATE  tightest: Arp2/3 protein complex; PA700 complex; PA28-20S proteasome
+    UMAP   tightest: Arp2/3 protein complex; PA700 complex; PA28-20S proteasome
+  wrote /home/unix/hni/OPSpatial/docs/figures/embed_M1n_d_nbr.png
+
+wrote /mnt/SPATIAL/vnext/cond_embed_M1n.json [47s]

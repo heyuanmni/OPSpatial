@@ -1,0 +1,29 @@
+
+d_self: 4,291 genes
+  alpha 0.00  CORUM  162/505  kNN 0.148  [15s]
+  alpha 0.25  CORUM  106/505  kNN 0.174  [28s]
+  alpha 0.50  CORUM   77/505  kNN 0.182  [41s]
+    SGD-MDS may not have converged: stress changed by -4.2% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 1.00  CORUM    0/505  kNN 0.185  [55s]
+    SGD-MDS may not have converged: stress changed by -3.1% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 1.50  CORUM    0/505  kNN 0.153  [66s]
+  alpha 2.00  CORUM    0/505  kNN 0.161  [79s]
+    SGD-MDS may not have converged: stress changed by 1.5% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 3.00  CORUM    0/505  kNN 0.150  [91s]
+
+d_nbr: 1,374 genes
+    SGD-MDS may not have converged: stress changed by -3.0% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 0.00  CORUM   41/132  kNN 0.184  [96s]
+    SGD-MDS may not have converged: stress changed by -2.8% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 0.25  CORUM   39/132  kNN 0.198  [100s]
+    SGD-MDS may not have converged: stress changed by -3.9% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 0.50  CORUM   25/132  kNN 0.203  [104s]
+    SGD-MDS may not have converged: stress changed by -4.4% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 1.00  CORUM    0/132  kNN 0.206  [108s]
+    SGD-MDS may not have converged: stress changed by -3.6% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 1.50  CORUM    0/132  kNN 0.212  [112s]
+    SGD-MDS may not have converged: stress changed by -2.8% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+  alpha 2.00  CORUM    0/132  kNN 0.214  [115s]
+  alpha 3.00  CORUM    0/132  kNN 0.212  [119s]
+
+wrote /home/unix/hni/OPSpatial/docs/figures/titration_alpha_M1n.png [120s]

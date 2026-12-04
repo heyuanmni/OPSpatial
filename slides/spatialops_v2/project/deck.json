@@ -1,0 +1,39 @@
+{
+  "v": 4,
+  "createdOnFiles": { "v": 1, "at": "2026-10-09T02:10:00Z" },
+  "lists": "css",
+  "title": "Spatial OPS — new protocol and results",
+  "order": [
+    "cover",
+    "whatchanged",
+    "model",
+    "controls",
+    "clone",
+    "nulls",
+    "reliability",
+    "power",
+    "periscope",
+    "mechanism",
+    "maps",
+    "negatives",
+    "summary"
+  ],
+  "sections": {
+    "s1": { "description": "What the protocol is now, and how it differs from the edge-averaged estimator", "start": "cover" },
+    "s2": { "description": "The control architecture and the two estimand problems it caught", "start": "controls" },
+    "s3": { "description": "Validation: reliability, power, and the external screen", "start": "reliability" },
+    "s4": { "description": "What the effects actually are, beyond whether they exist", "start": "mechanism" },
+    "s5": { "description": "Status and open items", "start": "summary" }
+  },
+  "faces": {
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

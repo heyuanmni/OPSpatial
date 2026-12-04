@@ -1,0 +1,84 @@
+{
+ "d_self": {
+  "PCA": {
+   "knn_kept": 0.11955855303494789,
+   "knn_random": 0.004599816007359705,
+   "dist_rho": 0.8536083164980512,
+   "corum_tested": 436,
+   "corum_sig": 189,
+   "top": [
+    "Arp2/3 protein complex",
+    "PA700 complex",
+    "Nuclear pore complex",
+    "Mi2/NuRD complex"
+   ]
+  },
+  "PHATE": {
+   "knn_kept": 0.18871857755977928,
+   "knn_random": 0.004599816007359705,
+   "dist_rho": 0.8371058586966156,
+   "corum_tested": 436,
+   "corum_sig": 190,
+   "top": [
+    "Condensin I complex",
+    "Arp2/3 protein complex",
+    "PA700 complex",
+    "Nuclear pore complex"
+   ]
+  },
+  "UMAP": {
+   "knn_kept": 0.3529531984467607,
+   "knn_random": 0.004599816007359705,
+   "dist_rho": 0.7692370682508051,
+   "corum_tested": 436,
+   "corum_sig": 219,
+   "top": [
+    "Condensin I complex",
+    "Arp2/3 protein complex",
+    "PA700 complex",
+    "Nuclear pore complex"
+   ]
+  }
+ },
+ "d_nbr": {
+  "PCA": {
+   "knn_kept": 0.3396911898274297,
+   "knn_random": 0.040983606557377046,
+   "dist_rho": 0.8878232287545582,
+   "corum_tested": 30,
+   "corum_sig": 22,
+   "top": [
+    "Arp2/3 protein complex",
+    "PA700 complex",
+    "PA28-20S proteasome",
+    "26S proteasome"
+   ]
+  },
+  "PHATE": {
+   "knn_kept": 0.3985467756584922,
+   "knn_random": 0.040983606557377046,
+   "dist_rho": 0.8508141526198665,
+   "corum_tested": 30,
+   "corum_sig": 23,
+   "top": [
+    "Arp2/3 protein complex",
+    "PA700 complex",
+    "PA28-20S proteasome",
+    "26S proteasome"
+   ]
+  },
+  "UMAP": {
+   "knn_kept": 0.5017257039055405,
+   "knn_random": 0.040983606557377046,
+   "dist_rho": 0.7745785216312178,
+   "corum_tested": 30,
+   "corum_sig": 22,
+   "top": [
+    "Arp2/3 protein complex",
+    "PA700 complex",
+    "PA28-20S proteasome",
+    "26S proteasome"
+   ]
+  }
+ }
+}

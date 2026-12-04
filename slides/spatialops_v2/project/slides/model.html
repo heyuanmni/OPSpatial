@@ -1,0 +1,41 @@
+<section id="model" data-transition="fade" style="background:#F6F7F9;color:#0F1B2D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:64px;font-weight:600;line-height:1.1">Three contrasts as finite differences on one &mu;</h2>
+<div style="background:#0F1B2D;padding:40px;border-radius:16px;display:flex;flex-direction:column;gap:14px">
+<p style="font-size:38px;font-family:'JetBrains Mono', Courier New, monospace;color:#F6F7F9">&mu;&#7522; = b + MLP(&rho;&#7522;) + U[g&#7522;] + mean&#8323; V[g&#2c7;]</p>
+<p style="font-size:26px;color:#9FB0C8">density path &nbsp;&middot;&nbsp; self effect &nbsp;&middot;&nbsp; sender effect &nbsp;&mdash;&nbsp; every embedding expressed relative to the OR-control mean</p>
+</div>
+<table style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:28px;border:1px solid #DCE1E8;border-radius:12px;padding:14px">
+<tr style="background:#EDF0F4">
+<th style="width:20%;text-align:left;font-weight:600">Contrast</th>
+<th style="width:46%;text-align:left;font-weight:600">Estimand</th>
+<th style="width:34%;text-align:left;font-weight:600">Question</th>
+</tr>
+<tr>
+<td style="color:#2F6FD0;font-weight:600">Self</td>
+<td style="font-family:'JetBrains Mono', Courier New, monospace;font-size:24px">&mu;(g&#7522;=g, N=OR, &rho;&#772;) &minus; &mu;(g&#7522;=OR, &hellip;)</td>
+<td style="color:#4A5568">What the perturbation does to its own cell</td>
+</tr>
+<tr style="background:#FAFBFC">
+<td style="color:#E07A3F;font-weight:600">Sender</td>
+<td style="font-family:'JetBrains Mono', Courier New, monospace;font-size:24px">&mu;(g&#7522;=OR, N={g}, &rho;&#772;) &minus; &mu;(&hellip;, N={OR})</td>
+<td style="color:#4A5568">What that cell does to its neighbours</td>
+</tr>
+<tr>
+<td style="font-weight:600">Density</td>
+<td style="font-family:'JetBrains Mono', Courier New, monospace;font-size:24px">&part;&mu;/&part;&rho; at g &minus; &part;&mu;/&part;&rho; at OR</td>
+<td style="color:#4A5568">How crowding modifies either one</td>
+</tr>
+</table>
+<div style="display:flex;gap:28px">
+<div style="flex:1;background:#FFFFFF;padding:28px;border:1px solid #DCE1E8;border-radius:14px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:28px;font-weight:600">Six architectures tested</h3>
+<p style="font-size:26px;color:#4A5568;line-height:1.4">Rank-64 bottleneck with a nonlinear density path wins. 722k parameters, one fit over all 5,050 perturbations.</p>
+</div>
+<div style="flex:1;background:#FFFFFF;padding:28px;border:1px solid #DCE1E8;border-radius:14px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:28px;font-weight:600">Every elaboration was neutral or worse</h3>
+<p style="font-size:26px;color:#4A5568;line-height:1.4">Bilinear interaction hurts. Learned attention and sum aggregation sit at the noise floor. Gene &times; density interaction hurts.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#7F8EA3">Nothing rests on decomposing a fitted coefficient after the fact</p>
+<aside>Each contrast is an exact counterfactual evaluated on the fitted function with everything else held at its reference level. The architecture result reproduces Ahlmann-Eltze 2025 in a new modality: added capacity does not beat the additive baseline. Here that is a supporting finding, because it licenses shipping the interpretable model rather than an elaborate one.</aside>
+</section>

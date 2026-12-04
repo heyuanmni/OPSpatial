@@ -1,0 +1,85 @@
+{
+ "nperm": 20,
+ "kappa_q": 200.0,
+ "wellmixed_fold_rule": 2.0,
+ "bands_um": [
+  [
+   0.0,
+   15.94
+  ],
+  [
+   15.94,
+   23.9
+  ],
+  [
+   23.9,
+   31.87
+  ]
+ ],
+ "total_edges": 201089258.0,
+ "within_patch_edges": 62069870.0,
+ "same_guide_frac_by_band": [
+  0.5204414314308646,
+  0.3405265355719274,
+  0.1839046847648661
+ ],
+ "same_guide_frac_cellnull_by_band": [
+  0.004895928311812318,
+  0.004809994652766614,
+  0.004699410720023162
+ ],
+ "fold_clonal_by_band": [
+  106.30086845332374,
+  70.7956162437859,
+  39.13356284890964
+ ],
+ "fold_enrichment_betweenpatch_by_band": [
+  0.9693053311793214,
+  929.1357010880721,
+  467.24137931034477
+ ],
+ "betweenpatch_degenerate_by_band": [
+  true,
+  false,
+  false
+ ],
+ "betweenpatch_share_of_sameguide_by_band": [
+  7.329701710459191e-06,
+  0.020636570971971906,
+  0.025849635041818
+ ],
+ "band0_note": "band 0 between-patch same-guide population is empty BY CONSTRUCTION: the patch link radius (15.9375 um) equals band 0 upper edge (15.94 um), so same-guide contact edges are always within-patch. hard_clone and adaptive agree exactly at contact range.",
+ "q_band": [
+  1.0,
+  0.0010762690517961387,
+  0.0021402214022140224
+ ],
+ "q_by_band_sizebin": [
+  [
+   0.8471530249110321,
+   0.927,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   0.0005593286674085014,
+   0.0007698586965453919,
+   0.0018412142174364307,
+   0.0032582677259406644,
+   0.005874664483075192,
+   0.0014940938879584253
+  ],
+  [
+   0.0010568728641904793,
+   0.0013783561439374315,
+   0.003530648366982254,
+   0.0060035589901523785,
+   0.009041081475453537,
+   0.0024907749077490776
+  ]
+ ],
+ "verdict": "CLONAL: same-guide contact edges enriched 106.3x over the clone-breaking null; clonal correction is required",
+ "wellmixed": false
+}

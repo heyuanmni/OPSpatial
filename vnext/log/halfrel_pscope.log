@@ -1,0 +1,32 @@
+21,437,229 cells | 45,265,134 edges | 320 feats [31s]
+shared 40-PC basis from 1,125,000 plate-balanced cells [61s]
+  pca half 0 (12,319,474 cells) [116s]
+  pca half 1 (9,117,755 cells) [158s]
+20,038 genes present in BOTH halves
+
+  M1d: disjoint-half fits loaded, R2 [0.021283055163596076, 0.02266121298037027]
+  M1n: disjoint-half fits loaded, R2 [0.022709614263599742, 0.02414460514873018]
+
+====================================================================================
+HONEST RELIABILITY -- disjoint plate halves, one shared 40-PC basis
+contrast  estimator       r(all)   r(top decile)
+------------------------------------------------
+d_self    pca             0.3891          0.6450
+          M1d             0.3296          0.6540
+          M1n             0.3753          0.6908
+
+d_nbr     pca             0.0261          0.1853
+          M1d             0.0129          0.2341
+          M1n             0.0131          0.2793
+
+====================================================================================
+INFLATION from the confounded design (same fits, same basis)
+contrast  arch     LOO fold-halves   disjoint halves   inflation
+------------------------------------------------------------------
+d_self    M1d               0.9678            0.3296     +0.6382
+          M1n               0.9723            0.3753     +0.5969
+
+d_nbr     M1d               0.9269            0.0129     +0.9140
+          M1n               0.9330            0.0131     +0.9199
+
+wrote /mnt/PERISCOPE/vnext/cond_halfrel.json/.npz [160s]

@@ -1,0 +1,119 @@
+{
+ "n_spatial": 221,
+ "n_auto_only": 221,
+ "categories": [
+  {
+   "category": "secreted",
+   "spatial_frac": 0.0,
+   "spatial_n": 0,
+   "auto_frac": 0.004651162790697674,
+   "auto_n": 1,
+   "odds_ratio": 0.0,
+   "p": 0.4953917050691244,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "plasma_membrane",
+   "spatial_frac": 0.0593607305936073,
+   "spatial_n": 13,
+   "auto_frac": 0.06976744186046512,
+   "auto_n": 15,
+   "odds_ratio": 0.8414239482200647,
+   "p": 0.6995247397637454,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "extracellular_matrix",
+   "spatial_frac": 0.0,
+   "spatial_n": 0,
+   "auto_frac": 0.0,
+   "auto_n": 0,
+   "odds_ratio": NaN,
+   "p": 1.0,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "cell_junction",
+   "spatial_frac": 0.0273972602739726,
+   "spatial_n": 6,
+   "auto_frac": 0.03255813953488372,
+   "auto_n": 7,
+   "odds_ratio": 0.8370221327967807,
+   "p": 0.7856717477018909,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "receptor",
+   "spatial_frac": 0.0593607305936073,
+   "spatial_n": 13,
+   "auto_frac": 0.027906976744186046,
+   "auto_n": 6,
+   "odds_ratio": 2.1982200647249193,
+   "p": 0.15801074893873068,
+   "q": 0.7900537446936534,
+   "significant": false
+  },
+  {
+   "category": "cell_adhesion",
+   "spatial_frac": 0.0136986301369863,
+   "spatial_n": 3,
+   "auto_frac": 0.013953488372093023,
+   "auto_n": 3,
+   "odds_ratio": 0.9814814814814815,
+   "p": 1.0,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "growth_factor",
+   "spatial_frac": 0.0,
+   "spatial_n": 0,
+   "auto_frac": 0.0,
+   "auto_n": 0,
+   "odds_ratio": NaN,
+   "p": 1.0,
+   "q": 1.0,
+   "significant": false
+  },
+  {
+   "category": "proteasome_fitness_entangled",
+   "spatial_frac": 0.1187214611872146,
+   "spatial_n": 26,
+   "auto_frac": 0.018604651162790697,
+   "auto_n": 4,
+   "odds_ratio": 7.106217616580311,
+   "p": 3.409680290033103e-05,
+   "q": 0.0003409680290033103,
+   "significant": true
+  },
+  {
+   "category": "ribosome_fitness_entangled",
+   "spatial_frac": 0.2420091324200913,
+   "spatial_n": 53,
+   "auto_frac": 0.19534883720930232,
+   "auto_n": 42,
+   "odds_ratio": 1.3151176133103843,
+   "p": 0.24804181638407918,
+   "q": 0.8268060546135972,
+   "significant": false
+  },
+  {
+   "category": "nucleus_broad",
+   "spatial_frac": 0.684931506849315,
+   "spatial_n": 150,
+   "auto_frac": 0.6930232558139535,
+   "auto_n": 149,
+   "odds_ratio": 0.9629413481178873,
+   "p": 0.9174644178175926,
+   "q": 1.0,
+   "significant": false
+  }
+ ],
+ "source": "UniProt reviewed human, subcellular location + keywords",
+ "contrast": "spatially called vs autonomous-strong-but-not-spatially-called",
+ "note": "proteasome/ribosome are NOT negative controls -- their loss can genuinely produce a spatial phenotype. They are flagged as fitness-entangled, so enrichment there is ambiguous until read against a fitness-conditioned null. The real negative controls are the OR cutting controls and nontargeting."
+}

@@ -1,0 +1,43 @@
+PERISCOPE: 20,422 genes | 382 OR controls | 1 nontargeting
+  M1d: folds [0, 1, 2, 3, 4, 5, 6, 7, 8]  meanR2 +0.030525
+  M1n: folds [0, 1, 2, 3, 4, 5, 6, 7, 8]  meanR2 +0.031576
+20,039 scorable genes | median support 78 cells/gene
+
+  scored d_self M1d [8s]
+  scored d_nbr M1d [13s]
+  scored d_dens M1d [17s]
+  scored d_self M1n [22s]
+  scored d_nbr M1n [26s]
+  scored d_dens M1n [31s]
+
+======================================================================================
+CALIBRATION on 382 OR cutting controls  (Funk had 28)
+contrast  arch   metric       lambda_OR   calls  OR calls   top genes
+----------------------------------------------------------------------------------------------------
+d_self    M1d    norm             0.262     296         0   FAM231BP, ALG9, MGAT1, NME7
+          M1d    whitened         0.147     242         0   FAM231BP, ALG12, SLC35A1, DPM2
+          M1n    norm             0.280     285         0   ALG9, FAM231BP, ALG12, MGAT1
+          M1n    whitened         0.240     260         0   FAM231BP, ALG9, SLC35A1, ALG12
+
+d_nbr     M1d    norm             0.842      75         1   NME7, FAM231BP, SKA2, SIK3
+          M1d    whitened         0.986      82         1   MGAT1, ATP6V1B2, ATP6AP1, NME7
+          M1n    norm             0.973      65         1   NME7, FAM231BP, SKA2, DCSTAMP
+          M1n    whitened         1.210      50         0   NME7, FAM231BP, ATP6V1B2, ATP6AP1
+
+d_dens    M1d    norm             0.624     162         0   FAM231BP, ALG9, MGAT1, ALG12
+          M1d    whitened         0.628     173         0   ALG12, FAM231BP, ALG9, SLC35A1
+          M1n    norm             0.664     171         0   FAM231BP, ALG9, ALG12, NME7
+          M1n    whitened         0.662     172         0   FAM231BP, ALG9, NME7, ALG12
+
+======================================================================================
+SPLIT-HALF RELIABILITY (folds 0-3 vs 4-8), metric-free
+contrast  arch         r(all)   r(top decile)
+----------------------------------------------
+d_self    M1d          0.9659          0.9875
+          M1n          0.9712          0.9909
+d_nbr     M1d          0.9260          0.9474
+          M1n          0.9309          0.9582
+d_dens    M1d          0.0029          0.0283
+          M1n         -0.0019          0.0083
+
+wrote /mnt/PERISCOPE/vnext/cond_pscope_score.json + cond_pscope_contrasts.npz [31s]

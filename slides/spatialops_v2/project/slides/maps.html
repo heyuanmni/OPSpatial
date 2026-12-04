@@ -1,0 +1,26 @@
+<section id="maps" data-transition="fade" style="background:#F6F7F9;color:#0F1B2D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="font-size:56px;font-weight:600;line-height:1.1">A map of phenotype, validated by complexes</h2>
+<p style="font-size:27px;color:#4A5568">Genes placed by contrast <i>direction</i>; circled genes have a direction distinguishable from magnitude-matched peers</p>
+</div>
+<div style="display:flex;gap:36px;align-items:flex-start">
+<img src="/_blob/16e5fe2ca7b9a17efb6e48249758a1aa" alt="PHATE maps of the autonomous and sender contrast directions, coloured by dominant channel, with direction-specific genes circled and named" style="width:860px;height:600px;object-fit:contain;background:#FFFFFF;border:1px solid #DCE1E8;border-radius:12px;padding:10px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div style="background:#FFFFFF;padding:26px;border:2px solid #2F6FD0;border-radius:14px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:28px;font-weight:600;color:#2F6FD0">The autonomous poles separate</h3>
+<p style="font-size:25px;color:#4A5568;line-height:1.4">Replication firing and splicing (CDC7, CDC45, DONSON, TICRR, PRPF8, SNRPD2/3) opposite ribosome biogenesis (RPL11/15/38, NOP56, GAR1) &mdash; the known DSB dichotomy, recovered from direction alone.</p>
+</div>
+<div style="background:#FFFFFF;padding:26px;border:1px solid #DCE1E8;border-radius:14px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:28px;font-weight:600">CORUM confirms it</h3>
+<p style="font-size:25px;color:#4A5568;line-height:1.4">Spliceosome C/B/pre-B at q = 0.02&ndash;0.04; DONSON&ndash;MCM2&ndash;MCM7&ndash;PCNA&ndash;TICRR at q = 0.027.</p>
+<p style="font-size:25px;color:#C4561B;line-height:1.4"><b>Sender:</b> 19S proteasome p = 0.022 but <b>q = 0.13 &mdash; not significant.</b></p>
+</div>
+<div style="background:#EDF0F4;padding:26px;border-radius:14px;display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:28px;font-weight:600">PHATE shown; UMAP scores better</h3>
+<p style="font-size:25px;color:#4A5568;line-height:1.4">At these settings UMAP keeps more true neighbours (0.30 vs 0.17) and recovers more complexes (193 vs 129 of 505). PHATE separates the poles more legibly. The q-values above come from the direction test, not from either embedding.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#7F8EA3">Only 26 of 503 (self) and 36 of 503 (sender) genes have a distinctive direction &mdash; the phenotype is largely one shared programme</p>
+<aside>Magnitude had to be scaled back to see this: with magnitude retained, the embedding radius is effect size at r = 0.88 and complex coherence collapses, because a complex's weak and strong subunits are flung to opposite ends. The contractility modules visible here by eye, CUL3-KCTD10-NEDD8 and ITGAV-ITGB5-TLN1, are pathway-level rather than complex-level, so CORUM cannot test them. They stay hypotheses. On the embedding choice: PHATE is shown because it separates the two poles legibly, but UMAP is the better summary of the space by both metrics, so do not read distances or cluster tightness off this picture.</aside>
+</section>

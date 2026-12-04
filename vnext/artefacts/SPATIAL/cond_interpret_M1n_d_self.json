@@ -1,0 +1,88 @@
+{
+ "participation_ratio": 2.753973073976984,
+ "axes": {
+  "PC1": {
+   "var": 0.5479643203977694,
+   "dominant": {
+    "channel": [
+     "coloc",
+     0.2797363480388468
+    ],
+    "compartment": [
+     "nucleus",
+     0.5039698214776622
+    ],
+    "class": [
+     "coloc",
+     0.2797363480388468
+    ]
+   },
+   "top_features": [
+    "cell_K_dapi_gh2ax",
+    "cell_gh2ax_foci_count",
+    "cell_K_gh2ax_dapi",
+    "nucleus_K_dapi_gh2ax",
+    "cell_gh2ax_foci_area",
+    "nucleus_K_gh2ax_dapi",
+    "cell_gh2ax_int",
+    "cell_tubulin_int"
+   ]
+  },
+  "PC2": {
+   "var": 0.1912038939601675,
+   "dominant": {
+    "channel": [
+     "tubulin",
+     0.31089631174773474
+    ],
+    "compartment": [
+     "nucleus",
+     0.5250425036017712
+    ],
+    "class": [
+     "level",
+     0.6112560148068084
+    ]
+   },
+   "top_features": [
+    "nucleus_tubulin_mean",
+    "nucleus_tubulin_upper_quartile",
+    "nucleus_tubulin_median",
+    "nucleus_tubulin_lower_quartile",
+    "cell_tubulin_upper_quartile",
+    "cell_tubulin_mad",
+    "cell_tubulin_std",
+    "cell_phalloidin_upper_quartile"
+   ]
+  },
+  "PC3": {
+   "var": 0.15288859693461032,
+   "dominant": {
+    "channel": [
+     "coloc",
+     0.4256678575093412
+    ],
+    "compartment": [
+     "cell",
+     0.5421641644422346
+    ],
+    "class": [
+     "coloc",
+     0.4256678575093412
+    ]
+   },
+   "top_features": [
+    "cell_K_tubulin_phalloidin",
+    "cell_K_phalloidin_tubulin",
+    "nucleus_K_tubulin_phalloidin",
+    "nucleus_K_phalloidin_tubulin",
+    "cell_K_phalloidin_gh2ax",
+    "cell_gh2ax_foci_count",
+    "cell_phalloidin_median",
+    "cell_phalloidin_mean"
+   ]
+  }
+ },
+ "n_called": 503,
+ "n_dir_sig": 26
+}

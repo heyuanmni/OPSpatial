@@ -1,0 +1,32 @@
+30,657,157 cells | 55,615,216 edges [29s]
+
+SEGMENTATION SANITY -- nucleus-centroid separations that are too small to be two cells
+band         dist um     <8um    <10um    <12um
+-----------------------------------------------
+0           2.5-13.7    0.22%    5.08%   36.75%
+1          13.7-15.9    0.00%    0.00%    0.00%
+2          15.9-18.4    0.00%    0.00%    0.00%
+3          18.4-22.2    0.00%    0.00%    0.00%
+4          22.2-31.9    0.00%    0.00%    0.00%
+
+  nucleus (interior): 95 feats -> 40 PCs [78s]
+
+  cell (boundary): 97 feats -> 40 PCs [167s]
+
+====================================================================================
+BOUNDARY vs INTERIOR, per distance band (equal-count, 40 PCs each)
+band         dist um    nucleus (interior)       cell (boundary)     ratio
+------------------------------------------------------------------------------------
+0           2.5-13.7                0.1657                0.2435      1.47
+1          13.7-15.9                0.0998                0.1806      1.81
+2          15.9-18.4                0.0939                0.1904      2.03
+3          18.4-22.2                0.0882                0.2089      2.37
+4          22.2-31.9                0.0258                0.0746      2.89
+
+near-band excess over the median of the rest:
+   nucleus (interior)     1.82x
+   cell (boundary)        1.31x
+   comparable => NOT boundary-specific => bleed does not explain the near excess
+   boundary >> interior => bleed IS the leading explanation; cut the near band
+
+wrote /mnt/SPATIAL/vnext/cond_decay_chan.json [212s]

@@ -1,0 +1,29 @@
+<section id="whatchanged" data-transition="fade" style="background:#F6F7F9;color:#0F1B2D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-size:64px;font-weight:600;line-height:1.1">Three estimators became one fitted function</h2>
+<div style="display:flex;gap:40px;align-items:stretch">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#FFFFFF;padding:44px;border:1px solid #DCE1E8;border-radius:18px">
+<p style="font-size:26px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7F8EA3">Protocol v1</p>
+<h3 style="font-size:40px;font-weight:600;line-height:1.15">Edge-averaged recipient residual</h3>
+<p style="font-size:30px;font-family:'JetBrains Mono', Courier New, monospace;background:#F0F2F6;padding:18px;border-radius:10px">S&#8348; = mean R&#7522; over admitted j &rarr; i edges</p>
+<ul style="font-size:28px;line-height:1.5;color:#4A5568">
+<li>Neighbour effect only; autonomous and dispersion were separate pipelines</li>
+<li>Contact degree partialled out of every feature</li>
+<li>Clone handled by permuting intact clone labels</li>
+<li>Significance from a clone-permutation null</li>
+</ul>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#FFFFFF;padding:44px;border:2px solid #2F6FD0;border-radius:18px">
+<p style="font-size:26px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#2F6FD0">Protocol v2</p>
+<h3 style="font-size:40px;font-weight:600;line-height:1.15">One conditional model, three contrasts</h3>
+<p style="font-size:30px;font-family:'JetBrains Mono', Courier New, monospace;background:#EAF1FB;padding:18px;border-radius:10px">x&#7522; ~ &mu;(g&#7522;, N&#7522;, &rho;&#7522;)</p>
+<ul style="font-size:28px;line-height:1.5;color:#4A5568">
+<li>Self, sender and density read off the same fitted &mu;</li>
+<li>Density is a conditioning variable, not a nuisance to remove</li>
+<li>Clone fixed in the graph, before any model is fitted</li>
+<li>Significance from a support-stratified shuffle of the statistic</li>
+</ul>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#7F8EA3">Both screens: Funk HeLa (discovery) and PERISCOPE HeLa (confirmatory)</p>
+<aside>The v1 estimator is not wrong, it is partial. It answers only the neighbour question, and it removes density in a way that is right for that question and wrong for the autonomous one. The v2 framing is that all three questions are finite differences on one conditional mean, which also forces the reference level and the clone handling to be stated once rather than per pipeline.</aside>
+</section>

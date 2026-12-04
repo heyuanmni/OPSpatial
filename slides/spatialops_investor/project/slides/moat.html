@@ -1,0 +1,26 @@
+<section id="moat" data-transition="fade" style="background:#10203A;color:#F7F8FA;font-family:'DM Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:68px;font-weight:700;line-height:1.1">The controls are the asset, not the model</h2>
+<p style="font-size:33px;line-height:1.4;color:#C8D4E6;width:1480px">The modelling turned out to be easy and largely inconsequential. Getting a <i>trustworthy</i> number was neither.</p>
+</div>
+<div style="display:flex;gap:32px">
+<div style="flex:1;background:#1A2B47;padding:40px;border-radius:16px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:68px;font-weight:700;color:#E07A3F">2 of 3</p>
+<p style="font-size:29px;line-height:1.45;color:#C8D4E6">standard statistical approaches fail outright on this data &mdash; calling essentially every gene in the library, including every negative control.</p>
+</div>
+<div style="flex:1;background:#1A2B47;padding:40px;border-radius:16px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:68px;font-weight:700;color:#E07A3F">7</p>
+<p style="font-size:29px;line-height:1.45;color:#C8D4E6">analysis errors in one development cycle. <b>Every one inflated the result</b> in the direction we expected to see.</p>
+</div>
+<div style="flex:1;background:#1A2B47;padding:40px;border-radius:16px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:68px;font-weight:700;color:#7FD4A3">0 of 7</p>
+<p style="font-size:29px;line-height:1.45;color:#C8D4E6">were caught by the numbers looking wrong. All seven were caught by a control designed to be able to fail.</p>
+</div>
+</div>
+<div style="background:#1A2B47;padding:38px 44px;border-left:6px solid #E07A3F;border-radius:14px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:34px;font-weight:700">Why this is defensible</h3>
+<p style="font-size:30px;line-height:1.45;color:#C8D4E6">Anyone can fit a neighbourhood model. The hard part is knowing whether the answer is biology or the fact that sister cells sit next to each other. A result that survives these controls is one you can spend money on; one that does not is a clonal artifact that looks identical on every plot.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#7E8EA6">Each control tests a physical property of the assay &mdash; what a guide cuts, which cells share a lineage, what a segmentation mask includes</p>
+<aside>Be straightforward about the seven errors if asked. They were ordinary analysis mistakes of the kind every group makes: a null built on correlated folds, a reliability metric computed on models that shared training data, a benchmark whose control set was half-contaminated. The point is not that we are error-prone, it is that these errors are invisible without controls that can fail, and that most published spatial analyses do not run them.</aside>
+</section>

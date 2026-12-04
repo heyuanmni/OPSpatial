@@ -1,0 +1,26 @@
+{
+ "proteasome|phalloidin": {
+  "z_naive": 10.732869532584337,
+  "z_matched": 5.056095688413617
+ },
+ "proteasome|tubulin": {
+  "z_naive": 8.531857124348488,
+  "z_matched": 2.919477514439625
+ },
+ "proteasome|dapi_all": {
+  "z_naive": 3.7679761237378635,
+  "z_matched": -0.13735647002368676
+ },
+ "ribosome|phalloidin": {
+  "z_naive": 5.193786803042635,
+  "z_matched": 0.766821939602326
+ },
+ "ribosome|tubulin": {
+  "z_naive": 5.829848105129098,
+  "z_matched": 0.9222252350808172
+ },
+ "ribosome|dapi_all": {
+  "z_naive": 8.520674974248692,
+  "z_matched": 4.213134977196981
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "recv": {
+  "lam": 1.1176995576452962,
+  "calls": 1,
+  "or_calls": 0,
+  "top": [
+   "MCM10",
+   "SSR2",
+   "CARNMT1"
+  ]
+ },
+ "recv_densadj": {
+  "lam": 1.190041685269989,
+  "calls": 2,
+  "or_calls": 0,
+  "top": [
+   "MCM10",
+   "SSR2",
+   "ELP4"
+  ]
+ },
+ "reproducibility": -0.013677420225485891
+}

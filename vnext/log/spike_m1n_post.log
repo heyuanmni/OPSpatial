@@ -1,0 +1,13 @@
+device=cpu | 8 jobs
+SPIKE planted from /mnt/SPATIAL/vnext/spike_def.npz
+loaded 30,657,157 cells | 97,628,626 edges | 192 feats [254s]
+resident on cpu [260s]
+[1/8] M1n_exclude_mean_r0_f0 R2 +0.090443 (122s)
+[2/8] M1n_exclude_mean_r0_f1 R2 +0.089795 (119s)
+[3/8] M1n_exclude_mean_r0_f2 R2 +0.077234 (117s)
+[4/8] M1n_exclude_mean_r0_f3 R2 +0.085649 (116s)
+[5/8] M1n_exclude_mean_r0_f4 R2 +0.085046 (121s)
+[6/8] M1n_exclude_mean_r0_f5 R2 +0.083410 (119s)
+[7/8] M1n_exclude_mean_r0_f6 R2 +0.082785 (120s)
+[8/8] M1n_exclude_mean_r0_f7 R2 +0.078744 (115s)
+=== SWEEP DONE [1209s] ===
