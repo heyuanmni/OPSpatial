@@ -1,0 +1,155 @@
+<title>Perturbation Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: toolbar over a full-width canvas, details panel to its right (stacks under it on phones). */
+:root{
+  --bg:#F6F7F9; --panel:#FFFFFF; --line:#DCE1E8; --fg:#10203A; --muted:#5A6B80; --accent:#2F6FD0;
+  --dot-other:#D3D9E1; --ntc:#000000; --canvas:#FFFFFF; --ring:#10203A;
+  --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1724; --panel:#172234; --line:#2A3850; --fg:#E6ECF5; --muted:#8FA1BA; --accent:#6AA2F2;
+  --dot-other:#3A4A63; --ntc:#FFFFFF; --canvas:#111B2B; --ring:#E6ECF5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1724; --panel:#172234; --line:#2A3850; --fg:#E6ECF5; --muted:#8FA1BA; --accent:#6AA2F2;
+  --dot-other:#3A4A63; --ntc:#FFFFFF; --canvas:#111B2B; --ring:#E6ECF5; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.45;padding-inline:16px;padding-block:20px}
+*{box-sizing:border-box}
+h1{font-size:22px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;max-width:75ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--fg);padding:7px 14px;font:inherit;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.search{display:flex;gap:6px;align-items:center}
+input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);width:210px;min-width:0}
+.btn{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:7px 12px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:4px 11px 4px 8px;font:inherit;font-size:13px;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip[aria-pressed="false"]{opacity:.45}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--canvas);overflow:hidden;height:min(72vh,760px);min-height:340px}
+canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.tip{position:absolute;pointer-events:none;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;max-width:290px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:3}
+.tip b{font-size:14px}
+.tip .m{color:var(--muted)}
+.hint{position:absolute;left:10px;bottom:8px;color:var(--muted);font-size:12px;background:var(--canvas);padding:2px 6px;border-radius:6px}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px;min-width:0}
+.panel h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+.gene{font-size:24px;font-weight:600;margin:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0;font-size:13px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-family:var(--mono);font-size:12.5px}
+.cx{max-height:300px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:13px}
+.cx div{padding:3px 0;border-bottom:1px dashed var(--line)}
+.cx span{color:var(--muted);font-family:var(--mono);font-size:12px}
+.empty{color:var(--muted)}
+.foot{color:var(--muted);font-size:12px;margin-top:12px;max-width:100ch}
+</style>
+
+<h1>Perturbation Map</h1>
+<p class="sub">Every point is one guide, placed by PHATE (alpha 1.0) on the direction and size of its effect. Hover a point for the perturbed gene and the CORUM complexes it belongs to; click to pin it.</p>
+
+<div class="bar">
+  <div class="seg" role="group" aria-label="Map">
+    <button id="mSelf" aria-pressed="true">Autonomous effect</button>
+    <button id="mNbr" aria-pressed="false">Neighbour effect</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" list="gl" placeholder="Find a gene, e.g. DNM2" autocomplete="off">
+    <datalist id="gl"></datalist>
+    <button class="btn" id="reset">Reset view</button>
+  </div>
+</div>
+<div class="chips" id="chips"></div>
+
+<div class="main">
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="Scatter of perturbation guides"></canvas>
+    <div class="tip" id="tip" hidden></div>
+    <div class="hint">scroll to zoom · drag to pan</div>
+  </div>
+  <aside class="panel" id="panel"><h2>Selected guide</h2><div class="empty">Click a point to pin its details here.</div></aside>
+</div>
+<p class="foot">Autonomous: what the perturbation does to its own cell. Neighbour: what that cell does to the cells touching it (clone-mates excluded). Guides with too few cells are left out of each map (under 20 own cells, or under 50 neighbour observations); OR cutting controls are not shown. Categories come from GO term names, one per gene, so they overlap and are approximate; complexes are CORUM human entries.</p>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('data').textContent);
+const G=D.guide, NG=G.g.length, CATN=D.cats.concat(['Non-targeting']);
+const cols=D.colors.concat(['']);                       // NTC colour read from CSS at draw time
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
+const tip=document.getElementById('tip'), panel=document.getElementById('panel');
+let mapKey='self', view={s:1,tx:0,ty:0}, vis=CATN.map(()=>true), hi=-1, pinned=-1, hover=-1, otherVis=true;
+let W=0,H=0,dpr=1, grid=null;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// gene -> guides, for search
+const byGene=new Map(); for(let i=0;i<NG;i++){const k=G.g[i]; if(!byGene.has(k)) byGene.set(k,[]); byGene.get(k).push(i);}
+const gl=document.getElementById('gl'); D.genes.forEach(g=>{const o=document.createElement('option'); o.value=g; gl.appendChild(o);});
+
+// category chips
+const chips=document.getElementById('chips');
+CATN.forEach((n,i)=>{const b=document.createElement('button'); b.className='chip'; b.setAttribute('aria-pressed','true');
+  b.innerHTML='<i style="background:'+(i===8?'var(--ntc)':cols[i])+';'+(i===8?'border:1px solid var(--line)':'')+'"></i>'+n; b.onclick=()=>{vis[i]=!vis[i]; b.setAttribute('aria-pressed',vis[i]); draw();}; chips.appendChild(b);});
+const bo=document.createElement('button'); bo.className='chip'; bo.setAttribute('aria-pressed','true'); bo.innerHTML='<i style="background:var(--dot-other)"></i>Other guides';
+bo.onclick=()=>{otherVis=!otherVis; bo.setAttribute('aria-pressed',otherVis); draw();}; chips.appendChild(bo);
+
+const pad=24; function Wd(){return W-2*pad} function Hd(){return H-2*pad}
+function sx(x){return ((x*Wd()+pad)-W/2)*view.s+W/2+view.tx}
+function sy(y){return ((y*Hd()+pad)-H/2)*view.s+H/2+view.ty}
+function fit(){const r=stage.getBoundingClientRect(); dpr=window.devicePixelRatio||1; W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); buildGrid(); draw();}
+function buildGrid(){const M=D.maps[mapKey], n=M.ids.length, B=96; const cells=new Array(B*B); for(let i=0;i<n;i++){const gx=Math.min(B-1,Math.floor(M.x[i]*B)), gy=Math.min(B-1,Math.floor(M.y[i]*B)); const k=gy*B+gx; (cells[k]||(cells[k]=[])).push(i);} grid={B,cells};}
+function isVisible(m){const ct=G.c[D.maps[mapKey].ids[m]]; return ct<0? otherVis : vis[ct];}
+function draw(){
+  const M=D.maps[mapKey], n=M.ids.length; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  const other=css('--dot-other'), ntc=css('--ntc'), ring=css('--ring'); const r=Math.max(1.6,Math.min(5,1.6*Math.sqrt(view.s)));
+  const passes=[-1,0,1,2,3,4,5,6,7,8];
+  for(const pc of passes){
+    for(let m=0;m<n;m++){const ct=G.c[M.ids[m]]; if(ct!==pc) continue; const x=sx(M.x[m]), y=sy(M.y[m]); if(x<-6||y<-6||x>W+6||y>H+6) continue;
+      let c; if(ct<0){ if(!otherVis) continue; c=other;} else if(!vis[ct]){ c=other; if(!otherVis) continue;} else c=(ct===8?ntc:cols[ct]);
+      ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,ct===8&&vis[8]?r*1.15:r,0,6.283); ctx.fill();}
+  }
+  // highlighted gene guides + pinned
+  const hl=[]; if(hi>=0) for(const gi of byGene.get(hi)||[]) hl.push(gi); if(pinned>=0) hl.push(pinned);
+  if(hl.length){const idx=new Map(); M.ids.forEach((id,m)=>idx.set(id,m)); ctx.lineWidth=2; ctx.strokeStyle=ring;
+    for(const gi of hl){const m=idx.get(gi); if(m===undefined) continue; ctx.beginPath(); ctx.arc(sx(M.x[m]),sy(M.y[m]),r+5,0,6.283); ctx.stroke();}}
+}
+function pick(px,py){const M=D.maps[mapKey], B=grid.B; // data coords of cursor
+  const dx=((px-W/2-view.tx)/view.s+W/2-pad)/Wd(), dy=((py-H/2-view.ty)/view.s+H/2-pad)/Hd(); const rad=9/(view.s*Math.min(Wd(),Hd()))*1.0;
+  const g0x=Math.max(0,Math.floor((dx-rad)*B)), g1x=Math.min(B-1,Math.floor((dx+rad)*B)), g0y=Math.max(0,Math.floor((dy-rad)*B)), g1y=Math.min(B-1,Math.floor((dy+rad)*B));
+  let best=-1,bd=1e9; for(let gy=g0y;gy<=g1y;gy++)for(let gx=g0x;gx<=g1x;gx++){const c=grid.cells[gy*B+gx]; if(!c) continue; for(const m of c){ if(!isVisible(m)) continue; const x=sx(M.x[m]), y=sy(M.y[m]); const d=(x-px)*(x-px)+(y-py)*(y-py); if(d<bd){bd=d;best=m;}}}
+  return bd<=100? best : -1;}
+function short(s,n){return s.length>n? s.slice(0,n-1)+'…' : s;}
+function cxList(gi){return (D.gcx[String(gi)]||[]).map(k=>[D.complexes[k],D.csize[k]]);}
+function describe(guideId){const gi=G.g[guideId], name=D.genes[gi], ct=G.c[guideId]; return {name,ct,cat:ct<0?'No category':CATN[ct],ord:G.o[guideId],ns:G.ns[guideId],nb:G.nb[guideId],cx:name.toLowerCase().startsWith('nontarget')?[]:cxList(gi)};}
+function showTip(m,px,py){const M=D.maps[mapKey], d=describe(M.ids[m]); const c=d.cx;
+  tip.innerHTML='<b>'+(d.name==='nontargeting'?'Non-targeting guide':d.name)+'</b><div class="m">guide '+d.ord+' · '+d.cat+'</div>'+
+   (d.name==='nontargeting'?'<div class="m">control, no target</div>': c.length? '<div style="margin-top:4px">'+c.slice(0,3).map(x=>short(x[0],44)).join('<br>')+(c.length>3?'<div class="m">+'+(c.length-3)+' more complexes</div>':'')+'</div>' : '<div class="m" style="margin-top:4px">not in a CORUM complex</div>');
+  tip.hidden=false; const w=tip.offsetWidth,h=tip.offsetHeight; let x=px+14,y=py+14; if(x+w>W) x=px-w-14; if(y+h>H) y=py-h-14; tip.style.left=Math.max(4,x)+'px'; tip.style.top=Math.max(4,y)+'px';}
+function showPanel(guideId){const d=describe(guideId); const f=n=>n.toLocaleString();
+  const ntc=d.name==='nontargeting';
+  panel.innerHTML='<h2>Selected guide</h2><p class="gene">'+(ntc?'Non-targeting':d.name)+'</p>'+
+   '<dl class="kv"><dt>Guide</dt><dd>'+d.ord+' of this gene</dd><dt>Category</dt><dd>'+d.cat+'</dd><dt>Own cells</dt><dd>'+f(d.ns)+'</dd><dt>Neighbour obs.</dt><dd>'+f(d.nb)+'</dd></dl>'+
+   '<h2>CORUM complexes ('+d.cx.length+')</h2>'+(ntc?'<div class="empty">Control guide, no target.</div>':d.cx.length?'<div class="cx">'+d.cx.map(x=>'<div>'+x[0]+' <span>'+x[1]+' subunits</span></div>').join('')+'</div>':'<div class="empty">This gene is not in a CORUM human complex.</div>');}
+// events
+let drag=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId); drag={x:e.clientX,y:e.clientY,tx:view.tx,ty:view.ty,moved:false};});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
+  if(drag){const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>3) drag.moved=true; if(drag.moved){view.tx=drag.tx+dx; view.ty=drag.ty+dy; tip.hidden=true; draw(); return;}}
+  const m=pick(px,py); if(m!==hover){hover=m;} if(m>=0) showTip(m,px,py); else tip.hidden=true; cv.style.cursor=m>=0?'pointer':'crosshair';});
+cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect(); if(drag&&!drag.moved){const m=pick(e.clientX-r.left,e.clientY-r.top); if(m>=0){pinned=D.maps[mapKey].ids[m]; showPanel(pinned);} else {pinned=-1; panel.innerHTML='<h2>Selected guide</h2><div class="empty">Click a point to pin its details here.</div>';} draw();} drag=null;});
+cv.addEventListener('pointerleave',()=>{tip.hidden=true;});
+cv.addEventListener('wheel',e=>{e.preventDefault(); const r=cv.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top; const f=Math.exp(-e.deltaY*0.0015), ns=Math.min(60,Math.max(1,view.s*f)); const k=ns/view.s;
+  view.tx=(px-W/2)*(1-k)+view.tx*k; view.ty=(py-H/2)*(1-k)+view.ty*k; view.s=ns; if(ns===1){view.tx=0;view.ty=0;} draw();},{passive:false});
+document.getElementById('reset').onclick=()=>{view={s:1,tx:0,ty:0}; draw();};
+function setMap(k){mapKey=k; document.getElementById('mSelf').setAttribute('aria-pressed',k==='self'); document.getElementById('mNbr').setAttribute('aria-pressed',k==='nbr'); view={s:1,tx:0,ty:0}; buildGrid(); draw();}
+document.getElementById('mSelf').onclick=()=>setMap('self'); document.getElementById('mNbr').onclick=()=>setMap('nbr');
+document.getElementById('q').addEventListener('input',e=>{const v=e.target.value.trim().toUpperCase(); const hit=D.genes.findIndex(g=>g.toUpperCase()===v); hi=hit; if(hit>=0){const gs=byGene.get(hit); if(gs&&gs.length){pinned=gs[0]; showPanel(pinned);}} draw();});
+new ResizeObserver(fit).observe(stage); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+fit();
+})();
+</script>

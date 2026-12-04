@@ -1,0 +1,29 @@
+{
+  "v": 4,
+  "createdOnFiles": { "v": 1, "at": "2026-10-09T02:35:00Z" },
+  "lists": "css",
+  "title": "Spatial OPS — platform overview",
+  "order": [
+    "cover",
+    "opportunity",
+    "platform",
+    "analysis",
+    "moat",
+    "findings",
+    "ruledout",
+    "hypotheses",
+    "next"
+  ],
+  "sections": {
+    "s1": { "description": "The unexploited measurement axis in pooled screening", "start": "cover" },
+    "s2": { "description": "What we built and why the controls are the asset", "start": "platform" },
+    "s3": { "description": "What we can say, what we ruled out, and what we would test next", "start": "findings" }
+  },
+  "faces": {
+    "dm-sans": {
+      "family": "DM Sans",
+      "href": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

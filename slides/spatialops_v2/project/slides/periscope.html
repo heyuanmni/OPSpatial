@@ -1,0 +1,46 @@
+<section id="periscope" data-transition="fade" style="background:#0F1B2D;color:#F6F7F9;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="font-size:60px;font-weight:600;line-height:1.1">External validation on 382 cutting controls</h2>
+<p style="font-size:29px;color:#9FB0C8">Every choice frozen with a commit hash before the confirmatory screen was processed</p>
+</div>
+<div style="display:flex;gap:36px;align-items:flex-start">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:30px;font-weight:600;color:#9FB0C8">Calibration, finally powered</h3>
+<table style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:27px;color:#F6F7F9;border:1px solid #2A3B54;border-radius:12px;padding:12px">
+<tr style="background:#17263C">
+<th style="width:34%;text-align:left;font-weight:600">Contrast</th>
+<th style="width:22%;text-align:right;font-weight:600">&lambda;</th>
+<th style="width:22%;text-align:right;font-weight:600">Called</th>
+<th style="width:22%;text-align:right;font-weight:600">OR hits</th>
+</tr>
+<tr><td>Self</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.15&ndash;0.28</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">242&ndash;296</td><td style="text-align:right;font-weight:600;color:#7FD4A3">0</td></tr>
+<tr><td>Sender</td><td style="text-align:right;font-weight:600;font-family:'JetBrains Mono', Courier New, monospace">0.84&ndash;1.21</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">50&ndash;82</td><td style="text-align:right;font-weight:600;color:#7FD4A3">0&ndash;1</td></tr>
+<tr><td>Density</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.62&ndash;0.66</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">162&ndash;173</td><td style="text-align:right;font-weight:600;color:#7FD4A3">0</td></tr>
+</table>
+<div style="background:#17263C;padding:26px;border-left:6px solid #E07A3F;border-radius:10px;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:27px;font-weight:600">The 28-control verdict reversed</h3>
+<p style="font-size:25px;color:#9FB0C8;line-height:1.4">M1n's apparent calibration failure on Funk (&lambda; 5.51 vs M1d 0.73) does not reproduce: 1.21 vs 0.99. It was small-sample noise, and the architecture we had been avoiding is the better one.</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:30px;font-weight:600;color:#9FB0C8">Replication against the attenuation ceiling</h3>
+<table style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:27px;color:#F6F7F9;border:1px solid #2A3B54;border-radius:12px;padding:12px">
+<tr style="background:#17263C">
+<th style="width:30%;text-align:left;font-weight:600">Contrast</th>
+<th style="width:24%;text-align:right;font-weight:600">Ceiling</th>
+<th style="width:24%;text-align:right;font-weight:600">Observed</th>
+<th style="width:22%;text-align:right;font-weight:600">Of ceiling</th>
+</tr>
+<tr><td style="color:#8FB4E8;font-weight:600">Self</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.74&ndash;0.76</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.42&ndash;0.43</td><td style="text-align:right;font-weight:600;color:#7FD4A3">57&ndash;58%</td></tr>
+<tr><td style="color:#E07A3F;font-weight:600">Sender</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.37&ndash;0.48</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.045&ndash;0.05</td><td style="text-align:right;font-weight:600;color:#E89A6B">10&ndash;12%</td></tr>
+</table>
+<div style="background:#17263C;padding:26px;border-radius:10px;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:27px;font-weight:600">The null is a result, not low power</h3>
+<p style="font-size:25px;color:#9FB0C8;line-height:1.4">The ceiling already accounts for the second screen's noise. A sender effect four to five times larger was detectable and is absent.</p>
+</div>
+<p style="font-size:25px;color:#9FB0C8;line-height:1.4">Funk's top-20 senders land at PERISCOPE percentile <b>86.2</b> &mdash; but <b>48.9</b> once each screen's sender is residualised on its own self effect. The apparent replication was the autonomous effect read through the sender contrast.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#7F8EA3">Zero shared feature names between screens, so replication is testable at gene level only, over 4,839 shared genes</p>
+<aside>This is the first properly powered calibration measurement in the project. A lambda computed as a median over 28 squared z-scores has a confidence interval wide enough to hide a factor of several, which is exactly what happened. The replication conclusion matches what the earlier shared-feature analysis found by an independent route: structural and category-level replication, never gene for gene.</aside>
+</section>

@@ -1,0 +1,34 @@
+<section id="mechanism" data-section="What the effects actually are, beyond whether they exist" data-transition="fade" style="background:#F6F7F9;color:#0F1B2D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:30px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="font-size:58px;font-weight:600;line-height:1.1">Not whether they differ &mdash; how</h2>
+<p style="font-size:28px;color:#4A5568">The test collapses a 192-dimensional contrast to a scalar norm. Direction is where the biology is.</p>
+</div>
+<p style="font-size:27px;color:#4A5568;line-height:1.45">Features factor three ways: <b>compartment</b> (nucleus / cell) &times; <b>channel</b> (DAPI, tubulin, &gamma;H2AX, phalloidin, shape, colocalisation) &times; <b>class</b> &mdash; amount, spread (texture), position (redistribution at constant amount), form. Every block is scored as excess over <i>its own</i> measurement noise.</p>
+<div style="display:flex;gap:36px">
+<div style="flex:1;background:#FFFFFF;padding:34px;border:2px solid #2F6FD0;border-radius:16px;display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:34px;font-weight:600;color:#2F6FD0">Autonomous &mdash; a nuclear damage programme</h3>
+<table style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:26px;border:none">
+<tr><td style="width:56%">&gamma;H2AX foci</td><td style="width:44%;text-align:right;font-weight:600;color:#C4561B;font-family:'JetBrains Mono', Courier New, monospace">8.27&times;</td></tr>
+<tr><td>Colocalisation</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">1.49&times;</td></tr>
+<tr><td>Spread (texture)</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">1.75&times;</td></tr>
+<tr><td>Level features</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.47&times;</td></tr>
+</table>
+<p style="font-size:26px;color:#4A5568;line-height:1.45">DAPI <b>+6.1</b>, &gamma;H2AX level <b>&minus;3.1</b> while foci rise &mdash; diffuse &gamma;H2AX condensing into foci. Nothing in the pipeline was told about foci.</p>
+</div>
+<div style="flex:1;background:#FFFFFF;padding:34px;border:2px solid #E07A3F;border-radius:16px;display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:34px;font-weight:600;color:#C4561B">Sender &mdash; a cytoplasmic actin-texture programme</h3>
+<table style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:26px;border:none">
+<tr><td style="width:56%">Spread (texture)</td><td style="width:44%;text-align:right;font-weight:600;color:#C4561B;font-family:'JetBrains Mono', Courier New, monospace">2.43&times;</td></tr>
+<tr><td>Phalloidin</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">1.26&times;</td></tr>
+<tr><td>Cell compartment</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">1.15&times;</td></tr>
+<tr><td>Level features</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.62&times;</td></tr>
+</table>
+<p style="font-size:26px;color:#4A5568;line-height:1.45">Neighbours' actin becomes more spatially <b>variable</b>, not brighter. PC1 is cell-actin texture, 42.6% of variance.</p>
+</div>
+</div>
+<div style="background:#EDF0F4;padding:26px;border-radius:12px">
+<p style="font-size:27px;color:#0F1B2D;line-height:1.45"><b>The direction trap.</b> The contrast space is only ~3-dimensional, so median |cos| with PC1 among <i>magnitude-matched</i> genes is <b>0.36&ndash;0.43, not 0</b>. Testing alignment against zero would call almost everything.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#7F8EA3">Participation ratio 2.75 (self) and 3.70 (sender) of 192 dimensions</p>
+<aside>These are different programmes, which is the first real evidence that the sender contrast is not simply a readout of the self contrast. The gamma-H2AX level-down foci-up pattern is the textbook DNA damage response and it was recovered without the pipeline knowing foci exist. The direction trap matters because every alignment claim in the literature is usually tested against cosine zero.</aside>
+</section>

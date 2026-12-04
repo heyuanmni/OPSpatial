@@ -1,0 +1,31 @@
+<section id="summary" data-section="Status and open items" data-transition="fade" style="background:#0F1B2D;color:#F6F7F9;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-size:58px;font-weight:600;line-height:1.1">Where it stands</h2>
+<div style="display:flex;gap:36px;align-items:flex-start">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:30px;font-weight:600;color:#7FD4A3">Settled</h3>
+<ul style="font-size:26px;line-height:1.55;color:#C7D3E4">
+<li><b>M1n</b> on every measurable axis: power, FDR, R&sup2; on every fold of both screens, external top-decile reliability</li>
+<li>Sender contrast calibrated at &lambda; &asymp; 1.0 on 382 controls</li>
+<li>Self replicates at 57% of its attenuation ceiling; sender at 10%</li>
+<li>Self and sender are <b>different programmes</b> &mdash; nuclear damage vs actin texture</li>
+<li>Density, receiver heterogeneity and long-range distance all negative</li>
+</ul>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:30px;font-weight:600;color:#E89A6B">Open</h3>
+<ul style="font-size:26px;line-height:1.55;color:#C7D3E4">
+<li>Pathway-level test for the contractility hypothesis (CUL3&ndash;KCTD10&ndash;NEDD8, integrin&ndash;talin) &mdash; three strands point at it, no statistic yet</li>
+<li>Multiple-testing correction on the per-gene density deltas</li>
+<li>Manuscript stops at detection; the interpretation layer is not in it</li>
+<li>Seed-averaged sender estimate (0.208 &rarr; ~0.245, free precision)</li>
+<li>PCA component-count sweep</li>
+</ul>
+</div>
+</div>
+<div style="background:#17263C;padding:32px;border-left:6px solid #E07A3F;border-radius:12px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:32px;font-weight:600">The pattern worth carrying forward</h3>
+<p style="font-size:27px;color:#C7D3E4;line-height:1.45">Seven analysis errors this cycle. <b>Every one inflated the result in the direction we expected</b>, and every one was caught by a control that could have come out either way &mdash; never by the number looking wrong. 3,791 significant genes out of 5,021 looked entirely reasonable; the 28 cutting controls did not.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#7F8EA3">Code: 15 scripts under vnext/ &middot; results in /mnt/SPATIAL and /mnt/PERISCOPE &middot; manuscript draft in Claude Docs</p>
+<aside>If there is one transferable claim it is that the reference level is a biological choice and the null distribution is a statistical one, and conflating them causes most of the failures. OR controls anchor what the contrast means; they cannot also supply the null, because they are demonstrably heterogeneous among themselves.</aside>
+</section>

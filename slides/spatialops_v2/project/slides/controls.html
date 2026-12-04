@@ -1,0 +1,45 @@
+<section id="controls" data-section="The control architecture and the two estimand problems it caught" data-transition="fade" style="background:#0F1B2D;color:#F6F7F9;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:30px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="font-size:60px;font-weight:600;line-height:1.1">Each control is a physical argument, upstream of the statistics</h2>
+<p style="font-size:28px;color:#9FB0C8">Read downward: every stage must hold before the next one means anything</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:28px;align-items:center;background:#17263C;padding:24px 32px;border-left:6px solid #E07A3F;border-radius:10px">
+<p style="font-size:30px;font-weight:600;width:48px;color:#E07A3F;font-family:'JetBrains Mono', Courier New, monospace">1</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:600">Estimand &mdash; repair the data, never the null</h3>
+<p style="font-size:25px;color:#9FB0C8">Clone-mates are adjacent and share a guide: 43.0% of all contacts. Drop same-guide edges before fitting.</p>
+</div>
+</div>
+<div style="display:flex;gap:28px;align-items:center;background:#17263C;padding:24px 32px;border-left:6px solid #2F6FD0;border-radius:10px">
+<p style="font-size:30px;font-weight:600;width:48px;color:#2F6FD0;font-family:'JetBrains Mono', Courier New, monospace">2</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:600">Reference level &mdash; chosen by mechanism</h3>
+<p style="font-size:25px;color:#9FB0C8">A knockout cuts DNA and removes a gene; non-targeting does neither. OR cutting controls isolate gene loss.</p>
+</div>
+</div>
+<div style="display:flex;gap:28px;align-items:center;background:#17263C;padding:24px 32px;border-left:6px solid #2F6FD0;border-radius:10px">
+<p style="font-size:30px;font-weight:600;width:48px;color:#2F6FD0;font-family:'JetBrains Mono', Courier New, monospace">3</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:600">Null &mdash; built separately from the reference</h3>
+<p style="font-size:25px;color:#9FB0C8">Shuffle the per-gene statistic within support strata. No refitting, so nothing depends on optimiser behaviour.</p>
+</div>
+</div>
+<div style="display:flex;gap:28px;align-items:center;background:#17263C;padding:24px 32px;border-left:6px solid #2F6FD0;border-radius:10px">
+<p style="font-size:30px;font-weight:600;width:48px;color:#2F6FD0;font-family:'JetBrains Mono', Courier New, monospace">4</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:600">Validation &mdash; precision and power, separately</h3>
+<p style="font-size:25px;color:#9FB0C8">Reliability from disjoint plate halves. Power from positives planted as the model parameterises them.</p>
+</div>
+</div>
+<div style="display:flex;gap:28px;align-items:center;background:#17263C;padding:24px 32px;border-left:6px solid #2F6FD0;border-radius:10px">
+<p style="font-size:30px;font-weight:600;width:48px;color:#2F6FD0;font-family:'JetBrains Mono', Courier New, monospace">5</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:600">External confirmation &mdash; frozen in advance</h3>
+<p style="font-size:25px;color:#9FB0C8">382 cutting controls against 28, every choice committed with a prior commit hash.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#7F8EA3">Seven analysis errors this cycle. All seven inflated the expected result; all seven were caught by a control, none by the number looking wrong.</p>
+<aside>The ordering is the argument. A null computed before the estimand is repaired describes a quantity nobody wants. A reliability figure computed on models that shared training data measures data reuse. A power curve whose null is drawn from spiked genes reports zeros. Each stage is a claim about the physical assay that could have come out either way.</aside>
+</section>

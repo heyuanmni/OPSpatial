@@ -1,0 +1,40 @@
+<section id="reliability" data-section="Validation: reliability, power, and the external screen" data-transition="fade" style="background:#F6F7F9;color:#0F1B2D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="font-size:60px;font-weight:600;line-height:1.1">Reliability needs disjoint training data</h2>
+<p style="font-size:30px;color:#4A5568">Contrasts are counterfactuals on fitted weights, so folds that share training data agree for that reason alone</p>
+</div>
+<div style="display:flex;gap:36px;align-items:flex-start">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:30px;font-weight:600">What the old design inflated</h3>
+<table style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:26px;border:1px solid #DCE1E8;border-radius:12px;padding:12px">
+<tr style="background:#EDF0F4">
+<th style="width:34%;text-align:left;font-weight:600">Contrast</th>
+<th style="width:24%;text-align:right;font-weight:600">LOO folds</th>
+<th style="width:24%;text-align:right;font-weight:600">Disjoint</th>
+<th style="width:18%;text-align:right;font-weight:600">Gap</th>
+</tr>
+<tr><td>Self, M1n</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.994</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.930</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">+0.06</td></tr>
+<tr style="background:#FDEDE4"><td style="font-weight:600">Sender, M1n</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.899</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.208</td><td style="text-align:right;font-weight:600;color:#C4561B;font-family:'JetBrains Mono', Courier New, monospace">+0.69</td></tr>
+<tr style="background:#FDEDE4"><td style="font-weight:600">Sender, M1d</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.910</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.166</td><td style="text-align:right;font-weight:600;color:#C4561B;font-family:'JetBrains Mono', Courier New, monospace">+0.74</td></tr>
+</table>
+<p style="font-size:25px;color:#4A5568;line-height:1.45">Halving the training data costs nothing: held-out R&sup2; 0.081 and 0.084 against 0.0836 for leave-one-out.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:30px;font-weight:600">After dividing out optimiser noise</h3>
+<table style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:26px;border:1px solid #DCE1E8;border-radius:12px;padding:12px">
+<tr style="background:#EDF0F4">
+<th style="width:30%;text-align:left;font-weight:600">Contrast</th>
+<th style="width:26%;text-align:right;font-weight:600">Seed only</th>
+<th style="width:24%;text-align:right;font-weight:600">M1n</th>
+<th style="width:20%;text-align:right;font-weight:600">PCA</th>
+</tr>
+<tr><td>Self</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.982</td><td style="text-align:right;font-weight:600;color:#2F6FD0;font-family:'JetBrains Mono', Courier New, monospace">0.948</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.944</td></tr>
+<tr style="background:#FAFBFC"><td>Sender</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.806</td><td style="text-align:right;font-family:'JetBrains Mono', Courier New, monospace">0.258</td><td style="text-align:right;font-weight:600;color:#C4561B;font-family:'JetBrains Mono', Courier New, monospace">0.369</td></tr>
+</table>
+<p style="font-size:25px;color:#4A5568;line-height:1.45">The self table reproduces across optimiser runs at 0.98, the sender table only at 0.81. About a fifth of the sender contrast is pure SGD noise &mdash; V[g] is far less identified than U[g].</p>
+<p style="font-size:25px;color:#4A5568;line-height:1.45"><b>Self ties the linear baseline. Sender still loses to it.</b></p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#7F8EA3">A separate harness bug cut the other way: per-fold PCA bases, averaged, had crippled the baseline (sender reliability 0.159 &rarr; 0.369 once fixed)</p>
+<aside>PCA is deterministic and a network is not, so the raw comparison charged the networks for optimiser noise the baseline cannot have. Refitting the same halves under a second seed identifies that term. The basis bug is worth saying out loud: when a baseline looks implausibly weak, suspect the harness before believing the result.</aside>
+</section>
